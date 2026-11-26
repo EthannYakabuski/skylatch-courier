@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-workshop.png",
+  "sha256": "68499cb567353aede4329ac9aa42fc1143466f633bb9a60c9315b23d81f6a4ec",
+  "raw_sha256": "68499cb567353aede4329ac9aa42fc1143466f633bb9a60c9315b23d81f6a4ec",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "workshop",
+  "description": "Workshop on phone with equipment names, prices and purchases disabled when Stamps are insufficient.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-0e5a943f1c39e192",
+  "capture_started_at_utc": "2026-11-26T03:33:24.296Z",
+  "captured_at_utc": "2026-11-26T03:33:25.991Z",
+  "installed_apk_sha256": "0e5a943f1c39e19244fd565eecec53eb1e382ce18ab13ae20c4778d811d7e21f",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "workshop",
+    "active_run": false,
+    "capture_view": "workshop",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

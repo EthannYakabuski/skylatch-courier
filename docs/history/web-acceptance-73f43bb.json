@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "game": "Skylatch Courier",
+  "status": "PASS",
+  "scope": "Actual isolated-browser acceptance for the explicitly recorded cases at each artifact revision. The current final revision has its own regression pass; historical Daily, Endless and broader coverage are not relabeled. Android, physical-device, production-service and exhaustive campaign acceptance remain separate.",
+  "evidence_kind": "actual_browser_runtime",
+  "browser": "ChatGPT isolated in-app browser",
+  "entry_point": "play/index.html served over loopback HTTP",
+  "input_method": "Ordinary observed pointer clicks, timed held clicks, scrolling and browser reload",
+  "save_editing_or_state_injection": false,
+  "time_acceleration_or_autoplay": false,
+  "artifacts": {
+    "baseline": {
+      "source_commit": "095e297c5632a87122a5577cce54e9f827d7b4df",
+      "index_html_sha256": "52147f567296de5312036c1a9f6b388703661aac7aaff21a2fe673e6665984a0",
+      "index_pck_sha256": "4705042697655e889585137673b8e4017c0570bf1f092138a8eadb76a810e66a",
+      "index_wasm_sha256": "6498359ba889796a0d95a2f71113ac184badc0f2d84cf28f4103c7e399d2d547"
+    },
+    "layout_fix": {
+      "source_commit": "1fdb597189385dfb620f27a3f952477cbfc9286d",
+      "index_html_sha256": "058299e2e8ca4d10aad17cce0ece38807491c37df9c96bfb4fcabda277fd723e",
+      "index_pck_sha256": "84969e02c03e0ce771fa6f488a49a33c2d36c4fac157c5d0383ece602bc44e4c",
+      "index_wasm_sha256": "6498359ba889796a0d95a2f71113ac184badc0f2d84cf28f4103c7e399d2d547"
+    },
+    "touch_scroll_fix": {
+      "source_commit": "1f887414fd6973df5d2cf5a8681c87d0160ec941",
+      "index_html_sha256": "464f8300dddbce773bb5e5701ece3171ab93b13a541bec6aba631092300fbedb",
+      "index_pck_sha256": "30997b72c4ffad973278b6ea29915ce34237f5812d16acebbdeb2fe5e5b3b979",
+      "index_wasm_sha256": "6498359ba889796a0d95a2f71113ac184badc0f2d84cf28f4103c7e399d2d547"
+    },
+    "saved_identifiers_fix": {
+      "source_commit": "9a0aae3decd757aa46488e7b4b3f36d9d31ccdd1",
+      "index_html_sha256": "4c16912beb0df3fe9901725558a67aeebe47d39aa3dabe1c97392aec3c75929d",
+      "index_pck_sha256": "5f98fac39b873788fae68c9a99b54f6d7837a57ff35024efb3000a78b61fde7b",
+      "index_wasm_sha256": "6498359ba889796a0d95a2f71113ac184badc0f2d84cf28f4103c7e399d2d547"
+    },
+    "final": {
+      "source_commit": "73f43bb928e0c7f3eddfa44ed572cfee728f3707",
+      "index_html_sha256": "4e78aa7388be120e9abbb9141f5e7ee8429b987c805718b0c0983f01002c9d11",
+      "index_pck_sha256": "cb4c6f790ef2b3321e71e0cc71e8ae08d6068830952878e3099643df4d1ff1dd",
+      "index_wasm_sha256": "6498359ba889796a0d95a2f71113ac184badc0f2d84cf28f4103c7e399d2d547"
+    }
+  },
+  "baseline_runtime": {
+    "artifact": "baseline",
+    "campaign": {
+      "route": "First-Class Flight",
+      "stars": 3,
+      "deliveries": 2,
+      "clean_landings": 2,
+      "collected_stamps": 2,
+      "seconds": 14.4,
+      "payout_stamps": 22,
+      "payout_xp": 46
+    },
+    "daily": {
+      "deliveries": 9,
+      "clean_landings": 9,
+      "collected_stamps": 12,
+      "seconds": 69.0,
+      "payout_stamps": 97,
+      "payout_xp": 137,
+      "pause_reload_required_explicit_resume": true
+    },
+    "endless": {
+      "banked_through_visible_confirmation": true,
+      "deliveries": 1,
+      "clean_landings": 1,
+      "collected_stamps": 1,
+      "seconds": 11.5,
+      "payout_stamps": 16,
+      "payout_xp": 33,
+      "balance_after_bank_and_reload": 102,
+      "xp_after_bank_and_reload": 216,
+      "duplicate_payout_on_reload": false
+    },
+    "purchase_reload": {
+      "upgrade": "Longline Grip",
+      "level_before": 0,
+      "level_after_reload": 1,
+      "cost": 45,
+      "stamps_before": 131,
+      "stamps_after_reload": 86,
+      "unaffordable_next_level_disabled": true
+    },
+    "app_areas_exercised": [
+      "Home and next route",
+      "Route map and scrolling to route 60",
+      "Workshop and all five upgrade cards",
+      "Daily dispatch, gift and quest progress",
+      "Endless Post and bank confirmation",
+      "Journal, achievement progress and service controls",
+      "Settings and advertising privacy fallback",
+      "About, credits and privacy"
+    ],
+    "settings": "Music, sound effects, vibration and reduced-motion choices survived reload; toggles were restored through the UI afterward.",
+    "daily_gift": "First claim paid 12 Stamps; a second ordinary claim attempt did not pay again.",
+    "failure_and_reward_fallback": "Early release caused failure with no payout. Optional rewarded continuation reported unavailable on Web, gave no revival, and failure persisted across reload.",
+    "play_games_fallback": "All three service buttons reported that Play Games was unconfigured and achievements/records remained local. No backend success was claimed."
+  },
+  "defects_fixed_and_retested": [
+    {
+      "defect": "Home and gameplay counters wrapped vertically, making the HUD obscure much of the scene.",
+      "verification": "Layout-fix export visually verified at portrait and landscape sizes.",
+      "verification_artifact": "layout_fix"
+    },
+    {
+      "defect": "A paid daily gift still appeared openable even though duplicate payment was already prevented.",
+      "verification": "Layout-fix export displays the durable claimed state with a disabled control and tomorrow caption.",
+      "verification_artifact": "layout_fix"
+    },
+    {
+      "defect": "JSON restoration changed integer rooftop/pickup identifiers to floating-point values, breaking membership-based delivered labels and collected-token state.",
+      "verification": "Paused after a real first delivery and collected Stamp; browser reload retained DELIVERED and collection, then ordinary Resume and second swing completed two deliveries with exactly two collected Stamps.",
+      "verification_artifact": "saved_identifiers_fix"
+    },
+    {
+      "defect": "Fixed-step rounding could leave a negative accumulator and reject a legitimate checkpoint save.",
+      "verification": "Focused Godot regression reproduced the numerical boundary and retained strict malformed-save rejection. This browser pass separately saved and reloaded a populated route, completed it through ordinary holds, and preserved settlement across another reload.",
+      "verification_artifact": "final",
+      "boundary_forced_in_browser": false
+    }
+  ],
+  "evidence_limits": [
+    "The baseline artifact supplied full app-area, Daily completion and Endless banking observations. The layout-fix artifact supplied pause/reload and unavailable-reward checks plus its own successful campaign/purchase smoke. The current final artifact supplied only the separately enumerated regression pass.",
+    "The current final pass did not repeat complete Daily or Endless runs, rewarded fallback, all four settings toggles, moving pause/reload, workshop scrolling or all Play Games controls. Those historical observations remain tied to earlier hashes.",
+    "Daily repeated-completion bonus protection was not independently replay-tested through these browser passes.",
+    "Browser wheel scrolling, when recorded for an earlier build, does not prove Android body-drag/touch scrolling; native verification is separate.",
+    "Earlier layout-fix replay attempts failed during delayed rendering/input observations while other desktop work was active. The cause was not established; a later clean pass succeeded on those same historical bytes.",
+    "Genuine browser screenshots were inspected through the supported tool. No local browser screenshot file or Android screenshot provenance is claimed.",
+    "No physical-device, native AdMob earned/dismiss callback, listening, vibration or production Play Games acceptance is established by this record.",
+    "This does not establish performance targets or completion of all 60 campaign routes in browser runtime."
+  ],
+  "cleanup": "Task-owned game tabs were closed and temporary viewport overrides reset after each pass. The loopback server remains temporarily available for final review inspection and will be stopped afterward. The prior unmarked generated connection-error tab was not selected or retried after its earlier URL-policy block.",
+  "publication": "This record does not claim a public repository, remote CI, hosted Web deployment or Google Play publication.",
+  "historical_layout_fix_runtime": {
+    "artifact": "layout_fix",
+    "layout_and_recovery": {
+      "viewports": [
+        {
+          "width": 432,
+          "height": 900
+        },
+        {
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "home_and_hud": "Horizontal readable counters, compact menus and a shallow gameplay HUD with the playfield visible at both sizes.",
+      "claimed_gift": "Disabled Gift opened today button with Your next parcel arrives tomorrow caption, using the preserved claim.",
+      "existing_save_restored": "102 Stamps and 216 XP survived the updated export.",
+      "earned_errand": "Neighborhood round claim paid 18 Stamps once and changed its control to Claimed; Home showed 120 Stamps.",
+      "moving_pause_reload": "Two Doors Down was paused during movement and reloaded to an explicit Resume prompt; it did not resume automatically.",
+      "failure_and_reward_fallback": "A failed recovery paid nothing. The optional Web rewarded-ad action reported unavailable and did not revive the courier.",
+      "route_detail": "The route map and First-Class Flight replay detail were entered through their visible controls."
+    },
+    "clean_smoke": {
+      "observed_by": "Coordinating game worker",
+      "execution_conditions": "Builds and the task-owned emulator were stopped before this isolated browser pass.",
+      "viewport": {
+        "width": 432,
+        "height": 900
+      },
+      "ordinary_hold_durations_ms": [
+        1350,
+        1150
+      ],
+      "campaign": {
+        "route": "First-Class Flight",
+        "district": "Sunporch Row",
+        "stars": 2,
+        "deliveries": 2,
+        "clean_landings": 2,
+        "collected_stamps": 2,
+        "seconds": 28.0,
+        "payout_stamps": 22,
+        "payout_xp": 46
+      },
+      "settlement_reload": {
+        "stamps_before_reload": 142,
+        "stamps_after_reload": 142,
+        "xp_before_reload": 262,
+        "xp_after_reload": 262,
+        "next_route": 2,
+        "duplicate_payout": false
+      },
+      "purchase_reload": {
+        "upgrade": "Cloudsoles",
+        "level_before": 0,
+        "cost": 45,
+        "stamps_before": 142,
+        "stamps_after": 97,
+        "level_after_reload": 1,
+        "stamps_after_reload": 97,
+        "next_cost_after_reload": 95,
+        "longline_grip_retained_level": 1
+      },
+      "console_errors_warnings": []
+    },
+    "historical_scope": "Observed on the layout-fix revision only; not relabeled as the later touch-scroll revision."
+  },
+  "historical_touch_scroll_runtime": {
+    "artifact": "touch_scroll_fix",
+    "status": "PASS_FOR_DECLARED_SCOPE",
+    "recorded_at_utc": "2026-11-26T04:03:05.100085+00:00",
+    "observed_by": "Coordinating game worker",
+    "scope": "Post-touch-scroll-fix Web regression: normal campaign replay, settlement reload, earned-currency purchase/reload, existing gift/quest state, saved reduced-motion preference, menu wheel scrolling and portrait/landscape layout.",
+    "execution_conditions": "Serialized browser window after exports and static checks completed; no native gameplay ran concurrently.",
+    "observations": {
+      "inherited_home": {
+        "stamps": 97,
+        "xp": 262,
+        "next_route": 2
+      },
+      "route01_replay": {
+        "holds_ms": [
+          1350,
+          1150
+        ],
+        "deliveries": 2,
+        "clean_landings": 2,
+        "collected_stamps": 2,
+        "seconds": 20.8,
+        "stars": 2,
+        "payout_stamps": 22,
+        "payout_xp": 46
+      },
+      "home_after_settlement": {
+        "stamps": 119,
+        "xp": 308
+      },
+      "reload_after_settlement": {
+        "stamps": 119,
+        "xp": 308,
+        "duplicate_payout": false
+      },
+      "purchase": {
+        "gear": "Windweave Cape",
+        "cost": 45,
+        "level_before": 0,
+        "level_after": 1,
+        "stamps_before": 119,
+        "stamps_after": 74
+      },
+      "reload_after_purchase": {
+        "stamps": 74,
+        "xp": 308,
+        "windweave_level": 1,
+        "longline_level": 1,
+        "cloudsoles_level": 1,
+        "next_level_cost": 95
+      },
+      "workshop_scroll": "ordinary browser wheel reached final Parcel Watch card; not native touch proof",
+      "daily": "Gift opened today disabled, neighborhood quest Claimed; no extra payout clicked",
+      "settings": {
+        "initial_music": true,
+        "initial_effects": true,
+        "initial_vibration": true,
+        "reduced_motion_before": false,
+        "reduced_motion_after": true,
+        "reduced_motion_after_reload": true
+      },
+      "viewports": [
+        [
+          432,
+          900
+        ],
+        [
+          960,
+          540
+        ]
+      ],
+      "visuals": "readable compact HUD, title and currency, landscape Home and Settings settled correctly after resize",
+      "console_errors_warnings": []
+    },
+    "native_touch_scroll_claimed": false,
+    "screenshots": "Genuine tool-visible browser frames inspected; no screenshot file exported or claimed."
+  },
+  "historical_saved_identifiers_runtime": {
+    "artifact": "saved_identifiers_fix",
+    "status": "PASS_FOR_DECLARED_SCOPE",
+    "recorded_at_utc": "2026-11-26T06:29:47.831004+00:00",
+    "observed_by": "Coordinating game worker",
+    "scope": "Final saved-identifier fix: ordinary campaign replay with a populated delivery pause/reload, explicit resume, completed settlement and another reload; retained settings, service fallback, and responsive visual inspection.",
+    "execution_conditions": "Serialized isolated browser pass; Android emulator parked at Home, no native gameplay or engine/build operation ran concurrently.",
+    "observations": {
+      "inherited_home": {
+        "stamps": 74,
+        "xp": 308,
+        "next_route": 2
+      },
+      "populated_pause_reload": {
+        "route": "First-Class Flight",
+        "ordinary_first_hold_ms": 1350,
+        "before_reload": "Pause screen with first rooftop visibly marked DELIVERED; first airborne Stamp already collected.",
+        "after_reload": "Saved delivery opened paused and required the visible Resume delivery control. The same first rooftop remained DELIVERED; its collected token did not reappear.",
+        "after_explicit_resume": {
+          "deliveries": 1,
+          "collected_stamps": 1,
+          "clean_landings": 1,
+          "displayed_seconds_left": 35
+        },
+        "no_state_injection": true
+      },
+      "route01_replay": {
+        "holds_ms": [
+          1350,
+          1150
+        ],
+        "deliveries": 2,
+        "clean_landings": 2,
+        "collected_stamps": 2,
+        "seconds": 21.5,
+        "stars": 2,
+        "payout_stamps": 22,
+        "payout_xp": 46
+      },
+      "home_after_settlement": {
+        "stamps": 96,
+        "xp": 354
+      },
+      "reload_after_settlement": {
+        "stamps": 96,
+        "xp": 354,
+        "next_route": 2,
+        "duplicate_payout": false
+      },
+      "settings_retained": {
+        "music": true,
+        "effects": true,
+        "vibration": true,
+        "reduced_motion": true
+      },
+      "privacy_fallback": "Ordinary Ad privacy choices click displayed that advertising privacy options are available in the Android app.",
+      "journal": {
+        "rank": 2,
+        "xp": 354,
+        "routes_completed": 6,
+        "parcels_delivered": 18,
+        "clean_landings": 18,
+        "best_endless_shift": 1
+      },
+      "play_games_fallback": "After ordinary journal scrolling, all three visible Google Play Games, achievements and leaderboards controls independently reported unconfigured services and local achievements/records. No backend access was claimed.",
+      "viewports": [
+        [
+          432,
+          900
+        ],
+        [
+          960,
+          540
+        ]
+      ],
+      "visuals": "Full title, currency and compact HUD remained readable. Generated loading artwork and actual rooftop gameplay inspected. The first immediate resize frame was transitional; subsequent settled portrait/landscape frames rendered correctly.",
+      "console_errors_warnings": []
+    },
+    "native_touch_scroll_claimed": false,
+    "screenshots": "Genuine tool-visible browser frames inspected. No local browser screenshot export or Android capture provenance is claimed."
+  },
+  "final_runtime": {
+    "artifact": "final",
+    "status": "PASS_FOR_DECLARED_SCOPE",
+    "recorded_at_utc": "2026-11-26T08:06:15.835611+00:00",
+    "observed_by": "Coordinating game worker",
+    "scope": "Actual browser regression of the variable-frame save repair: populated campaign pause/reload, explicit Resume, completion and payout reload, retained settings, privacy fallback and responsive layout.",
+    "execution_conditions": "Serialized isolated-browser pass; Android was parked on a stable failure screen with no SDK action or ad request, and no engine/export process ran concurrently.",
+    "observations": {
+      "inherited_home": {
+        "stamps": 96,
+        "xp": 354,
+        "next_route": 2
+      },
+      "populated_pause_reload": {
+        "route": "First-Class Flight",
+        "ordinary_first_hold_ms": 1350,
+        "before_reload": "Normal Pause after a first delivered rooftop and collected airborne Stamp; no save error.",
+        "after_reload": "Saved delivery opened paused with Delivery saved text and visible Resume. The same rooftop remained DELIVERED and its collected token did not reappear.",
+        "after_explicit_resume": {
+          "deliveries": 1,
+          "collected_stamps": 1,
+          "clean_landings": 1,
+          "displayed_seconds_left": 31
+        },
+        "no_state_injection": true
+      },
+      "route01_replay": {
+        "holds_ms": [
+          1350,
+          1150
+        ],
+        "deliveries": 2,
+        "clean_landings": 2,
+        "collected_stamps": 2,
+        "seconds": 26.9,
+        "stars": 2,
+        "payout_stamps": 22,
+        "payout_xp": 46
+      },
+      "home_after_settlement": {
+        "stamps": 118,
+        "xp": 400,
+        "rank": 3
+      },
+      "reload_after_settlement": {
+        "stamps": 118,
+        "xp": 400,
+        "rank": 3,
+        "next_route": 2,
+        "duplicate_payout": false
+      },
+      "settings_retained": {
+        "music": true,
+        "effects": true,
+        "vibration": true,
+        "reduced_motion": true
+      },
+      "privacy_fallback": "Ordinary Ad privacy choices click displayed that advertising privacy options are available in the Android app.",
+      "viewports": [
+        [
+          432,
+          900
+        ],
+        [
+          960,
+          540
+        ]
+      ],
+      "responsive_observation": "Portrait Home, briefing, gameplay, Pause, results and settings were readable. The first resize frame was transitional; the settled landscape Home retained the full title, counters and all controls.",
+      "console_errors_or_warnings": [],
+      "saved_data_editing_or_time_acceleration": false
+    },
+    "native_touch_scroll_claimed": false,
+    "screenshots": {
+      "genuine_runtime_frames_inspected": true,
+      "local_image_file_exported": false,
+      "scope": "Supported browser tool frames were inspected; these are not Android store screenshots."
+    }
+  }
+}

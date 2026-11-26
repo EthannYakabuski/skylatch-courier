@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-normalized-journal.png",
+  "sha256": "956e0e6dc1139dff3e84533067046a9557c960b73447887be7f6f5dd0e8fd081",
+  "raw_sha256": "956e0e6dc1139dff3e84533067046a9557c960b73447887be7f6f5dd0e8fd081",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "journal",
+  "description": "The courier journal on the logical 7-inch Android emulator: actual accumulated deliveries, XP and earned achievement progress from native play.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-bc7e740523ca1a63",
+  "capture_started_at_utc": "2026-11-26T06:38:42.938Z",
+  "captured_at_utc": "2026-11-26T06:38:43.447Z",
+  "installed_apk_sha256": "bc7e740523ca1a635a81286e6251c11b1d664a67b18278a1d678e9085b7eeb96",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "journal",
+    "active_run": false,
+    "capture_view": "journal",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

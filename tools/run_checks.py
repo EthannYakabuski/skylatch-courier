@@ -15,6 +15,8 @@ import subprocess
 import sys
 import uuid
 
+from preserve_project import KNOWN_HOST_DIAGNOSTIC, diagnostics, run_engine
+
 ROOT = Path(__file__).resolve().parents[1]
 GAME_SUITES = (
     ("tests/test_catalog.gd", "CATALOG", 120),
@@ -24,6 +26,7 @@ GAME_SUITES = (
     ("tests/test_world.gd", "WORLD", 300),
 )
 SOURCE_CHECKS = (
+    ("tests/test_project_preservation.py", ()),
     ("tests/test_native_helpers.py", ()),
     ("tests/test_native_route_sequence.py", ()),
     ("tests/test_native_ads.py", ()),
@@ -38,18 +41,6 @@ SOURCE_CHECKS = (
     ("platform/tests/test_runtime_data.py", ()),
 )
 SOURCE_CHECK_TIMEOUT = 360  # Windows fsync-heavy mocked SDK journals need >180s.
-KNOWN_HOST_DIAGNOSTIC = "ERROR: Failed to read the root certificate store."
-FAILURE = re.compile(
-    r"SCRIPT ERROR|Parse Error|Assertion failed|^ERROR:|"
-    r"ObjectDB instances leaked|resources still in use at exit|Pages in use exist at exit",
-    re.IGNORECASE,
-)
-
-
-def diagnostics(stdout: str, stderr: str) -> list[str]:
-    return [line for line in (stdout + "\n" + stderr).splitlines()
-            if line.strip() != KNOWN_HOST_DIAGNOSTIC and FAILURE.search(line.strip())]
-
 
 def marker_count(stdout: str, marker: str) -> int:
     receipts = [line.strip() for line in stdout.splitlines()
@@ -168,8 +159,12 @@ def main() -> int:
         env = isolated_environment(work / label)
         command, engine_log = engine_command(command, godot, work, label)
         print(f"Running {label}", flush=True)
-        result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True,
-                                text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        if command[0] == godot:
+            result = run_engine(command, root=ROOT, output=work / (label + ".project-source"),
+                                timeout=timeout, expected_sha=commit, env=env)
+        else:
+            result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True,
+                                    text=True, encoding="utf-8", errors="replace", timeout=timeout)
         (work / f"{label}.stdout.log").write_text(result.stdout, encoding="utf-8")
         (work / f"{label}.stderr.log").write_text(result.stderr, encoding="utf-8")
         step = {"name": label, "returncode": result.returncode,

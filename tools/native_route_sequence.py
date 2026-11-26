@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Finite, explicitly declared campaign touches on the coordinator-owned emulator.
+"""Finite, explicitly declared campaign/Daily touches on the coordinator-owned emulator.
 
-No solver, route selection, menu/ad input, retries, save writes, or clock changes.
+No solver, route selection, ad input, retries, save writes, or clock changes.
+An optional reviewed plan may resume one genuinely paused delivery first.
 This separate E2E method invokes the unchanged native_qa.py action for every
 gesture, preserving its full installed APK verification each time. It adds
 fixed-route checks and stops at observed checkpoints. This is scripted native
@@ -14,10 +15,12 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
 import time
+import uuid
 
 from native_qa import (AndroidTarget, PACKAGE, QAError, add_target_arguments,
                        atomic_json, relative_file, sha256_file, target_from_args,
@@ -73,10 +76,13 @@ def finite(value, label):
     return float(value)
 
 
-def check_observed_route_index(value, expected):
+def check_observed_route_index(value, expected, mode="campaign"):
     # Godot JSON restore can encode an integral route index as 0.0. Accept that
     # representation only; do not coerce strings/bools or round a different index.
-    if (type(value) not in (int, float) or not 0 <= value <= 59
+    if type(mode) is not str or mode not in ("campaign", "daily"):
+        raise QAError("Unsupported sequence mode")
+    low, high = (0, 59) if mode == "campaign" else (-1, -1)
+    if (type(value) not in (int, float) or not low <= value <= high
             or not math.isfinite(value) or value != int(value) or value != expected):
         raise QAError("Runtime run or route changed: invalid or mismatched route index")
 
@@ -98,9 +104,12 @@ def read_plan(path: Path) -> dict:
 
 
 def validate_plan(plan: dict) -> dict:
+    optional = {"resume_from_pause"} if isinstance(plan, dict) and "resume_from_pause" in plan else set()
     exact_keys(plan, {"schema_version", "label", "apk_sha256", "run_id", "route_id", "route_index",
                       "mode", "display", "viewport", "content_rect", "initial_delivered", "max_elapsed_seconds",
-                      "checkpoint_timeout_seconds", "gestures"}, "Plan")
+                      "checkpoint_timeout_seconds", "gestures"} | optional, "Plan")
+    if optional and type(plan["resume_from_pause"]) is not bool:
+        raise QAError("resume_from_pause must be an explicit boolean")
     integer(plan["schema_version"], 1, 1, "schema_version")
     if not isinstance(plan["label"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", plan["label"]):
         raise QAError("Use a unique lowercase sequence label")
@@ -109,9 +118,10 @@ def validate_plan(plan: dict) -> dict:
     for key in ("run_id", "route_id"):
         if not isinstance(plan[key], str) or not 1 <= len(plan[key]) <= 160 or any(ord(c) < 32 for c in plan[key]):
             raise QAError("Invalid " + key)
-    integer(plan["route_index"], 0, 59, "route_index")
-    if plan["mode"] != "campaign":
-        raise QAError("Only campaign routes are supported")
+    if type(plan["mode"]) is not str or plan["mode"] not in ("campaign", "daily"):
+        raise QAError("Only explicit campaign or daily routes are supported")
+    low, high = (0, 59) if plan["mode"] == "campaign" else (-1, -1)
+    integer(plan["route_index"], low, high, "route_index")
     exact_keys(plan["display"], {"width", "height", "density_dpi"}, "Display")
     for key in plan["display"]:
         integer(plan["display"][key], 1, 8192, "display " + key)
@@ -163,7 +173,6 @@ def run_sequence(target: AndroidTarget, plan: dict, *, clock=time.monotonic, sle
         with output.open("x", encoding="utf-8") as stream:
             stream.write('{"outcome":"reserved_pending_or_uncertain"}\n')
             stream.flush()
-            import os
             os.fsync(stream.fileno())
     except FileExistsError as exc:
         raise QAError("Sequence label already used; inspect its receipt, never retry blindly") from exc
@@ -181,6 +190,7 @@ def run_sequence(target: AndroidTarget, plan: dict, *, clock=time.monotonic, sle
     last_stamp = None
     last_frame = None
     last_time = None
+    owned_claim = None
 
     def save():
         record["command_journal"] = target.journal_path.relative_to(target.root).as_posix()
@@ -203,10 +213,10 @@ def run_sequence(target: AndroidTarget, plan: dict, *, clock=time.monotonic, sle
         run = observed.get("run")
         if not isinstance(run, dict):
             raise QAError("Runtime run evidence is missing")
-        expected = {"id": plan["run_id"], "route_id": plan["route_id"], "mode": "campaign"}
+        expected = {"id": plan["run_id"], "route_id": plan["route_id"], "mode": plan["mode"]}
         if any(type(run.get(k)) is not type(v) or run.get(k) != v for k, v in expected.items()):
             raise QAError("Runtime run or route changed")
-        check_observed_route_index(run.get("route_index"), plan["route_index"])
+        check_observed_route_index(run.get("route_index"), plan["route_index"], plan["mode"])
         integer(run.get("delivered"), 0, 32, "observed deliveries")
         stamp = finite(observed.get("monotonic_msec"), "runtime monotonic timestamp")
         frame = integer(observed.get("frame"), 0, 2**63 - 1, "runtime frame")
@@ -230,6 +240,85 @@ def run_sequence(target: AndroidTarget, plan: dict, *, clock=time.monotonic, sle
                 or observed.get("held") is not False or observed.get("pointer_id") != -1
                 or run["delivered"] != delivered):
             raise QAError("Expected active unpaused grounded delivery checkpoint")
+
+    def no_pending_reward(observed):
+        request, reward = observed.get("fullscreen_request"), observed.get("reward_request")
+        if (not isinstance(request, dict) or request.get("active") is not False
+                or request.get("pending") is not False or not isinstance(reward, dict)
+                or (reward and (reward.get("state") not in ("consumed", "cancelled")
+                                or reward.get("run_id") != plan["run_id"]))):
+            raise QAError("Fullscreen or pending reward state blocks Resume")
+
+    def resume_button(observed):
+        run = observed["run"]
+        if (observed.get("screen") != "pause" or observed.get("capture_view") != "pause"
+                or observed.get("active_run") is not False or observed.get("paused") is not True
+                or observed.get("focused") is not True or observed.get("fullscreen_ad") is not False
+                or run.get("status") != "playing" or run.get("grounded") is not True
+                or observed.get("held") is not False or observed.get("pointer_id") != -1
+                or run["delivered"] != plan["initial_delivered"]):
+            raise QAError("Resume requires the exact paused grounded delivery checkpoint")
+        no_pending_reward(observed)
+        if observed.get("viewport") != plan["viewport"]:
+            raise QAError("Viewport differs from the explicitly observed plan")
+        buttons = observed.get("buttons")
+        if not isinstance(buttons, list):
+            raise QAError("Visible Resume button bounds are missing")
+        found = [b for b in buttons if isinstance(b, dict) and b.get("text") == "Resume delivery"]
+        if len(found) != 1 or found[0].get("disabled") is not False:
+            raise QAError("One exact enabled Resume delivery button is required")
+        rect = found[0].get("rect")
+        if not isinstance(rect, list) or len(rect) != 4:
+            raise QAError("Visible Resume bounds are malformed")
+        x, y, w, h = (finite(v, "Resume bounds") for v in rect)
+        vw, vh = plan["viewport"]
+        # Telemetry reports clipped visible bounds, not original widget bounds.
+        # A conservative interior rectangle is evidence for a safe visible tap.
+        if min(w, h) < 40 or min(x, y) < 12 or x + w > vw - 12 or y + h > vh - 12:
+            raise QAError("Visible Resume bounds lack the required interior margin")
+        px, py = x + w / 2, y + h / 2
+        for button in buttons:
+            if button is found[0]:
+                continue
+            other = button.get("rect") if isinstance(button, dict) else None
+            if not isinstance(other, list) or len(other) != 4:
+                raise QAError("Other visible button bounds are malformed")
+            bx, by, bw, bh = (finite(v, "button bounds") for v in other)
+            if bw <= 0 or bh <= 0 or (bx <= px <= bx + bw and by <= py <= by + bh):
+                raise QAError("Visible Resume center conflicts with another button")
+        cx, cy, cw, ch = plan["content_rect"]
+        return {"rect": rect, "x": round(cx + px * cw / vw), "y": round(cy + py * ch / vh)}
+
+    def create_claim(digest):
+        nonlocal owned_claim
+        claim = hashlib.sha256((PACKAGE + "\n" + digest + "\n" + plan["run_id"]).encode()).hexdigest()
+        path = folder / "consumed-runs" / (claim + ".json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        data = {"sequence": output.name, "run_id": plan["run_id"], "consumed_before_input": True}
+        if plan.get("resume_from_pause", False):
+            data["resume_invocation"] = uuid.uuid4().hex
+        raw = json.dumps(data).encode("utf-8")
+        try:
+            with path.open("xb") as stream:
+                stream.write(raw)
+                stream.flush()
+                os.fsync(stream.fileno())
+                identity = os.fstat(stream.fileno())
+        except FileExistsError as exc:
+            raise QAError("This run already has a consumed sequence; do not retry") from exc
+        # Ownership is acquired only after this invocation's exclusive durable write.
+        # File identity is device/inode, plus exact invocation bytes. Windows
+        # fstat/stat creation timestamps can differ slightly after handle close.
+        owned_claim = (path, raw, (identity.st_dev, identity.st_ino))
+
+    def check_owned_claim():
+        if owned_claim is None:
+            raise QAError("Resume claim was not created by this invocation")
+        path, raw, identity = owned_claim
+        stat = path.stat()
+        if (path.is_symlink() or (stat.st_dev, stat.st_ino) != identity
+                or path.read_bytes() != raw):
+            raise QAError("Invocation-owned Resume claim changed")
 
     def safe_point(observed, gesture):
         viewport = observed.get("viewport")
@@ -276,19 +365,58 @@ def run_sequence(target: AndroidTarget, plan: dict, *, clock=time.monotonic, sle
                             "installed_path": installed_path, "verified_at_utc": utc_now()}
         save()
         before = observe()
+        if plan.get("resume_from_pause", False):
+            button = resume_button(before)
+            create_claim(digest)
+            resume = {"before": before, "button": button, "outcome": "pending_or_uncertain",
+                      "dispatch_started_at_utc": utc_now(),
+                      "claim": owned_claim[0].relative_to(target.root).as_posix(),
+                      "visible_bounds_scope": "Conservative visible rectangle; original widget clipping is not known"}
+            record["resume"] = resume
+            save()
+
+            def before_resume(observed):
+                if (target.apk_sha256 != plan["apk_sha256"] or target.session != initial_session
+                        or sha256_file(target.session_path) != session_hash):
+                    raise QAError("Identity changed in Resume pre-input verification")
+                check_owned_claim()
+                current = validate_observed(observed)
+                if resume_button(current) != button:
+                    raise QAError("Visible Resume geometry changed before input")
+                resume["before"] = current
+                resume["verified_apk_sha256"] = target.apk_sha256
+                save()
+
+            target.before_gesture = before_resume
+            def resume_budget():
+                fixed_identity()
+                # Recheck the visible target after inherited display checks,
+                # still paused, without replacing any inherited verification.
+                target.game_observation("pause")
+                check_owned_claim()
+                budget()
+            target.before_input_budget = resume_budget
+            try:
+                target.action("tap", argparse.Namespace(x=button["x"], y=button["y"], expect_view="pause"))
+            finally:
+                target.before_gesture = None
+                target.before_input_budget = None
+            resume["dispatch_completed_at_utc"] = utc_now()
+            save()
+            before = observe()
+            active(before, plan["initial_delivered"])
+            no_pending_reward(before)
+            if (before["monotonic_msec"] <= resume["before"]["monotonic_msec"]
+                    or before["frame"] <= resume["before"]["frame"]):
+                raise QAError("Resume did not produce a newer active frame and timestamp")
+            resume.update(outcome="observed_active_checkpoint", after=before)
+            save()
         active(before, plan["initial_delivered"])
         # A run can be consumed only once, even using a different plan/label.
-        claim = hashlib.sha256((PACKAGE + "\n" + digest + "\n" + plan["run_id"]).encode()).hexdigest()
-        claim_path = folder / "consumed-runs" / (claim + ".json")
-        claim_path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            with claim_path.open("x", encoding="utf-8") as stream:
-                json.dump({"sequence": output.name, "run_id": plan["run_id"], "consumed_before_input": True}, stream)
-                stream.flush()
-                import os
-                os.fsync(stream.fileno())
-        except FileExistsError as exc:
-            raise QAError("This run already has a consumed sequence; do not retry") from exc
+        if plan.get("resume_from_pause", False):
+            check_owned_claim()
+        else:
+            create_claim(digest)
         previous = plan["initial_delivered"]
         for index, gesture in enumerate(plan["gestures"]):
             active(before, previous)
@@ -300,6 +428,9 @@ def run_sequence(target: AndroidTarget, plan: dict, *, clock=time.monotonic, sle
             save()
             def before_dispatch(observed):
                 nonlocal before
+                if plan.get("resume_from_pause", False):
+                    check_owned_claim()
+                    no_pending_reward(observed)
                 if (target.apk_sha256 != plan["apk_sha256"] or target.session != initial_session
                         or sha256_file(target.session_path) != session_hash):
                     raise QAError("Identity changed in the pre-input verification")

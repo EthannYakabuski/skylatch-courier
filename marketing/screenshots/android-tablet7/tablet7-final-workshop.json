@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-final-workshop.png",
+  "sha256": "f7844b4a784188f320d31f8119e7523b8b570d99033a37c10c06d0dfc7ced0ec",
+  "raw_sha256": "f7844b4a784188f320d31f8119e7523b8b570d99033a37c10c06d0dfc7ced0ec",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "workshop",
+  "description": "Actual 7-inch Workshop showing earned-currency equipment and retained Cloudsoles level 1 on the final APK.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:08:18.199Z",
+  "captured_at_utc": "2026-11-26T14:08:18.839Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "workshop",
+    "active_run": false,
+    "capture_view": "workshop",
+    "run_id": "route-51-1795701523-71",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}

@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet10/tablet10-copy-final-foundry-map.png",
+  "sha256": "023f972c12804c1f7dd49bac8e03c9b6047300e44793f2a6cee95a581dbbbb29",
+  "raw_sha256": "023f972c12804c1f7dd49bac8e03c9b6047300e44793f2a6cee95a581dbbbb29",
+  "width": 1200,
+  "height": 1920,
+  "profile": "tablet10",
+  "view": "route_map",
+  "description": "Actual final 10-inch Foundry Quarter route map with legitimately earned Route 31\u00e2\u20ac\u201c40 grading stars.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:36:31.576Z",
+  "captured_at_utc": "2026-11-26T14:36:32.830Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 1200,
+    "height": 1920,
+    "density_dpi": 220,
+    "logical_diagonal_inches": 10.292,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "map",
+    "active_run": false,
+    "capture_view": "route_map",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}

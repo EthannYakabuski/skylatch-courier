@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-final-journal.png",
+  "sha256": "1370860defa43f3c0a6a0cea38a8afe9816e38ae802f423dcb4e9d108208799d",
+  "raw_sha256": "1370860defa43f3c0a6a0cea38a8afe9816e38ae802f423dcb4e9d108208799d",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "journal",
+  "description": "Final 7-inch Journal with genuine earned campaign statistics and achievement badges from the QA save.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:09:49.487Z",
+  "captured_at_utc": "2026-11-26T14:09:50.199Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "journal",
+    "active_run": false,
+    "capture_view": "journal",
+    "run_id": "route-51-1795701523-71",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}

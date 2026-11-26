@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-normalized-journal.png",
+  "sha256": "333f2890c3feb281a0816425c11cafddb5704bd1af6f11f725b389814eee9c6f",
+  "raw_sha256": "333f2890c3feb281a0816425c11cafddb5704bd1af6f11f725b389814eee9c6f",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "journal",
+  "description": "Actual final Android delivery journal with earned local progress, achievement badges and offline records.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-bc7e740523ca1a63",
+  "capture_started_at_utc": "2026-11-26T05:56:48.344Z",
+  "captured_at_utc": "2026-11-26T05:56:49.072Z",
+  "installed_apk_sha256": "bc7e740523ca1a635a81286e6251c11b1d664a67b18278a1d678e9085b7eeb96",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "journal",
+    "active_run": false,
+    "capture_view": "journal",
+    "run_id": "route-04-1795672424-6",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

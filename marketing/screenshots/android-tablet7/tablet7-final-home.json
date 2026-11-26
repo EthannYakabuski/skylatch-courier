@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-final-home.png",
+  "sha256": "ec9f414d0b236332fa5bc1d4ea3f5a6cb73496c4ddcdec6518b5027f95df1db5",
+  "raw_sha256": "ec9f414d0b236332fa5bc1d4ea3f5a6cb73496c4ddcdec6518b5027f95df1db5",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "home",
+  "description": "Final APK Home on the logical 7-inch emulator after genuinely earning Route 52 unlock; any visible Google test banner is retained QA evidence only.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:02:46.528Z",
+  "captured_at_utc": "2026-11-26T14:02:47.288Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "home",
+    "active_run": false,
+    "capture_view": "home",
+    "run_id": "route-51-1795701523-71",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": false,
+  "store_selection_note": "Visible Google test-ad creative; retained unchanged as QA evidence, excluded from store selection."
+}

@@ -28,6 +28,13 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def is_store_eligible(capture: dict) -> bool:
+    """Eligibility curates store views; it never exempts retained raw evidence."""
+    eligible = capture.get("store_eligible", True)
+    require(type(eligible) is bool, f"Capture store_eligible must be a boolean: {capture.get('path')}")
+    return eligible
+
+
 def read_json(path: Path) -> dict:
     require(path.is_file(), f"Missing JSON: {path.name}")
     value = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -109,7 +116,8 @@ def validate_captures(staging: bool = False, root: Path = ROOT) -> dict:
     empty = {profile: sorted(REQUIRED_VIEWS) for profile in sorted(PROFILES)}
     if not manifest_path.is_file():
         require(staging, "Runtime capture provenance is missing; final store acceptance is pending")
-        return {"status": "PENDING", "captures": 0, "missing_final_views": empty,
+        return {"status": "PENDING", "captures": 0, "final_apk_captures": 0,
+                "store_eligible_final_apk_captures": 0, "store_ineligible_paths": [], "missing_final_views": empty,
                 "claim": "No native capture evidence recorded."}
     manifest = read_json(manifest_path)
     public_strings(manifest)
@@ -123,8 +131,11 @@ def validate_captures(staging: bool = False, root: Path = ROOT) -> dict:
     paths, hashes = set(), set()
     final_views = {profile: set() for profile in PROFILES}
     final_count = 0
+    eligible_final_count = 0
+    excluded_paths = []
     for capture in captures:
         require(isinstance(capture, dict), "Capture record must be an object")
+        eligible = is_store_eligible(capture)
         name = capture.get("path")
         path = contained(root, name)
         require(path.is_relative_to(capture_root.resolve()), f"Capture outside screenshot directory: {name}")
@@ -168,18 +179,24 @@ def validate_captures(staging: bool = False, root: Path = ROOT) -> dict:
                 f"Gameplay frame has no active run: {name}")
         require(view != "results" or state["active_run"] is False,
                 f"Results frame still has an active run: {name}")
+        if not eligible:
+            excluded_paths.append(name)
         if source_id == final_source:
-            final_views[profile].add(view)
             final_count += 1
+            if eligible:
+                final_views[profile].add(view)
+                eligible_final_count += 1
     require(staging or set(sources) == set(validated_sources), "Unreferenced capture source")
     missing = {profile: sorted(REQUIRED_VIEWS - views) for profile, views in sorted(final_views.items())}
     incomplete = any(missing.values())
     require(staging or not incomplete, "Missing final-APK native views: " + json.dumps(missing, sort_keys=True))
     return {"status": "PENDING" if incomplete else "PASS", "captures": len(captures),
             "final_apk_captures": final_count, "final_source_id": final_source,
+            "store_eligible_final_apk_captures": eligible_final_count,
+            "store_ineligible_paths": sorted(excluded_paths),
             "final_apk_sha256": validated_sources.get(final_source), "missing_final_views": missing,
             "source_identities": len(validated_sources), "android_profiles": sorted(p for p, v in final_views.items() if v),
-            "claim": "Recorded raw-image and source integrity only; separate native acceptance records actual interaction and ad tests."}
+            "claim": "All retained captures passed raw-image and source integrity checks. Final APK capture count includes excluded QA evidence; required store views count only store-eligible final captures. Separate native acceptance records actual interaction and ad tests."}
 
 
 def validate(staging: bool = False, root: Path = ROOT) -> dict:

@@ -1,40 +1,53 @@
 # Skylatch Courier
 
-**Hold to swing. Lift to fly. Land to deliver.** A portrait Android arcade prototype built in Godot 4.5.1 Compatibility, with scenic miniature-city 3D and deterministic movement in a 2D plane.
+**Hold to swing. Lift to fly. Land to deliver.** Guide a courier across a miniature rooftop city using one-finger latch-and-release controls. Campaign play spans 60 authored routes in six districts, with Daily dispatches, Endless Post, earned upgrades, gifts, quests, 20 achievements and three records.
 
-Sixty authored routes cross six districts, from Sunporch Row to Cloudpost Summit. Complete deliveries, chase clean landings and optional airborne Stamps, improve five bounded equipment branches and return for Daily dispatches or Endless Post. Local progression includes courier XP, stars, quests, daily gifts, 20 achievements and three records. Production Play Games configuration is deliberately blank/disabled; AdMob uses Google test IDs only.
+Android is primary; a single-threaded Web version provides browser play and local saves. The prototype uses a route-level delivery clock and time-based star grading. The separate timed-parcel priority mechanic proposed in the initial design was not implemented.
 
-This is a development prototype. Source fixtures, native Android observations, Web play and production service verification are different evidence classes. See [verification status](docs/VERIFICATION.md), the [initial design](INITIAL_VECTOR_PROMPT.txt) and the [native acceptance plan](docs/NATIVE_TEST_PLAN.md). Do not infer completion from the presence of code or promotional artwork.
+## Play locally
 
-## Build and checks
+The development APK is `build/android/skylatch-courier-test.apk`. It has a verified disposable development signature. Its companion `build/android/skylatch-courier-debug.aab` is **unsigned**, so it is not a Play-ready release. Exact hashes, packed-resource checks and signature classifications are in [package evidence](docs/android-package-evidence.json) and [signature evidence](docs/package-signatures.json).
 
-Open `project.godot` in Godot **4.5.1** using the Compatibility renderer. Android exports require matching templates, an Android SDK/JDK and the documented plugin preparation. Follow [platform setup](docs/PLATFORM_SETUP.md); never reuse another game's production credentials, IDs or signing keys. The source uses Google test advertising configuration and local progress when native services are unavailable.
+Serve the Web export from the project directory. On this Windows desktop, use the installed Python executable from PowerShell:
 
-```text
-python tests/test_packaging.py
-python tools/build_achievement_import.py --self-test
-python tools/build_achievement_import.py --check
-python tools/run_checks.py --godot <Godot-4.5.1-executable>
+```powershell
+& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe" -m http.server 8765 --bind 127.0.0.1 --directory build/site
 ```
 
-`run_checks.py` includes the strict final native screenshot gate. Before genuine captures exist, its incomplete result is expected and must not be relabelled passing. For an explicitly incomplete material inspection only, use `python tools/validate_store.py --staging`.
+Open `http://127.0.0.1:8765/play/index.html`. For another installation, substitute its Python executable; `python3 -m http.server ...` works where Python 3 is available under that name. Direct `file://` gameplay is unsupported. After review/site assembly, the styled review is at `build/site/index.html` and `build/site/review/index.html`.
 
-Use `tools/build.ps1` for serialized Android/Web exports after reading its options and platform setup. Build outputs, local SDK settings, signing material, real saves and raw test logs remain under ignored/local paths. The APK uses development signing. The AAB's actual signing state must be read from its per-artifact signature receipt; the repository does not claim Play release readiness.
+## Verification status
 
-After a Web export exists at `build/site/play/index.html`, assemble a review without changing those game bytes:
+The current runtime source is `d4b6f6d`. Its actual Web regression passed the declared UI, gameplay, populated-save/reload, payout and unavailable-reward fallback scope. Current-APK Android play completed Routes 18-51 online, with verified earned continuations on Routes 29, 48, 49 and 50, plus separate introductory wins on phone and tablet. Real Google test-ad callbacks, unearned dismissal without a grant, populated background/cold restore and local UI/layouts were exercised. Earlier full Daily/Endless and critical interruption tests retain their own APK identities and are explicitly qualified by packed-code proofs and current regressions. Testing used individually selected controls and reviewed finite SDK sequences, not human playtesting; the initial 35-90-second human pacing target remains unverified.
 
-```text
-python tools/assemble_review.py
-python tools/assemble_site.py build/site --require-clean --expected-sha <final-commit>
-python -m http.server 8765 --bind 127.0.0.1 --directory build/site
+Overall native acceptance is **INCOMPLETE** because the requested offline-disconnection test is blocked. The verified core gameplay, ads, save/restart and UI scopes are accepted, with historical qualifications kept explicit. All 18 selected store views are reviewed: 12 original clean views and six fresh-save replacements; test-ad frames remain QA-only. Both task-owned emulators were restored to their original display profiles and closed with their recorded saves preserved. The final fresh-session Wi-Fi dump timed out before its first network-changing command, so offline gameplay is unverified. Physical-device performance, listening/haptics, production services and regional consent variants also remain unverified. See [verification](docs/VERIFICATION.md) and the artifact-specific receipts for the exact scope.
+
+## Services and deliverables
+
+AdMob uses Google test IDs. Home/results reserve banner space; interstitial opportunities occur after every third settled round on Next, Replay/Retry, Daily/Endless results' Back to the neighborhood, and failure-screen Back to the neighborhood. A successful campaign result's Home button bypasses this transition. A rewarded second chance is optional and requires the SDK earned callback, restores a checkpoint and requires explicit Resume. Web unavailability grants no ad reward. Production Play Games configuration is blank and disabled. [Platform setup](docs/PLATFORM_SETUP.md) documents later owner configuration.
+
+The project includes store copy, category/tag suggestions, app/feature/splash artwork, original notices and a proposed Night Airmail expansion. Genuine Android captures retain their raw pixels and APK provenance; the selected store set contains six distinct views for each logical phone, 7-inch and 10-inch profile.
+
+The achievement import ZIP is `marketing/play-games-achievements/skylatch-courier-achievements-google-play.zip`. It contains default-English metadata, the proven plural `AchievementsIconsMappings.csv` and 20 mapped 512-pixel icons. Its 855 points and Revealed states are disclosed prototype choices. Blank production-ID worksheets and validation instructions are in [achievement import](docs/ACHIEVEMENT_IMPORT.md). Nothing was imported into Play Console.
+
+## Build
+
+Use Godot 4.5.1 stable with matching export templates, Compatibility rendering, Java 17 and the documented Android SDK. Substitute your installed Godot path in these templates:
+
+```powershell
+$gamePython = "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"
+& $gamePython tools/run_checks.py --godot '<Godot-4.5.1-executable>'
+pwsh -File tools/build.ps1 -Godot '<Godot-4.5.1-executable>' -Python $gamePython -Target Web
+pwsh -File tools/build.ps1 -Godot '<Godot-4.5.1-executable>' -Python $gamePython -Target 'Android Test APK' -AndroidTemplate '<android_source.zip>'
+pwsh -File tools/build.ps1 -Godot '<Godot-4.5.1-executable>' -Python $gamePython -Target Android -AndroidTemplate '<android_source.zip>'
 ```
 
-Open `http://127.0.0.1:8765/` through an isolated supported browser. Godot Web must be served over HTTP rather than opened directly from disk. Site assembly records the source commit and exact Web file hashes. It neither configures hosting nor deploys; any CI/deployment links and results must be separately recorded against the exact revision.
+Serialize imports and exports. Tests use isolated profiles; strict final-capture requirements must remain intact. Keep keys, SDK settings, real saves and private logs out of source. A delivery bundle must bind accepted native evidence, a clean source revision and exact-commit local checks. Its `verification/receipts/local-checks.json` records the actual local result and named steps for that revision; historical fixture results are separate.
 
-## Store and achievement materials
+## Publication and licenses
 
-The [HTML review](review/index.html) distinguishes generated artwork from unmodified Android runtime screenshots. Store descriptions, tags, privacy/data draft, story and future Night Airmail proposal live in `marketing/store/`. `assets/brand/art-manifest.json` records generated art and derived icon/store exports. Kenney assets and their notices are documented in `docs/ASSET_AUDIT.md` and `LICENSES/`.
+The public repository is [EthannYakabuski/skylatch-courier](https://github.com/EthannYakabuski/skylatch-courier). [Publication history](docs/publication-status.json) is a dated creation record: fresh owner authorization enabled one successful normal-path creation, following two historical nonexecuted denials. It is not a live push or CI status.
 
-The [achievement import guide](docs/ACHIEVEMENT_IMPORT.md) describes the deterministic ZIP, 20 catalog-derived achievements, 855 proposed points, icon mappings and blank-ID worksheets. The ZIP's location is `marketing/play-games-achievements/skylatch-courier-achievements-google-play.zip`. No Play Console import or publication is performed by these tools.
+Use [GitHub Actions](https://github.com/EthannYakabuski/skylatch-courier/actions/workflows/ci.yml) for revision-specific runs. The delivered bundle's `verification/receipts/publication_final.json` records the actual final source SHA, verified remote main and exact CI run/job outcomes; it is authoritative for that handoff. Local and CI-built artifacts keep their separate identities. Pages is **NOT_DEPLOYED** and requires separate approval. No Play submission or purchase occurred.
 
-Original project work is Apache-2.0. Third-party assets/plugins retain their own licenses; see [NOTICE](NOTICE) and the preserved license files.
+Original work is Apache-2.0. Kenney assets, Godot and service plugins retain their original notices in [NOTICE](NOTICE), `LICENSES/` and the [asset audit](docs/ASSET_AUDIT.md).

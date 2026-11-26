@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet10/tablet10-copy-final-journal.png",
+  "sha256": "308073af69aac054c1bcf7f28210f189a4414ade1f1e9ea6b497b92497af9015",
+  "raw_sha256": "308073af69aac054c1bcf7f28210f189a4414ade1f1e9ea6b497b92497af9015",
+  "width": 1200,
+  "height": 1920,
+  "profile": "tablet10",
+  "view": "journal",
+  "description": "Actual final 10-inch Journal with legitimately earned campaign statistics and achievement badges.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:32:41.302Z",
+  "captured_at_utc": "2026-11-26T14:32:42.370Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 1200,
+    "height": 1920,
+    "density_dpi": 220,
+    "logical_diagonal_inches": 10.292,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "journal",
+    "active_run": false,
+    "capture_view": "journal",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}

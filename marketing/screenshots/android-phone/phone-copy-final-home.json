@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-copy-final-home.png",
+  "sha256": "b0920e1622869c2e1e7ed457f6caa06cf80d0b0958c9cc8f2b2033ef9f89b58e",
+  "raw_sha256": "b0920e1622869c2e1e7ed457f6caa06cf80d0b0958c9cc8f2b2033ef9f89b58e",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "home",
+  "description": "Final c363 APK Home on the logical phone emulator after exact-save-preserving display restart; any visible Google test creative is retained QA only.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:18:32.483Z",
+  "captured_at_utc": "2026-11-26T14:18:33.281Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "home",
+    "active_run": false,
+    "capture_view": "home",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": false,
+  "store_selection_note": "Visible Google test-ad creative; retained unchanged as QA evidence, excluded from store selection."
+}

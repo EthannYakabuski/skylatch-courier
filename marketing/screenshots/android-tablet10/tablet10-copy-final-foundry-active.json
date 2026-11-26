@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet10/tablet10-copy-final-foundry-active.png",
+  "sha256": "eb7a405298566e918ef532923b278694df497c6d3f5beae1fa54e23ac8ae11bb",
+  "raw_sha256": "eb7a405298566e918ef532923b278694df497c6d3f5beae1fa54e23ac8ae11bb",
+  "width": 1200,
+  "height": 1920,
+  "profile": "tablet10",
+  "view": "active_gameplay",
+  "description": "Actual final 10-inch active Crane Crossing replay after one ordinary delivery; moving-anchor Foundry scenery from legitimately earned Route 31, not a claim of completing this replay.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:38:17.008Z",
+  "captured_at_utc": "2026-11-26T14:38:17.950Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 1200,
+    "height": 1920,
+    "density_dpi": 220,
+    "logical_diagonal_inches": 10.292,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "play",
+    "active_run": true,
+    "capture_view": "active_gameplay",
+    "run_id": "route-31-1795703864-75",
+    "run_status": "playing",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": false
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}

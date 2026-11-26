@@ -76,6 +76,7 @@ class AndroidTarget:
         self.commands: list[dict] = []
         self.apk_sha256 = ""
         self.session: dict = {}
+        self._last_observation_result = None
         name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + "-" + os.urandom(4).hex() + ".json"
         self.journal_path = self.root / "build/native/commands" / name
 
@@ -94,6 +95,12 @@ class AndroidTarget:
             self._journal()
             raise QAError(f"ADB command did not complete; do not automatically retry: {exc}") from exc
         record.update(completed=True, returncode=result.returncode, ended_at_utc=utc_now())
+        if args == ("exec-out", "run-as", PACKAGE, "cat", OBSERVATION):
+            # Only this ephemeral debug file is eligible for a bounded reread.
+            # Retain both streams even when adb exits zero; stderr is never ignored.
+            self._last_observation_result = {"command_index": len(self.commands) - 1,
+                "args": list(args), "returncode": result.returncode,
+                "stdout": result.stdout, "stderr": result.stderr}
         if result.returncode:
             detail = result.stderr.decode("utf-8", "replace")[:1500]
             record.update(outcome="failed", stderr=detail)
@@ -178,8 +185,82 @@ class AndroidTarget:
             raise QAError("Ordinary game input requires a fresh focused non-ad UI observation")
         return observed
 
+    def _observation_diagnostic(self, result: dict, reason: str, eligible: bool, attempt: int) -> None:
+        folder = self.root / "build/native/observation-read-diagnostics" / self.journal_path.stem / ("command-%04d" % result["command_index"])
+        folder.mkdir(parents=True, exist_ok=False)
+        record = {"schema_version": 1, "scope": "PRIVATE ephemeral telemetry read; not gameplay acceptance",
+                  "command_journal": self.journal_path.relative_to(self.root).as_posix(),
+                  "command_index": result["command_index"], "args": result["args"],
+                  "returncode": result["returncode"], "reason": reason, "attempt": attempt,
+                  "eligible_for_single_reread": eligible, "recorded_at_utc": utc_now()}
+        for name in ("stdout", "stderr"):
+            data = result[name]
+            entry = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            # Preserve exact eligible bytes. Oversized invalid output is terminal,
+            # with length/hash retained instead of unbounded private artifacts.
+            if len(data) <= 65536:
+                path = folder / (name + ".private.bin")
+                with path.open("xb") as stream:
+                    stream.write(data)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                entry["raw_path"] = path.relative_to(self.root).as_posix()
+                entry["raw_complete"] = True
+            else:
+                entry["raw_complete"] = False
+                entry["raw_omitted_reason"] = "over 65536-byte diagnostic bound; no retry"
+            record[name] = entry
+        # If any evidence write fails, propagate the error before any reread.
+        atomic_json(folder / "receipt.private.json", record)
+        self.commands[result["command_index"]]["observation_diagnostic"] = (folder / "receipt.private.json").relative_to(self.root).as_posix()
+        self._journal()
+
+    def _observation_document(self) -> dict:
+        verified_session = dict(self.session)
+        verified_apk = self.apk_sha256
+        session_hash = sha256_file(self.session_path) if verified_session and verified_apk else None
+        for attempt in range(2):
+            self._last_observation_result = None
+            raw = self.call("exec-out", "run-as", PACKAGE, "cat", OBSERVATION, timeout=20 if attempt == 0 else 2)
+            result = self._last_observation_result
+            if (not isinstance(result, dict) or result.get("returncode") != 0
+                    or result.get("stdout") != raw or result.get("args") != ["exec-out", "run-as", PACKAGE, "cat", OBSERVATION]):
+                raise QAError("Runtime observation lacks a completed exact-command receipt; no retry")
+            if result["stderr"]:
+                self._observation_diagnostic(result, "nonempty stderr; no retry", False, attempt)
+                raise QAError("Runtime observation command returned stderr; stop without retry")
+            try:
+                decoded = raw.decode("utf-8", "strict")
+            except UnicodeDecodeError as exc:
+                self._observation_diagnostic(result, "invalid UTF-8; no retry", False, attempt)
+                raise QAError("Runtime observation is not strict UTF-8; no retry") from exc
+            try:
+                data = json.loads(decoded)
+            except json.JSONDecodeError as exc:
+                empty = not raw.strip(b" \t\r\n\v\f")
+                eligible = attempt == 0 and empty and len(raw) <= 65536 and session_hash is not None
+                self._observation_diagnostic(result, "empty/ASCII-whitespace" if empty else "nonempty malformed JSON; no retry", eligible, attempt)
+                if not eligible:
+                    raise QAError("Runtime observation is not valid JSON; no further read") from exc
+                # A successful command with empty telemetry can coincide with the
+                # debug writer's truncate/write. Recheck identity and foreground,
+                # never an action/profile/claim, before ONE identical file reread.
+                if sha256_file(self.session_path) != session_hash or self.session != verified_session:
+                    raise QAError("Session changed before telemetry reread")
+                if self.verify(foreground=False) != verified_apk or self.session != verified_session or sha256_file(self.session_path) != session_hash:
+                    raise QAError("APK/session identity changed before telemetry reread")
+                if self.foreground_component() != self.launcher_component():
+                    raise QAError("Foreground changed before telemetry reread")
+                continue
+            if not isinstance(data, dict):
+                raise QAError("Runtime observation must be an object")
+            if attempt and self.foreground_component() != self.launcher_component():
+                raise QAError("Foreground changed during telemetry reread")
+            return data
+        raise QAError("Runtime observation reread exhausted")
+
     def observation(self, expected_view: str | None = None) -> dict:
-        data = parse_json(self.text("exec-out", "run-as", PACKAGE, "cat", OBSERVATION), "Runtime observation")
+        data = self._observation_document()
         if data.get("platform") != "Android":
             raise QAError("Observation platform is not Android")
         device_now = float(self.text("shell", "date", "+%s"))

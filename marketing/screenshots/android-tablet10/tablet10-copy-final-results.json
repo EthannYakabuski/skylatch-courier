@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet10/tablet10-copy-final-results.png",
+  "sha256": "391054efc151a4d34dd8cd1ee48bcfdaa441ffea28e5f7c0f4144219d110ae1e",
+  "raw_sha256": "391054efc151a4d34dd8cd1ee48bcfdaa441ffea28e5f7c0f4144219d110ae1e",
+  "width": 1200,
+  "height": 1920,
+  "profile": "tablet10",
+  "view": "results",
+  "description": "Actual final 10-inch introductory route victory: two deliveries and two collected Stamps in a fresh ordinary replay, no continuation. The separate Foundry active image is not a full replay-completion claim; any visible test banner is QA only.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:42:00.334Z",
+  "captured_at_utc": "2026-11-26T14:42:02.222Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 1200,
+    "height": 1920,
+    "density_dpi": 220,
+    "logical_diagonal_inches": 10.292,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "results",
+    "active_run": false,
+    "capture_view": "results",
+    "run_id": "route-01-1795704062-76",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": false,
+  "store_selection_note": "Visible Google test-ad creative; retained unchanged as QA evidence, excluded from store selection."
+}

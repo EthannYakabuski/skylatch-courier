@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "game": "Skylatch Courier",
+  "record_kind": "dated_publication_history",
+  "as_of_utc": "2026-11-26T13:41:37Z",
+  "requested_repository": "EthannYakabuski/skylatch-courier",
+  "status": "PUBLIC_REPOSITORY_CREATED_AWAITING_AUDITED_PUSH",
+  "repository_created": true,
+  "push_completed": false,
+  "ci_status": "NOT_RUN",
+  "hosting_status": "NOT_DEPLOYED",
+  "repository": {
+    "full_name": "EthannYakabuski/skylatch-courier",
+    "url": "https://github.com/EthannYakabuski/skylatch-courier",
+    "id": 1473206609,
+    "visibility": "public",
+    "default_branch": "main",
+    "observed_at_utc": "2026-11-26T13:41:37Z",
+    "evidence_sha256": "93926e45f38564c8041da2c1b8390593882e1b35d51c7aa2ce5342d11d4f316c"
+  },
+  "history": [
+    {
+      "state": "EARLIER_REVIEW_DENIALS",
+      "attempts_known_not_executed": 2,
+      "review_reason": "The user authorized a one-day Android game-generation run, but not creating a public GitHub repository; this remains an external commitment requiring explicit authorization.",
+      "instruction_at_that_stage": "Complete independent local work; reconnection was not renewed public-publication authorization, and no alternate publication route was used.",
+      "current_block": false
+    },
+    {
+      "state": "FRESH_OWNER_AUTHORIZATION_AND_SUCCESSFUL_CREATION",
+      "owner_authorization": "The owner explicitly authorized pushing the public repository for this game.",
+      "result": "One normal-path public repository creation succeeded; an independent GitHub connector observation confirmed the public repository.",
+      "normal_path_creation_attempts_after_fresh_authorization": 1,
+      "command_exit_code": 0,
+      "source_push_in_that_creation_command": false,
+      "scope_note": "The earlier denials remain historical nonexecuted attempts. Fresh relevant permission and successful creation resolved the prior publication hold; they do not establish a source push or CI success."
+    }
+  ],
+  "next_publication_step": "Finish the source/privacy audit and final clean revision, then perform the authorized source push and verify remote main and required CI on that exact commit.",
+  "hosting_authorization": "Separate approval has not been given for this game; no Pages settings or deployment are claimed.",
+  "final_receipt_rule": "This tracked document is dated authorization/creation history. The final delivery publication receipt records the actual final commit, verified push and CI outcomes without requiring a documentation-only post-CI commit.",
+  "google_play_submission_or_import_performed": false,
+  "schedule_changes_performed": false
+}

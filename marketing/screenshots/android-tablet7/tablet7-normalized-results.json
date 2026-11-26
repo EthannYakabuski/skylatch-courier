@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-normalized-results.png",
+  "sha256": "8772700f54a50e63f01da88b17b41524bdd9e1a8040bcb350c8cb05c2a0c6049",
+  "raw_sha256": "8772700f54a50e63f01da88b17b41524bdd9e1a8040bcb350c8cb05c2a0c6049",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "results",
+  "description": "Daily replay completed on the logical 7-inch Android emulator: nine deliveries and twelve collected Stamps, with the normal 67-Stamp payout and no repeated first-win bonus.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-bc7e740523ca1a63",
+  "capture_started_at_utc": "2026-11-26T06:43:09.335Z",
+  "captured_at_utc": "2026-11-26T06:43:09.807Z",
+  "installed_apk_sha256": "bc7e740523ca1a635a81286e6251c11b1d664a67b18278a1d678e9085b7eeb96",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "results",
+    "active_run": false,
+    "capture_view": "results",
+    "run_id": "daily-2026-11-26-1795675250-9",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": false,
+  "store_selection_note": "Visible Google test-ad creative in previously reviewed historical frame; retained unchanged as QA evidence."
+}

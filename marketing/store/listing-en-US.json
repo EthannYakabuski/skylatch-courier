@@ -21,7 +21,7 @@
   "offline_note": "Core play and local progression work without Play Games sign-in. Ads require an available native service and network.",
   "monetization": {
     "banner": "Home and results, outside gameplay and touch-critical controls.",
-    "interstitial": "Opportunity on explicit Next/Retry after each third durably completed round.",
+    "interstitial": "Opportunity after every third settled round at Next, Replay/Retry, Back to the neighborhood after failure, or return from a Daily/Endless result.",
     "rewarded": "Explicit opt-in second chance after failure; earned callback only, durably settled once.",
     "purchases": "None.",
     "production_status": "Google sample test IDs only; production Play Games IDs blank/disabled."

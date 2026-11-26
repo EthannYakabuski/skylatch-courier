@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-fresh02-results.png",
+  "sha256": "7a3fd299460456edfc404817b5ae076afdef33f5c54a3157ab855e39bd9d7608",
+  "raw_sha256": "7a3fd299460456edfc404817b5ae076afdef33f5c54a3157ab855e39bd9d7608",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "results",
+  "description": "Phone emulator: Route 01 completed with two stars, two clean deliveries and a 22-Stamp reward.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T15:46:52.589Z",
+  "captured_at_utc": "2026-11-26T15:46:53.175Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "results",
+    "active_run": false,
+    "capture_view": "results",
+    "run_id": "route-01-1795707945-1",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

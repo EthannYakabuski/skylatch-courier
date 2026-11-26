@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/site/play build/engine-logs
-          timeout 240 Godot_v4.5.1-stable_linux.x86_64 --log-file "$PWD/build/engine-logs/web-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" --headless --path . --export-release Web build/site/play/index.html 2>&1 | tee build/export-web.log
+          python tools/preserve_project.py --godot "$RUNNER_TEMP/skylatch-godot/Godot_v4.5.1-stable_linux.x86_64" --expected-sha "$GITHUB_SHA" --receipt-dir "build/source-preservation/web-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --timeout 240 -- --log-file "$PWD/build/engine-logs/web-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" --headless --path . --export-release Web build/site/play/index.html 2>&1 | tee build/export-web.log
           python tools/run_checks.py --check-log build/export-web.log
           python tools/verify_web_export.py build/site/play --output build/web-export-validation.json
           python tools/assemble_site.py build/site --require-clean --expected-sha "$GITHUB_SHA"
@@ -65,6 +65,8 @@ jobs:
             build/checks/*/*.stderr.log
             build/checks/*/*.engine.log
             build/engine-logs/*.log
+            build/checks/*/*.project-source/**
+            build/source-preservation/**
             build/web-export-validation.json
           retention-days: 3
           if-no-files-found: warn
@@ -115,11 +117,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -p build/android build/engine-logs
           touch build/.gdignore
-          timeout 240 Godot_v4.5.1-stable_linux.x86_64 --log-file "$PWD/build/engine-logs/import-android-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" --headless --editor --path . --import --quit 2>&1 | tee build/import-android.log
+          python tools/preserve_project.py --godot "$RUNNER_TEMP/skylatch-godot/Godot_v4.5.1-stable_linux.x86_64" --expected-sha "$GITHUB_SHA" --receipt-dir "build/android/source-preservation/import-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --timeout 240 -- --log-file "$PWD/build/engine-logs/import-android-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" --headless --editor --path . --import --quit 2>&1 | tee build/import-android.log
           python tools/run_checks.py --check-log build/import-android.log
           python platform/prepare_android.py --template "$HOME/.local/share/godot/export_templates/4.5.1.stable/android_source.zip"
-          timeout 1200 Godot_v4.5.1-stable_linux.x86_64 --log-file "$PWD/build/engine-logs/aab-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" --headless --path . --export-debug Android build/android/skylatch-courier-debug.aab 2>&1 | tee build/export-aab.log
-          timeout 1200 Godot_v4.5.1-stable_linux.x86_64 --log-file "$PWD/build/engine-logs/apk-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" --headless --path . --export-debug 'Android Test APK' build/android/skylatch-courier-test.apk 2>&1 | tee build/export-apk.log
+          python tools/preserve_project.py --godot "$RUNNER_TEMP/skylatch-godot/Godot_v4.5.1-stable_linux.x86_64" --expected-sha "$GITHUB_SHA" --receipt-dir "build/android/source-preservation/aab-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --timeout 1200 -- --log-file "$PWD/build/engine-logs/aab-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" --headless --path . --export-debug Android build/android/skylatch-courier-debug.aab 2>&1 | tee build/export-aab.log
+          python tools/preserve_project.py --godot "$RUNNER_TEMP/skylatch-godot/Godot_v4.5.1-stable_linux.x86_64" --expected-sha "$GITHUB_SHA" --receipt-dir "build/android/source-preservation/apk-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --timeout 1200 -- --log-file "$PWD/build/engine-logs/apk-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.log" --headless --path . --export-debug 'Android Test APK' build/android/skylatch-courier-test.apk 2>&1 | tee build/export-apk.log
           python tools/run_checks.py --check-log build/export-aab.log --check-log build/export-apk.log
           python platform/tests/validate_platform.py --artifact build/android/skylatch-courier-debug.aab
           python platform/tests/validate_platform.py --artifact build/android/skylatch-courier-test.apk
@@ -151,3 +153,16 @@ jobs:
           path: build/android
           retention-days: 3
           if-no-files-found: error
+      - name: Retain Android diagnostics even on failure
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skylatch-courier-android-diagnostics-${{ github.sha }}
+          path: |
+            build/android/source-preservation/**
+            build/engine-logs/*.log
+            build/import-android.log
+            build/export-aab.log
+            build/export-apk.log
+          retention-days: 3
+          if-no-files-found: warn

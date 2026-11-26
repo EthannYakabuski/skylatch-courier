@@ -1,0 +1,51 @@
+{
+  "game": "Skylatch Courier",
+  "check": "Static development package signature classification",
+  "passed": true,
+  "policy": "APK signature must verify; development AAB may be genuinely unsigned or strictly verified. Unsigned is not a signature pass.",
+  "aab_archive_metadata": {
+    "manifest_present": false,
+    "signature_files": [],
+    "signature_file_present": false,
+    "signature_block_present": false
+  },
+  "artifact_bytes_unchanged": true,
+  "private_keystore_read": false,
+  "signing_performed": false,
+  "native_runtime_tested": false,
+  "play_submission_eligibility_verified": false,
+  "source_commit": "9a0aae3decd757aa46488e7b4b3f36d9d31ccdd1",
+  "files": {
+    "skylatch-courier-test.apk": {
+      "path": "build/android/skylatch-courier-test.apk",
+      "bytes": 277185033,
+      "sha256": "bc7e740523ca1a635a81286e6251c11b1d664a67b18278a1d678e9085b7eeb96",
+      "signature": {
+        "status": "valid",
+        "signature_verified": true,
+        "exit_code": 0,
+        "reason": "Official apksigner verified the APK signature.",
+        "certificate_sha256": [
+          "5a4b337957131be7c4c22014c559492ea439b0b2e85f9cf40bc194735e4ee1e5"
+        ],
+        "verified_schemes": [
+          "v2"
+        ],
+        "tool_output_sha256": "558975b249dbd7ece6549c44ee09d509b3bc490abac872fd8ea740c046631c93"
+      }
+    },
+    "skylatch-courier-debug.aab": {
+      "path": "build/android/skylatch-courier-debug.aab",
+      "bytes": 104569926,
+      "sha256": "ce31ba6291516de6fff7b1c622cda3c0070cba307b954feda7ca8a951e95b147",
+      "signature": {
+        "status": "unsigned",
+        "signature_verified": false,
+        "exit_code": 0,
+        "reason": "Archive is unsigned. Exit 0 is not a signature pass.",
+        "signer_certificate": null,
+        "tool_output_sha256": "7de4345174d9d50a27361a9df1eaae9a407b7abb62f99cba2ff36eaa92f620e0"
+      }
+    }
+  }
+}

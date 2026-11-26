@@ -1,0 +1,893 @@
+{
+  "game": "Skylatch Courier",
+  "passed": true,
+  "source_commit": "1f887414fd6973df5d2cf5a8681c87d0160ec941",
+  "native_runtime_tested": false,
+  "reports": [
+    {
+      "artifact": "build/site/play/index.pck",
+      "sha256": "30997b72c4ffad973278b6ea29915ce34237f5812d16acebbdeb2fe5e5b3b979",
+      "bytes": 12883264,
+      "icon_count": 23,
+      "icons": [
+        {
+          "source": "assets/achievements/first_post.png",
+          "source_sha256": "5acf7afc046f1269db3d41f4206583a92e9f4a03e452cf03dce2c72dd26415ee",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/first_post.png-3fddb8003ebc27b8418d5b230f56eaae.ctex",
+          "packed_texture_sha256": "cbd11a18c71f6cc68589c8c52faea53289af8217b3860cd1ba8ee80ed64ea143",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/neighborhood_regular.png",
+          "source_sha256": "8bcfbab270a51b64b061be42fd99d52d094212f888898dab2b3b1be106d3d5c5",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/neighborhood_regular.png-5bd64a1aea55fa1fedcb86bf7fe7b2bc.ctex",
+          "packed_texture_sha256": "bf659d1d2e824678f0f227c300e0333708d608b3f8804c052723911aaa298a67",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/citywide_service.png",
+          "source_sha256": "c6743670e5af7d1210ac5998b41f8db3b923abf2e576da172bc7f45e27c3de6b",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/citywide_service.png-5c1dd8fb55ad678ad4b910537974fb57.ctex",
+          "packed_texture_sha256": "2ab1e8a582abb59ae9f721e4d861458923826c8958589501495f9e18dabfbd77",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/always_delivers.png",
+          "source_sha256": "e5d4d29b604675a1df46089903e0d4180214966df30a0a7a1e6d277e241efaf0",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/always_delivers.png-c18e88571818bd7c8cc2b1ae68fea1bd.ctex",
+          "packed_texture_sha256": "5709c333468c9a72a29ee69b805c02719e1d0630acc5844e20e2237a39acec0c",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/parcel_party.png",
+          "source_sha256": "8d1890aa5685dca4c9fabc8a5cc00fccb242b68931a7d49ccfb7478b1b74312d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/parcel_party.png-d42404384299e173ec3cc2c33ea24aab.ctex",
+          "packed_texture_sha256": "7e30fcf517146394cfb00cbe57b61b7bda1ce2fba3aa24f3df07bf8475a4f870",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/express_network.png",
+          "source_sha256": "93eebad24cd2523846abc02c83b020c8971a12c8a18b6e0971827ef39d51751c",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/express_network.png-1d7d2a40563d45f2e0c1f6c5c95f362e.ctex",
+          "packed_texture_sha256": "dd36f51c9feacb7c9e8aef2f291076a2407c8ef1945bf96e5ae726cc54b58b3a",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/stamp_finder.png",
+          "source_sha256": "ae5c6be33268633ddfb90c171165f24537aaacf9a77408a7688577b0e7febfc2",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/stamp_finder.png-e5d4ac65bbbbbe654150bce2042ceefa.ctex",
+          "packed_texture_sha256": "a81e66f5bdf7010ca0843172e713fb95d545bffbc506ed73829e7022d6a97bef",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/stamp_album.png",
+          "source_sha256": "21ea46d84ae3deb3107c6aaf7725c4471076ea8b18d1fda98c4cd831f1920411",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/stamp_album.png-e4df6eab8d371dcf480baeaa1222edf7.ctex",
+          "packed_texture_sha256": "66b0e3a4c0ada48af1f03d7f6affebb05a1620fc0a93e543432d1479eb58ee40",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/soft_landing.png",
+          "source_sha256": "04c87590d688e89012f226cc268ea61002d72928889849bf3ab1bf3807d135c1",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/soft_landing.png-1389665f12041c93fed9573331985f15.ctex",
+          "packed_texture_sha256": "a812301776171a6c058c59208dd186b7f753bb56c6d7fbfb202ce46a590d6027",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/cloudstepper.png",
+          "source_sha256": "5a85f461271a5db19476b6d21f9fe26bed4f201045fbc552823dbe10452cf2ef",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/cloudstepper.png-cb9bb888fd2b7b0d83b2d7fab766de72.ctex",
+          "packed_texture_sha256": "d4d82224566a77809eedcf727def2aaccc14a8b02b492e1bdf98c3f0db783e6b",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/unbroken_route.png",
+          "source_sha256": "d84d451deac89331424990f36387f32d7d0185915a4161ac4645997d3821ec54",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/unbroken_route.png-1678cbacb9f46a3f9fbfdd4dde2bba98.ctex",
+          "packed_texture_sha256": "98adeeb869fa98b569d4b63829e95b4a046117c91bea918829b24e6ced6a4489",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/first_constellation.png",
+          "source_sha256": "32f0e437c9c533fede645b1c7a7543a6f909869db32781734ad90606a3e1e02d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/first_constellation.png-1d9aa7604e34c995fd95c119ca1d7748.ctex",
+          "packed_texture_sha256": "8eea3e691ef7f412e53a538455d2484418fc1dd504e3c43ea8f2edd31b21850a",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/sky_full_of_stars.png",
+          "source_sha256": "292e744151a1d726e33211ad7161f773763fedd36a6878e8bd6de4f3e84b3c42",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/sky_full_of_stars.png-db82e5ad58c3f348f54feaefebb91157.ctex",
+          "packed_texture_sha256": "57bd04c84eede91116b1cd9a6b2992f75e3aed2756d666a1265c3e5e791c68ea",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/six_district_post.png",
+          "source_sha256": "87410f54b1c2a89a722b81ba85deba0ff9d98d81730878ab69aab1c3a326024d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/six_district_post.png-cc102aedba346018537bc7c81a0eda51.ctex",
+          "packed_texture_sha256": "61f4f9d78e23b39fbc4355694e1f770f7f73f007cf7ce795de56557688a5e0e5",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/kit_and_caboodle.png",
+          "source_sha256": "668892bba898f68f6a2cf2d7fb6a69f6824b3fa352753f582acd3707df642061",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/kit_and_caboodle.png-6f4afbcbbcb9b2486b1b0f236f25f2e1.ctex",
+          "packed_texture_sha256": "850c0d1787fca45442f17278ab87e2ace14be8c0421f6d031f3352d3e1c6ac55",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/senior_courier.png",
+          "source_sha256": "321052a7a5f74c7ed609980fdb38b6add2e9e8327c550d61632ba4e6b754e2e8",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/senior_courier.png-6c6949c390e5ca5735820c1e5a027cf3.ctex",
+          "packed_texture_sha256": "5a2e16e2ebb92d0bc63fa8969a27dcc4754816069f729a38cbb089046be9355b",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/daily_dispatch.png",
+          "source_sha256": "526bcaadb4c3e6a3b583fc36dc7ea48a4d46d6d4323f70979fbb7d2faef00eaf",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_dispatch.png-845a721ba7e7b44410e5043a112a45e3.ctex",
+          "packed_texture_sha256": "5f9602c3a3aaab6f0152cf5fcc5a627a60fe2034c7933c6045e614909a9d0ee2",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/daily_devotion.png",
+          "source_sha256": "cf7b5f6ab3a3022f1f7836c4fb8acb8f70b2b11b600160baaf57657b4f462def",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_devotion.png-0cdab15d82345f1ec6291d886bf651ab.ctex",
+          "packed_texture_sha256": "9cff9f65bc71de0164412833bdc68ce76e5d3b3ff00f090a15c5350f36baf4fe",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/bank_on_it.png",
+          "source_sha256": "3ceaa1d87c298c130207c90a5d946dd714619efd06f04d6006412e1ce1a65fa1",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/bank_on_it.png-e1a40e92fea0d2767a25130033e987a6.ctex",
+          "packed_texture_sha256": "2b34ef608b1408a7c52cc3eb74c8d258248a09d6005c056fcb308d9b5593c3af",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/ten_safe_returns.png",
+          "source_sha256": "0755e819ab6d5c9038ec2f709d19d572828f38f3890c7b373ef8635e3a72c69c",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/ten_safe_returns.png-f7b698258fc015f5582620dfe6f96bac.ctex",
+          "packed_texture_sha256": "2300b2827e210274da9f912d6a30d98e3d9b49131d67ac51f697e0a0b34620d9",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/campaign_mastery.png",
+          "source_sha256": "0a4e4bb931f33d25f3005d4f0528a7d8f8685e7a213b0236cda7b36c7864afe2",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/campaign_mastery.png-1e1b54cfb4229758a6612e7a367f8b44.ctex",
+          "packed_texture_sha256": "511a4fbd73d6502f49814b340c6abcda2d8e3ce3781bd312a47fea9573e717cd",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/endless_post.png",
+          "source_sha256": "84eaee9d2391dbfa2571a510adf5055a43dc4508b71c30b9de9f1fa211854629",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/endless_post.png-a158cd0c57d6f335e5cd0cc90add3682.ctex",
+          "packed_texture_sha256": "f51ba6da064ef99814c55206aabaaf32654e66622b9a9f839138547c849929a4",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/daily_dispatch.png",
+          "source_sha256": "b51e10f81f0022d50774421465102af06a5ed510f0f11ace66b4a0ba512b44f3",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_dispatch.png-b0b13d3bf6ff90b8ce0a01ecd95d4ee8.ctex",
+          "packed_texture_sha256": "d7e9f14114d79d740c8c35eb2cfc81e17b00946dc2a345b7ff91fffd7d930852",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        }
+      ],
+      "packed_compiled_script_sha256": {
+        "game/main.gdc": "456f7ed9413486a416b420d8c377febfc58da8c5fbe44f921c51150f6142aeaa",
+        "game/profile.gdc": "7dffe48a4d14ee494a252cde31a0585ab95d45f848484950b656f73e317664e4",
+        "game/routes.gdc": "cbce8ff6b832517f550736011cf2963b4de3afeebbf27779b1d87f4d983f02f6",
+        "game/run.gdc": "a82dcbc0d2e057beb9183fd9fb0b4bcb33a7734f0729d209282fba5de9bb2f68",
+        "game/upgrades.gdc": "6c2e9895b14e264da98fbacd2dee0cc4927a06160c5662356858a429bd5451ae",
+        "game/world.gdc": "489944ff827d3e6b4981839ad04bc7c593b984fdc5b94923f542b96149411633",
+        "platform/services.gdc": "462b94faacc4d5abc1e8aa7c02563e49f5c67fd21a6c7e521daa156b27f29f61"
+      },
+      "check": "Static imported-resource byte provenance, not native visual/playback acceptance",
+      "passed": true
+    },
+    {
+      "artifact": "build/android/skylatch-courier-test.apk",
+      "sha256": "8654eab9408fdfb21aad082d9c907cf3330261fc2b8d411116bef0bb9b277d3a",
+      "bytes": 277184857,
+      "icon_count": 23,
+      "icons": [
+        {
+          "source": "assets/achievements/first_post.png",
+          "source_sha256": "5acf7afc046f1269db3d41f4206583a92e9f4a03e452cf03dce2c72dd26415ee",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/first_post.png-3fddb8003ebc27b8418d5b230f56eaae.ctex",
+          "packed_texture_sha256": "cbd11a18c71f6cc68589c8c52faea53289af8217b3860cd1ba8ee80ed64ea143",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/neighborhood_regular.png",
+          "source_sha256": "8bcfbab270a51b64b061be42fd99d52d094212f888898dab2b3b1be106d3d5c5",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/neighborhood_regular.png-5bd64a1aea55fa1fedcb86bf7fe7b2bc.ctex",
+          "packed_texture_sha256": "bf659d1d2e824678f0f227c300e0333708d608b3f8804c052723911aaa298a67",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/citywide_service.png",
+          "source_sha256": "c6743670e5af7d1210ac5998b41f8db3b923abf2e576da172bc7f45e27c3de6b",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/citywide_service.png-5c1dd8fb55ad678ad4b910537974fb57.ctex",
+          "packed_texture_sha256": "2ab1e8a582abb59ae9f721e4d861458923826c8958589501495f9e18dabfbd77",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/always_delivers.png",
+          "source_sha256": "e5d4d29b604675a1df46089903e0d4180214966df30a0a7a1e6d277e241efaf0",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/always_delivers.png-c18e88571818bd7c8cc2b1ae68fea1bd.ctex",
+          "packed_texture_sha256": "5709c333468c9a72a29ee69b805c02719e1d0630acc5844e20e2237a39acec0c",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/parcel_party.png",
+          "source_sha256": "8d1890aa5685dca4c9fabc8a5cc00fccb242b68931a7d49ccfb7478b1b74312d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/parcel_party.png-d42404384299e173ec3cc2c33ea24aab.ctex",
+          "packed_texture_sha256": "7e30fcf517146394cfb00cbe57b61b7bda1ce2fba3aa24f3df07bf8475a4f870",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/express_network.png",
+          "source_sha256": "93eebad24cd2523846abc02c83b020c8971a12c8a18b6e0971827ef39d51751c",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/express_network.png-1d7d2a40563d45f2e0c1f6c5c95f362e.ctex",
+          "packed_texture_sha256": "dd36f51c9feacb7c9e8aef2f291076a2407c8ef1945bf96e5ae726cc54b58b3a",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/stamp_finder.png",
+          "source_sha256": "ae5c6be33268633ddfb90c171165f24537aaacf9a77408a7688577b0e7febfc2",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/stamp_finder.png-e5d4ac65bbbbbe654150bce2042ceefa.ctex",
+          "packed_texture_sha256": "a81e66f5bdf7010ca0843172e713fb95d545bffbc506ed73829e7022d6a97bef",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/stamp_album.png",
+          "source_sha256": "21ea46d84ae3deb3107c6aaf7725c4471076ea8b18d1fda98c4cd831f1920411",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/stamp_album.png-e4df6eab8d371dcf480baeaa1222edf7.ctex",
+          "packed_texture_sha256": "66b0e3a4c0ada48af1f03d7f6affebb05a1620fc0a93e543432d1479eb58ee40",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/soft_landing.png",
+          "source_sha256": "04c87590d688e89012f226cc268ea61002d72928889849bf3ab1bf3807d135c1",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/soft_landing.png-1389665f12041c93fed9573331985f15.ctex",
+          "packed_texture_sha256": "a812301776171a6c058c59208dd186b7f753bb56c6d7fbfb202ce46a590d6027",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/cloudstepper.png",
+          "source_sha256": "5a85f461271a5db19476b6d21f9fe26bed4f201045fbc552823dbe10452cf2ef",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/cloudstepper.png-cb9bb888fd2b7b0d83b2d7fab766de72.ctex",
+          "packed_texture_sha256": "d4d82224566a77809eedcf727def2aaccc14a8b02b492e1bdf98c3f0db783e6b",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/unbroken_route.png",
+          "source_sha256": "d84d451deac89331424990f36387f32d7d0185915a4161ac4645997d3821ec54",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/unbroken_route.png-1678cbacb9f46a3f9fbfdd4dde2bba98.ctex",
+          "packed_texture_sha256": "98adeeb869fa98b569d4b63829e95b4a046117c91bea918829b24e6ced6a4489",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/first_constellation.png",
+          "source_sha256": "32f0e437c9c533fede645b1c7a7543a6f909869db32781734ad90606a3e1e02d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/first_constellation.png-1d9aa7604e34c995fd95c119ca1d7748.ctex",
+          "packed_texture_sha256": "8eea3e691ef7f412e53a538455d2484418fc1dd504e3c43ea8f2edd31b21850a",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/sky_full_of_stars.png",
+          "source_sha256": "292e744151a1d726e33211ad7161f773763fedd36a6878e8bd6de4f3e84b3c42",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/sky_full_of_stars.png-db82e5ad58c3f348f54feaefebb91157.ctex",
+          "packed_texture_sha256": "57bd04c84eede91116b1cd9a6b2992f75e3aed2756d666a1265c3e5e791c68ea",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/six_district_post.png",
+          "source_sha256": "87410f54b1c2a89a722b81ba85deba0ff9d98d81730878ab69aab1c3a326024d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/six_district_post.png-cc102aedba346018537bc7c81a0eda51.ctex",
+          "packed_texture_sha256": "61f4f9d78e23b39fbc4355694e1f770f7f73f007cf7ce795de56557688a5e0e5",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/kit_and_caboodle.png",
+          "source_sha256": "668892bba898f68f6a2cf2d7fb6a69f6824b3fa352753f582acd3707df642061",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/kit_and_caboodle.png-6f4afbcbbcb9b2486b1b0f236f25f2e1.ctex",
+          "packed_texture_sha256": "850c0d1787fca45442f17278ab87e2ace14be8c0421f6d031f3352d3e1c6ac55",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/senior_courier.png",
+          "source_sha256": "321052a7a5f74c7ed609980fdb38b6add2e9e8327c550d61632ba4e6b754e2e8",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/senior_courier.png-6c6949c390e5ca5735820c1e5a027cf3.ctex",
+          "packed_texture_sha256": "5a2e16e2ebb92d0bc63fa8969a27dcc4754816069f729a38cbb089046be9355b",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/daily_dispatch.png",
+          "source_sha256": "526bcaadb4c3e6a3b583fc36dc7ea48a4d46d6d4323f70979fbb7d2faef00eaf",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_dispatch.png-845a721ba7e7b44410e5043a112a45e3.ctex",
+          "packed_texture_sha256": "5f9602c3a3aaab6f0152cf5fcc5a627a60fe2034c7933c6045e614909a9d0ee2",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/daily_devotion.png",
+          "source_sha256": "cf7b5f6ab3a3022f1f7836c4fb8acb8f70b2b11b600160baaf57657b4f462def",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_devotion.png-0cdab15d82345f1ec6291d886bf651ab.ctex",
+          "packed_texture_sha256": "9cff9f65bc71de0164412833bdc68ce76e5d3b3ff00f090a15c5350f36baf4fe",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/bank_on_it.png",
+          "source_sha256": "3ceaa1d87c298c130207c90a5d946dd714619efd06f04d6006412e1ce1a65fa1",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/bank_on_it.png-e1a40e92fea0d2767a25130033e987a6.ctex",
+          "packed_texture_sha256": "2b34ef608b1408a7c52cc3eb74c8d258248a09d6005c056fcb308d9b5593c3af",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/ten_safe_returns.png",
+          "source_sha256": "0755e819ab6d5c9038ec2f709d19d572828f38f3890c7b373ef8635e3a72c69c",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/ten_safe_returns.png-f7b698258fc015f5582620dfe6f96bac.ctex",
+          "packed_texture_sha256": "2300b2827e210274da9f912d6a30d98e3d9b49131d67ac51f697e0a0b34620d9",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/campaign_mastery.png",
+          "source_sha256": "0a4e4bb931f33d25f3005d4f0528a7d8f8685e7a213b0236cda7b36c7864afe2",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/campaign_mastery.png-1e1b54cfb4229758a6612e7a367f8b44.ctex",
+          "packed_texture_sha256": "511a4fbd73d6502f49814b340c6abcda2d8e3ce3781bd312a47fea9573e717cd",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/endless_post.png",
+          "source_sha256": "84eaee9d2391dbfa2571a510adf5055a43dc4508b71c30b9de9f1fa211854629",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/endless_post.png-a158cd0c57d6f335e5cd0cc90add3682.ctex",
+          "packed_texture_sha256": "f51ba6da064ef99814c55206aabaaf32654e66622b9a9f839138547c849929a4",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/daily_dispatch.png",
+          "source_sha256": "b51e10f81f0022d50774421465102af06a5ed510f0f11ace66b4a0ba512b44f3",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_dispatch.png-b0b13d3bf6ff90b8ce0a01ecd95d4ee8.ctex",
+          "packed_texture_sha256": "d7e9f14114d79d740c8c35eb2cfc81e17b00946dc2a345b7ff91fffd7d930852",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        }
+      ],
+      "packed_compiled_script_sha256": {
+        "game/main.gdc": "456f7ed9413486a416b420d8c377febfc58da8c5fbe44f921c51150f6142aeaa",
+        "game/profile.gdc": "7dffe48a4d14ee494a252cde31a0585ab95d45f848484950b656f73e317664e4",
+        "game/routes.gdc": "cbce8ff6b832517f550736011cf2963b4de3afeebbf27779b1d87f4d983f02f6",
+        "game/run.gdc": "a82dcbc0d2e057beb9183fd9fb0b4bcb33a7734f0729d209282fba5de9bb2f68",
+        "game/upgrades.gdc": "6c2e9895b14e264da98fbacd2dee0cc4927a06160c5662356858a429bd5451ae",
+        "game/world.gdc": "489944ff827d3e6b4981839ad04bc7c593b984fdc5b94923f542b96149411633",
+        "platform/services.gdc": "462b94faacc4d5abc1e8aa7c02563e49f5c67fd21a6c7e521daa156b27f29f61"
+      },
+      "check": "Static imported-resource byte provenance, not native visual/playback acceptance",
+      "passed": true
+    },
+    {
+      "artifact": "build/android/skylatch-courier-debug.aab",
+      "sha256": "b69a60e2c41f4a6294edc92f6c27af6791ac9527d5b942d7779196de4f6d8933",
+      "bytes": 104569753,
+      "icon_count": 23,
+      "icons": [
+        {
+          "source": "assets/achievements/first_post.png",
+          "source_sha256": "5acf7afc046f1269db3d41f4206583a92e9f4a03e452cf03dce2c72dd26415ee",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/first_post.png-3fddb8003ebc27b8418d5b230f56eaae.ctex",
+          "packed_texture_sha256": "cbd11a18c71f6cc68589c8c52faea53289af8217b3860cd1ba8ee80ed64ea143",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/neighborhood_regular.png",
+          "source_sha256": "8bcfbab270a51b64b061be42fd99d52d094212f888898dab2b3b1be106d3d5c5",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/neighborhood_regular.png-5bd64a1aea55fa1fedcb86bf7fe7b2bc.ctex",
+          "packed_texture_sha256": "bf659d1d2e824678f0f227c300e0333708d608b3f8804c052723911aaa298a67",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/citywide_service.png",
+          "source_sha256": "c6743670e5af7d1210ac5998b41f8db3b923abf2e576da172bc7f45e27c3de6b",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/citywide_service.png-5c1dd8fb55ad678ad4b910537974fb57.ctex",
+          "packed_texture_sha256": "2ab1e8a582abb59ae9f721e4d861458923826c8958589501495f9e18dabfbd77",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/always_delivers.png",
+          "source_sha256": "e5d4d29b604675a1df46089903e0d4180214966df30a0a7a1e6d277e241efaf0",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/always_delivers.png-c18e88571818bd7c8cc2b1ae68fea1bd.ctex",
+          "packed_texture_sha256": "5709c333468c9a72a29ee69b805c02719e1d0630acc5844e20e2237a39acec0c",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/parcel_party.png",
+          "source_sha256": "8d1890aa5685dca4c9fabc8a5cc00fccb242b68931a7d49ccfb7478b1b74312d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/parcel_party.png-d42404384299e173ec3cc2c33ea24aab.ctex",
+          "packed_texture_sha256": "7e30fcf517146394cfb00cbe57b61b7bda1ce2fba3aa24f3df07bf8475a4f870",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/express_network.png",
+          "source_sha256": "93eebad24cd2523846abc02c83b020c8971a12c8a18b6e0971827ef39d51751c",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/express_network.png-1d7d2a40563d45f2e0c1f6c5c95f362e.ctex",
+          "packed_texture_sha256": "dd36f51c9feacb7c9e8aef2f291076a2407c8ef1945bf96e5ae726cc54b58b3a",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/stamp_finder.png",
+          "source_sha256": "ae5c6be33268633ddfb90c171165f24537aaacf9a77408a7688577b0e7febfc2",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/stamp_finder.png-e5d4ac65bbbbbe654150bce2042ceefa.ctex",
+          "packed_texture_sha256": "a81e66f5bdf7010ca0843172e713fb95d545bffbc506ed73829e7022d6a97bef",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/stamp_album.png",
+          "source_sha256": "21ea46d84ae3deb3107c6aaf7725c4471076ea8b18d1fda98c4cd831f1920411",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/stamp_album.png-e4df6eab8d371dcf480baeaa1222edf7.ctex",
+          "packed_texture_sha256": "66b0e3a4c0ada48af1f03d7f6affebb05a1620fc0a93e543432d1479eb58ee40",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/soft_landing.png",
+          "source_sha256": "04c87590d688e89012f226cc268ea61002d72928889849bf3ab1bf3807d135c1",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/soft_landing.png-1389665f12041c93fed9573331985f15.ctex",
+          "packed_texture_sha256": "a812301776171a6c058c59208dd186b7f753bb56c6d7fbfb202ce46a590d6027",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/cloudstepper.png",
+          "source_sha256": "5a85f461271a5db19476b6d21f9fe26bed4f201045fbc552823dbe10452cf2ef",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/cloudstepper.png-cb9bb888fd2b7b0d83b2d7fab766de72.ctex",
+          "packed_texture_sha256": "d4d82224566a77809eedcf727def2aaccc14a8b02b492e1bdf98c3f0db783e6b",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/unbroken_route.png",
+          "source_sha256": "d84d451deac89331424990f36387f32d7d0185915a4161ac4645997d3821ec54",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/unbroken_route.png-1678cbacb9f46a3f9fbfdd4dde2bba98.ctex",
+          "packed_texture_sha256": "98adeeb869fa98b569d4b63829e95b4a046117c91bea918829b24e6ced6a4489",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/first_constellation.png",
+          "source_sha256": "32f0e437c9c533fede645b1c7a7543a6f909869db32781734ad90606a3e1e02d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/first_constellation.png-1d9aa7604e34c995fd95c119ca1d7748.ctex",
+          "packed_texture_sha256": "8eea3e691ef7f412e53a538455d2484418fc1dd504e3c43ea8f2edd31b21850a",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/sky_full_of_stars.png",
+          "source_sha256": "292e744151a1d726e33211ad7161f773763fedd36a6878e8bd6de4f3e84b3c42",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/sky_full_of_stars.png-db82e5ad58c3f348f54feaefebb91157.ctex",
+          "packed_texture_sha256": "57bd04c84eede91116b1cd9a6b2992f75e3aed2756d666a1265c3e5e791c68ea",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/six_district_post.png",
+          "source_sha256": "87410f54b1c2a89a722b81ba85deba0ff9d98d81730878ab69aab1c3a326024d",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/six_district_post.png-cc102aedba346018537bc7c81a0eda51.ctex",
+          "packed_texture_sha256": "61f4f9d78e23b39fbc4355694e1f770f7f73f007cf7ce795de56557688a5e0e5",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/kit_and_caboodle.png",
+          "source_sha256": "668892bba898f68f6a2cf2d7fb6a69f6824b3fa352753f582acd3707df642061",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/kit_and_caboodle.png-6f4afbcbbcb9b2486b1b0f236f25f2e1.ctex",
+          "packed_texture_sha256": "850c0d1787fca45442f17278ab87e2ace14be8c0421f6d031f3352d3e1c6ac55",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/senior_courier.png",
+          "source_sha256": "321052a7a5f74c7ed609980fdb38b6add2e9e8327c550d61632ba4e6b754e2e8",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/senior_courier.png-6c6949c390e5ca5735820c1e5a027cf3.ctex",
+          "packed_texture_sha256": "5a2e16e2ebb92d0bc63fa8969a27dcc4754816069f729a38cbb089046be9355b",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/daily_dispatch.png",
+          "source_sha256": "526bcaadb4c3e6a3b583fc36dc7ea48a4d46d6d4323f70979fbb7d2faef00eaf",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_dispatch.png-845a721ba7e7b44410e5043a112a45e3.ctex",
+          "packed_texture_sha256": "5f9602c3a3aaab6f0152cf5fcc5a627a60fe2034c7933c6045e614909a9d0ee2",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/daily_devotion.png",
+          "source_sha256": "cf7b5f6ab3a3022f1f7836c4fb8acb8f70b2b11b600160baaf57657b4f462def",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_devotion.png-0cdab15d82345f1ec6291d886bf651ab.ctex",
+          "packed_texture_sha256": "9cff9f65bc71de0164412833bdc68ce76e5d3b3ff00f090a15c5350f36baf4fe",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/bank_on_it.png",
+          "source_sha256": "3ceaa1d87c298c130207c90a5d946dd714619efd06f04d6006412e1ce1a65fa1",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/bank_on_it.png-e1a40e92fea0d2767a25130033e987a6.ctex",
+          "packed_texture_sha256": "2b34ef608b1408a7c52cc3eb74c8d258248a09d6005c056fcb308d9b5593c3af",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/achievements/ten_safe_returns.png",
+          "source_sha256": "0755e819ab6d5c9038ec2f709d19d572828f38f3890c7b373ef8635e3a72c69c",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/ten_safe_returns.png-f7b698258fc015f5582620dfe6f96bac.ctex",
+          "packed_texture_sha256": "2300b2827e210274da9f912d6a30d98e3d9b49131d67ac51f697e0a0b34620d9",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/campaign_mastery.png",
+          "source_sha256": "0a4e4bb931f33d25f3005d4f0528a7d8f8685e7a213b0236cda7b36c7864afe2",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/campaign_mastery.png-1e1b54cfb4229758a6612e7a367f8b44.ctex",
+          "packed_texture_sha256": "511a4fbd73d6502f49814b340c6abcda2d8e3ce3781bd312a47fea9573e717cd",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/endless_post.png",
+          "source_sha256": "84eaee9d2391dbfa2571a510adf5055a43dc4508b71c30b9de9f1fa211854629",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/endless_post.png-a158cd0c57d6f335e5cd0cc90add3682.ctex",
+          "packed_texture_sha256": "f51ba6da064ef99814c55206aabaaf32654e66622b9a9f839138547c849929a4",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        },
+        {
+          "source": "assets/leaderboards/daily_dispatch.png",
+          "source_sha256": "b51e10f81f0022d50774421465102af06a5ed510f0f11ace66b4a0ba512b44f3",
+          "dimensions": [
+            512,
+            512
+          ],
+          "packed_texture": ".godot/imported/daily_dispatch.png-b0b13d3bf6ff90b8ce0a01ecd95d4ee8.ctex",
+          "packed_texture_sha256": "d7e9f14114d79d740c8c35eb2cfc81e17b00946dc2a345b7ff91fffd7d930852",
+          "packed_texture_equals_current_import": true,
+          "current_source_import_md5_verified": true
+        }
+      ],
+      "packed_compiled_script_sha256": {
+        "game/main.gdc": "456f7ed9413486a416b420d8c377febfc58da8c5fbe44f921c51150f6142aeaa",
+        "game/profile.gdc": "7dffe48a4d14ee494a252cde31a0585ab95d45f848484950b656f73e317664e4",
+        "game/routes.gdc": "cbce8ff6b832517f550736011cf2963b4de3afeebbf27779b1d87f4d983f02f6",
+        "game/run.gdc": "a82dcbc0d2e057beb9183fd9fb0b4bcb33a7734f0729d209282fba5de9bb2f68",
+        "game/upgrades.gdc": "6c2e9895b14e264da98fbacd2dee0cc4927a06160c5662356858a429bd5451ae",
+        "game/world.gdc": "489944ff827d3e6b4981839ad04bc7c593b984fdc5b94923f542b96149411633",
+        "platform/services.gdc": "462b94faacc4d5abc1e8aa7c02563e49f5c67fd21a6c7e521daa156b27f29f61"
+      },
+      "check": "Static imported-resource byte provenance, not native visual/playback acceptance",
+      "passed": true
+    }
+  ]
+}

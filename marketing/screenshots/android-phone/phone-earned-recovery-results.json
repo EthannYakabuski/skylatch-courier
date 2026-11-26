@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-earned-recovery-results.png",
+  "sha256": "b72a8fefbb33ba15bc23a7548edd30da85f2f413b90a510d800549de74c4c4bf",
+  "raw_sha256": "b72a8fefbb33ba15bc23a7548edd30da85f2f413b90a510d800549de74c4c4bf",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "results",
+  "description": "Actual phone Route 01 success after a Google test rewarded continuation survived two cold restarts; two deliveries and two stars, with the recovered route completed by ordinary touch.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-039d56852924c061",
+  "capture_started_at_utc": "2026-11-26T04:49:27.087Z",
+  "captured_at_utc": "2026-11-26T04:49:27.603Z",
+  "installed_apk_sha256": "039d56852924c061530426fa1eedafc137601784e216ce291d152e8a530cd563",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "results",
+    "active_run": false,
+    "capture_view": "results",
+    "run_id": "route-01-1795667417-2",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

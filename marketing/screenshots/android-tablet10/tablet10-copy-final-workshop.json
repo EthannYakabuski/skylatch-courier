@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet10/tablet10-copy-final-workshop.png",
+  "sha256": "f4ff04f0cdefbeb5a649f39f5c3f9d8179146e74ccbbc8b351ba6b75532d393a",
+  "raw_sha256": "f4ff04f0cdefbeb5a649f39f5c3f9d8179146e74ccbbc8b351ba6b75532d393a",
+  "width": 1200,
+  "height": 1920,
+  "profile": "tablet10",
+  "view": "workshop",
+  "description": "Actual final 10-inch Workshop showing preserved earned currency, retained Cloudsoles upgrade and ordinary equipment prices.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:31:46.609Z",
+  "captured_at_utc": "2026-11-26T14:31:47.584Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 1200,
+    "height": 1920,
+    "density_dpi": 220,
+    "logical_diagonal_inches": 10.292,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "workshop",
+    "active_run": false,
+    "capture_view": "workshop",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}

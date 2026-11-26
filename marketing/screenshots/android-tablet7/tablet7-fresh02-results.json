@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-fresh02-results.png",
+  "sha256": "594cfea455cdeb6406796e397fa7298b77e2d4ccdbc473821499d6ec3ef6e96a",
+  "raw_sha256": "594cfea455cdeb6406796e397fa7298b77e2d4ccdbc473821499d6ec3ef6e96a",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "results",
+  "description": "7-inch emulator: a second Route 01 win with two stars and two clean landings in 46.8 seconds.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T15:51:57.479Z",
+  "captured_at_utc": "2026-11-26T15:51:58.022Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "results",
+    "active_run": false,
+    "capture_view": "results",
+    "run_id": "route-01-1795708240-2",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

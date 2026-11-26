@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-copy-final-results.png",
+  "sha256": "126600b29c19eab0a2dffd8476f32fc6e1da0c2b4deaa2bae8eb1470139c926c",
+  "raw_sha256": "126600b29c19eab0a2dffd8476f32fc6e1da0c2b4deaa2bae8eb1470139c926c",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "results",
+  "description": "Actual final-APK phone intro retry victory: two deliveries, two collected Stamps, no continuation. This is the fresh retry after the separately recorded background/cold-restore test; visible test ad creative is QA only.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:26:31.199Z",
+  "captured_at_utc": "2026-11-26T14:26:31.775Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "results",
+    "active_run": false,
+    "capture_view": "results",
+    "run_id": "route-01-1795703135-74",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": false,
+  "store_selection_note": "Visible Google test-ad creative; retained unchanged as QA evidence, excluded from store selection."
+}

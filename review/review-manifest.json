@@ -1,41 +1,60 @@
 {
   "game": "Skylatch Courier",
-  "staging": true,
+  "staging": false,
   "capture_integrity": {
-    "status": "PENDING",
-    "captures": 0,
+    "status": "PASS",
+    "captures": 43,
+    "final_apk_captures": 24,
+    "final_source_id": "android-c363b66861a2b9be",
+    "store_eligible_final_apk_captures": 18,
+    "store_ineligible_paths": [
+      "marketing/screenshots/android-phone/phone-copy-final-home.png",
+      "marketing/screenshots/android-phone/phone-copy-final-results.png",
+      "marketing/screenshots/android-phone/phone-normalized-results.png",
+      "marketing/screenshots/android-tablet10/tablet10-copy-final-home.png",
+      "marketing/screenshots/android-tablet10/tablet10-copy-final-results.png",
+      "marketing/screenshots/android-tablet7/tablet7-final-home.png",
+      "marketing/screenshots/android-tablet7/tablet7-final-late51-results.png",
+      "marketing/screenshots/android-tablet7/tablet7-normalized-home.png",
+      "marketing/screenshots/android-tablet7/tablet7-normalized-results.png"
+    ],
+    "final_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
     "missing_final_views": {
-      "phone": [
-        "active_gameplay",
-        "home",
-        "journal",
-        "results",
-        "route_map",
-        "workshop"
-      ],
-      "tablet10": [
-        "active_gameplay",
-        "home",
-        "journal",
-        "results",
-        "route_map",
-        "workshop"
-      ],
-      "tablet7": [
-        "active_gameplay",
-        "home",
-        "journal",
-        "results",
-        "route_map",
-        "workshop"
-      ]
+      "phone": [],
+      "tablet10": [],
+      "tablet7": []
     },
-    "claim": "No native capture evidence recorded."
+    "source_identities": 5,
+    "android_profiles": [
+      "phone",
+      "tablet10",
+      "tablet7"
+    ],
+    "claim": "All retained captures passed raw-image and source integrity checks. Final APK capture count includes excluded QA evidence; required store views count only store-eligible final captures. Separate native acceptance records actual interaction and ad tests."
   },
-  "gallery_paths": [],
+  "gallery_paths": [
+    "marketing/screenshots/android-phone/phone-copy-final-active.png",
+    "marketing/screenshots/android-phone/phone-fresh02-home.png",
+    "marketing/screenshots/android-phone/phone-copy-final-journal.png",
+    "marketing/screenshots/android-phone/phone-fresh02-results.png",
+    "marketing/screenshots/android-phone/phone-copy-final-map.png",
+    "marketing/screenshots/android-phone/phone-copy-final-workshop.png",
+    "marketing/screenshots/android-tablet10/tablet10-copy-final-foundry-active.png",
+    "marketing/screenshots/android-tablet10/tablet10-fresh02-home.png",
+    "marketing/screenshots/android-tablet10/tablet10-copy-final-journal.png",
+    "marketing/screenshots/android-tablet10/tablet10-fresh02-results.png",
+    "marketing/screenshots/android-tablet10/tablet10-copy-final-foundry-map.png",
+    "marketing/screenshots/android-tablet10/tablet10-copy-final-workshop.png",
+    "marketing/screenshots/android-tablet7/tablet7-final-cloudpost-active.png",
+    "marketing/screenshots/android-tablet7/tablet7-fresh02-home.png",
+    "marketing/screenshots/android-tablet7/tablet7-final-journal.png",
+    "marketing/screenshots/android-tablet7/tablet7-fresh02-results.png",
+    "marketing/screenshots/android-tablet7/tablet7-final-cloudpost-map.png",
+    "marketing/screenshots/android-tablet7/tablet7-final-workshop.png"
+  ],
   "screenshots_modified": false,
-  "native_acceptance_receipt": null,
-  "native_acceptance_status": "NOT_RECORDED",
+  "native_acceptance_receipt": "docs/native-acceptance.json",
+  "native_acceptance_status": "INCOMPLETE",
   "generated_art_is_gameplay_evidence": false,
   "web_link_present": false,
   "hosting_settings_changed": false,

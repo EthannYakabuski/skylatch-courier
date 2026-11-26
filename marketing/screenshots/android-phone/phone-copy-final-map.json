@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-copy-final-map.png",
+  "sha256": "664e9df35c8442ed24b1c5dd65e20800190e62bc45407cf4fbfce25d9e1dd5ff",
+  "raw_sha256": "664e9df35c8442ed24b1c5dd65e20800190e62bc45407cf4fbfce25d9e1dd5ff",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "route_map",
+  "description": "Actual final phone route map showing the earned Sunporch Row grading stars and ordinary Route 01 replay entry.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:19:17.489Z",
+  "captured_at_utc": "2026-11-26T14:19:17.988Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "map",
+    "active_run": false,
+    "capture_view": "route_map",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}

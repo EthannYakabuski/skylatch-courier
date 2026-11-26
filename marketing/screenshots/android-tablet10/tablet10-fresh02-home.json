@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-tablet10/tablet10-fresh02-home.png",
+  "sha256": "09c085346338c88e3e3ea6dcec6b6629bb5016c715c9b9fa74ba88d769005e5c",
+  "raw_sha256": "09c085346338c88e3e3ea6dcec6b6629bb5016c715c9b9fa74ba88d769005e5c",
+  "width": 1200,
+  "height": 1920,
+  "profile": "tablet10",
+  "view": "home",
+  "description": "10-inch emulator Home after restart, retaining 44 Stamps and 92 XP from the earlier wins.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T15:54:05.161Z",
+  "captured_at_utc": "2026-11-26T15:54:06.178Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 1200,
+    "height": 1920,
+    "density_dpi": 220,
+    "logical_diagonal_inches": 10.292,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "home",
+    "active_run": false,
+    "capture_view": "home",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

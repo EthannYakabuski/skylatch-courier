@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-normalized-workshop.png",
+  "sha256": "6a690662d2ef5e522008bc160062c623d2d8c707edf88405bb7585ad75957e8c",
+  "raw_sha256": "6a690662d2ef5e522008bc160062c623d2d8c707edf88405bb7585ad75957e8c",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "workshop",
+  "description": "Final Android Workshop: unaffordable upgrades stay disabled after an earned-currency purchase.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-bc7e740523ca1a63",
+  "capture_started_at_utc": "2026-11-26T05:23:45.016Z",
+  "captured_at_utc": "2026-11-26T05:23:45.503Z",
+  "installed_apk_sha256": "bc7e740523ca1a635a81286e6251c11b1d664a67b18278a1d678e9085b7eeb96",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "workshop",
+    "active_run": false,
+    "capture_view": "workshop",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

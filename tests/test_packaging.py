@@ -69,6 +69,136 @@ class CaptureTests(unittest.TestCase):
         result = self.validate()
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["final_apk_captures"], 18)
+        self.assertEqual(result["store_eligible_final_apk_captures"], 18)
+        self.assertEqual(result["store_ineligible_paths"], [])
+
+    def test_explicit_store_eligible_true_keeps_required_coverage(self):
+        for capture in self.manifest["captures"]:
+            capture["store_eligible"] = True
+        self.assertEqual(self.validate()["store_eligible_final_apk_captures"], 18)
+
+    def test_store_eligible_requires_exact_boolean_even_on_historical_source(self):
+        self.manifest["sources"]["previous"] = copy.deepcopy(self.manifest["sources"]["final"])
+        capture = self.manifest["captures"][0]
+        capture["source_id"] = "previous"
+        for bad in (None, 0, 1, "false", "true", [], {}):
+            with self.subTest(value=bad):
+                capture["store_eligible"] = bad
+                with self.assertRaisesRegex(achievements.ValidationError, "store_eligible must be a boolean"):
+                    self.validate(True)
+
+    def test_ineligible_capture_cannot_satisfy_required_final_view(self):
+        capture = self.manifest["captures"][0]
+        capture["store_eligible"] = False
+        with self.assertRaisesRegex(achievements.ValidationError, "Missing final-APK"):
+            self.validate()
+        result = self.validate(True)
+        self.assertEqual(result["status"], "PENDING")
+        self.assertEqual(result["final_apk_captures"], 18)
+        self.assertEqual(result["store_eligible_final_apk_captures"], 17)
+        self.assertEqual(result["store_ineligible_paths"], [capture["path"]])
+        self.assertEqual(result["missing_final_views"][capture["profile"]], [capture["view"]])
+
+    def add_clean_replacement(self):
+        excluded = next(c for c in self.manifest["captures"] if c["profile"] == "phone" and c["view"] == "results")
+        excluded["store_eligible"] = False
+        excluded["description"] = "Synthetic test fixture with test ad creative; QA evidence only"
+        replacement = copy.deepcopy(excluded)
+        replacement.update(path="marketing/screenshots/phone-results-clean.png", store_eligible=True,
+                           description="Synthetic clean results fixture")
+        pixels = fixture_png(220)
+        (self.root / replacement["path"]).write_bytes(pixels)
+        replacement["sha256"] = replacement["raw_sha256"] = hashlib.sha256(pixels).hexdigest()
+        self.manifest["captures"].append(replacement)
+        return excluded, replacement
+
+    def test_ineligible_raw_and_source_evidence_still_checked_with_clean_replacement(self):
+        excluded, _ = self.add_clean_replacement()
+        cases = (("sha256", "f" * 64, "differs from captured"),
+                 ("raw_sha256", "0" * 64, "unmodified"),
+                 ("pixels_modified", True, "unmodified"),
+                 ("installed_apk_sha256", "0" * 64, "Installed APK"),
+                 ("source_id", "unknown", "Unknown APK source"))
+        for field, value, message in cases:
+            original = excluded[field]
+            excluded[field] = value
+            for staging in (False, True):
+                with self.subTest(field=field, staging=staging):
+                    with self.assertRaisesRegex(achievements.ValidationError, message):
+                        self.validate(staging)
+            excluded[field] = original
+
+    def test_excluded_historical_source_requires_valid_build_binding(self):
+        excluded, _ = self.add_clean_replacement()
+        self.manifest["sources"]["previous"] = copy.deepcopy(self.manifest["sources"]["final"])
+        previous = self.manifest["sources"]["previous"]
+        previous.update(apk_sha256="b" * 64, build_evidence="docs/previous-build.json")
+        (self.root / "docs/previous-build.json").write_text(json.dumps({"sha256": "c" * 64}), encoding="utf-8")
+        excluded.update(source_id="previous", installed_apk_sha256="b" * 64)
+        for staging in (False, True):
+            with self.subTest(staging=staging):
+                with self.assertRaisesRegex(achievements.ValidationError, "Exact APK hash absent"):
+                    self.validate(staging)
+
+    def write_review_materials(self):
+        folder = self.root / "marketing/store"
+        folder.mkdir()
+        (folder / "listing-en-US.json").write_text(json.dumps({"title": "Skylatch Courier"}), encoding="utf-8")
+        (folder / "selling-cards.json").write_text(json.dumps({"cards": [{"title": "Fixture", "body": "Fixture"}] * 3}), encoding="utf-8")
+
+    def test_review_chooses_eligible_replacement_without_mutating_retained_evidence(self):
+        excluded, replacement = self.add_clean_replacement()
+        self.write_review_materials()
+        original_raw = (self.root / excluded["path"]).read_bytes()
+        for replacement_first in (False, True):
+            with self.subTest(replacement_first=replacement_first):
+                if replacement_first:
+                    self.manifest["captures"].remove(replacement)
+                    self.manifest["captures"].insert(0, replacement)
+                self.write()
+                original_manifest = (self.shots / "provenance.json").read_bytes()
+                with patch.object(review, "ROOT", self.root):
+                    context = review.prepare_context()
+                html, manifest = review.render(context)
+                self.assertEqual(context["integrity"]["status"], "PASS")
+                self.assertEqual(context["integrity"]["final_apk_captures"], 19)
+                self.assertEqual(context["integrity"]["store_eligible_final_apk_captures"], 18)
+                self.assertEqual(context["integrity"]["store_ineligible_paths"], [excluded["path"]])
+                self.assertEqual(len(manifest["gallery_paths"]), 18)
+                self.assertIn(replacement["path"], manifest["gallery_paths"])
+                self.assertNotIn(excluded["path"], manifest["gallery_paths"])
+                self.assertNotIn(excluded["path"], html)
+                self.assertNotIn(excluded["description"], html)
+                self.assertIn(replacement["description"], html)
+                self.assertIn("18 store-eligible final-APK images selected", html)
+                self.assertEqual((self.shots / "provenance.json").read_bytes(), original_manifest)
+                self.assertEqual((self.root / excluded["path"]).read_bytes(), original_raw)
+
+    def test_review_missing_eligible_replacement_is_pending_only_in_staging(self):
+        excluded = self.manifest["captures"][0]
+        excluded["store_eligible"] = False
+        self.write_review_materials()
+        self.write()
+        with patch.object(review, "ROOT", self.root):
+            with self.assertRaisesRegex(achievements.ValidationError, "Missing final-APK"):
+                review.prepare_context()
+            context = review.prepare_context(staging=True)
+        self.assertEqual(context["integrity"]["status"], "PENDING")
+        self.assertNotIn(excluded, context["captures"])
+
+    def test_render_excludes_ineligible_captures_and_rejects_nonboolean_flag(self):
+        excluded = self.manifest["captures"][0]
+        excluded["store_eligible"] = False
+        context = {"cards": [{"title": "Fixture", "body": "Fixture"}] * 3,
+                   "captures": [excluded], "integrity": {"status": "PENDING"},
+                   "native": None, "play_exists": False, "staging": True}
+        html, manifest = review.render(context)
+        self.assertEqual(manifest["gallery_paths"], [])
+        self.assertNotIn(excluded["path"], html)
+        self.assertIn("0 store-eligible final-APK images selected", html)
+        excluded["store_eligible"] = "false"
+        with self.assertRaisesRegex(achievements.ValidationError, "store_eligible must be a boolean"):
+            review.render(context)
 
     def test_missing_manifest_never_passes_strict(self):
         with self.assertRaisesRegex(achievements.ValidationError, "missing"):
@@ -214,6 +344,7 @@ class ReviewAndSiteTests(unittest.TestCase):
         self.assertIn("Native screenshot evidence is pending", html)
         self.assertNotIn("<script>unsafe</script>", html)
         self.assertIn("&lt;script&gt;unsafe&lt;/script&gt;", html)
+        self.assertIn("when choosing Next/Replay/Retry or returning from a Daily/Endless result", html)
         self.assertFalse(manifest["assembly_is_deployment"])
 
     def test_private_public_copy_filters(self):

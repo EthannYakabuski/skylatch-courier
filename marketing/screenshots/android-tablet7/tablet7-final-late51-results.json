@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-final-late51-results.png",
+  "sha256": "404c722ee320e02b76497389c8761ee4f2eeda7a37d76b8520a1061f425d2496",
+  "raw_sha256": "404c722ee320e02b76497389c8761ee4f2eeda7a37d76b8520a1061f425d2496",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "results",
+  "description": "Actual Route 51 earned campaign victory on the logical 7-inch Android emulator; 10 deliveries, 13 collected Stamps, no continuation. Any visible Google test banner is QA evidence only.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:01:21.294Z",
+  "captured_at_utc": "2026-11-26T14:01:21.868Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "results",
+    "active_run": false,
+    "capture_view": "results",
+    "run_id": "route-51-1795701523-71",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": false,
+  "store_selection_note": "Visible Google test-ad creative; retained unchanged as QA evidence, excluded from store selection."
+}

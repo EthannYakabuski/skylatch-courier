@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-normalized-map.png",
+  "sha256": "7267b9dd860e17f35917b81cb92ad6fc1bd6a4c9c83af17cdd76d16115f73f69",
+  "raw_sha256": "7267b9dd860e17f35917b81cb92ad6fc1bd6a4c9c83af17cdd76d16115f73f69",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "route_map",
+  "description": "Sunporch Row progression on the logical 7-inch Android emulator: genuinely earned grading stars on the first four routes, route 05 available and subsequent routes locked.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-bc7e740523ca1a63",
+  "capture_started_at_utc": "2026-11-26T06:32:42.301Z",
+  "captured_at_utc": "2026-11-26T06:32:43.001Z",
+  "installed_apk_sha256": "bc7e740523ca1a635a81286e6251c11b1d664a67b18278a1d678e9085b7eeb96",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "map",
+    "active_run": false,
+    "capture_view": "route_map",
+    "run_id": null,
+    "run_status": null,
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false
+}

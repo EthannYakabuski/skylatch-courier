@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-copy-final-active.png",
+  "sha256": "d2dd4413b5c4bcd8f36e9a959bc156b54fe3feb97edff9cc4739ec24aa3abf76",
+  "raw_sha256": "d2dd4413b5c4bcd8f36e9a959bc156b54fe3feb97edff9cc4739ec24aa3abf76",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "active_gameplay",
+  "description": "Actual current-APK introductory delivery on the phone emulator after ordinary hold/release input, with a collected Stamp and live route; no mockup or physical-device claim.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:21:00.945Z",
+  "captured_at_utc": "2026-11-26T14:21:01.621Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "play",
+    "active_run": true,
+    "capture_view": "active_gameplay",
+    "run_id": "route-01-1795702823-73",
+    "run_status": "playing",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": false
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}

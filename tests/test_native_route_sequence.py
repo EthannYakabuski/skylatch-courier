@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -43,6 +44,35 @@ class SequenceADB(FakeADB):
                 self.observation["run"]["status"] = "won"
             if self.on_input:
                 self.on_input(self)
+        return result
+
+
+class ResumeSequenceADB(SequenceADB):
+    """The optional Resume tap changes no mocked delivery count."""
+    def __init__(self, root, digest):
+        super().__init__(root, digest)
+        self.resume_inputs = 0
+        self.on_resume = None
+        self.observation.update(screen="pause", capture_view="pause", active_run=False, paused=True,
+                                fullscreen_request={"active": False, "pending": False}, reward_request={},
+                                buttons=[{"text": "Resume delivery", "disabled": False,
+                                          "rect": [38, 196, 532, 58]}])
+
+    def __call__(self, command, **kwargs):
+        args = tuple(command[3:])
+        if args[:3] != ("shell", "input", "tap"):
+            return super().__call__(command, **kwargs)
+        if self.on_call:
+            self.on_call(args, self)
+        result = FakeADB.__call__(self, command, **kwargs)
+        if result.returncode == 0:
+            self.resume_inputs += 1
+            self.observation.update(screen="play", capture_view="active_gameplay", active_run=True,
+                                    paused=False, frame=150, monotonic_msec=11000, utc_unix=1002,
+                                    buttons=[{"rect": [480, 20, 90, 52]}])
+            self.observation["run"]["time"] = 0.1
+            if self.on_resume:
+                self.on_resume(self)
         return result
 
 
@@ -209,6 +239,63 @@ class SequenceTests(unittest.TestCase):
                 sequence.validate_plan(plan)
         self.assertEqual(self.fake.calls, [])
 
+    def set_daily(self):
+        self.plan.update(mode="daily", route_index=-1, route_id="daily-2026-11-26")
+        self.fake.observation["run"].update(mode="daily", route_index=-1, route_id="daily-2026-11-26")
+
+    def test_explicit_daily_uses_same_guarded_gestures_and_settled_results(self):
+        self.set_daily()
+        record, _ = self.run_plan()
+        self.assertEqual(record["outcome"], "observed_terminal_win")
+        self.assertEqual(record["terminal_observation"]["run"]["mode"], "daily")
+        self.assertEqual(len(self.input_calls()), 2)
+        self.assertEqual(len([c for c in self.fake.calls if c[:2] == ("shell", "sha256sum")]), 4)
+        self.assertEqual(record["evidence_class"], "scripted_native_touch_sequence")
+
+    def test_restored_daily_integral_float_index_is_accepted(self):
+        self.set_daily()
+        self.fake.observation["run"]["route_index"] = -1.0
+        record, _ = self.run_plan()
+        self.assertEqual(record["outcome"], "observed_terminal_win")
+        self.assertEqual(len(self.input_calls()), 2)
+
+    def test_daily_plan_requires_exact_negative_one_integer(self):
+        self.set_daily()
+        for value in (0, 59, -2, -1.0, False, "-1"):
+            with self.subTest(value=value), self.assertRaises(qa.QAError):
+                plan = copy.deepcopy(self.plan)
+                plan["route_index"] = value
+                sequence.validate_plan(plan)
+        self.assertEqual(self.fake.calls, [])
+
+    def test_daily_wrong_runtime_index_never_dispatches(self):
+        self.set_daily()
+        for index, value in enumerate((0, 0.0, -2, -1.5, False, "-1", float("nan"), float("inf"))):
+            with self.subTest(value=value):
+                self.plan["label"] = "daily-invalid-index-" + str(index)
+                self.fake.observation["run"]["route_index"] = value
+                self.aborted(pattern="route index")
+
+    def test_daily_wrong_mode_or_day_is_rejected_before_input(self):
+        self.set_daily()
+        for index, (mode, route) in enumerate((("campaign", "daily-2026-11-26"),
+                                               ("endless", "daily-2026-11-26"),
+                                               ("daily", "daily-2026-11-25"))):
+            with self.subTest(mode=mode, route=route):
+                self.plan["label"] = "daily-mismatch-" + str(index)
+                self.fake.observation["run"].update(mode=mode, route_id=route)
+                self.aborted(pattern="run or route")
+
+    def test_endless_and_other_plan_modes_remain_rejected(self):
+        for mode in ("endless", "practice", "Daily", "", None):
+            with self.subTest(mode=mode), self.assertRaises(qa.QAError):
+                plan = copy.deepcopy(self.plan)
+                plan["mode"] = mode
+                sequence.validate_plan(plan)
+        with self.assertRaises(qa.QAError):
+            sequence.check_observed_route_index(-1, -1, "endless")
+        self.assertEqual(self.fake.calls, [])
+
     def test_missed_landing_aborts_without_retry(self):
         self.fake.on_input = lambda f: f.observation["run"].update(delivered=0)
         record = self.aborted(1, "Landed without")
@@ -370,6 +457,323 @@ class SequenceTests(unittest.TestCase):
             self.run_plan()
         self.assertEqual(self.fake.calls, [])
 
+
+class PausedResumeTests(unittest.TestCase):
+    # Reuse only fixture helpers; the original suite is run once, unchanged.
+    tick = SequenceTests.tick
+    run_plan = SequenceTests.run_plan
+    input_calls = SequenceTests.input_calls
+    aborted = SequenceTests.aborted
+
+    def setUp(self):
+        SequenceTests.setUp(self)
+        self.fake = ResumeSequenceADB(self.root, self.digest)
+        self.target.runner = self.fake
+        self.plan["resume_from_pause"] = True
+
+    def claim_path(self):
+        digest = hashlib.sha256((qa.PACKAGE + "\n" + self.digest + "\n" + self.plan["run_id"]).encode()).hexdigest()
+        return self.root / "build/native/sequences/consumed-runs" / (digest + ".json")
+
+    def test_resume_once_before_existing_full_hash_guarded_gestures(self):
+        def check(args, fake):
+            if args[:3] == ("shell", "input", "tap"):
+                claim = json.loads(self.claim_path().read_text())
+                self.assertEqual(claim["run_id"], self.plan["run_id"])
+                self.assertTrue(claim["consumed_before_input"])
+                self.assertRegex(claim["resume_invocation"], r"^[0-9a-f]{32}$")
+                receipt = json.loads((self.root / "build/native/sequences/mock-route.json").read_text())
+                self.assertEqual(receipt["resume"]["outcome"], "pending_or_uncertain")
+                self.assertGreater(self.sync.call_count, 0)
+        self.fake.on_call = check
+        record, _ = self.run_plan()
+        self.assertEqual(record["outcome"], "observed_terminal_win")
+        self.assertEqual(self.input_calls(), [("shell", "input", "tap", "360", "314"),
+                                             ("shell", "input", "swipe", "360", "600", "360", "600", "1350"),
+                                             ("shell", "input", "swipe", "360", "600", "360", "600", "1150")])
+        self.assertEqual(self.fake.resume_inputs, 1)
+        self.assertEqual(len([c for c in self.fake.calls if c[:2] == ("shell", "sha256sum")]), 5)
+        self.assertEqual(record["resume"]["outcome"], "observed_active_checkpoint")
+        self.assertTrue(record["after"]["identity_matches_before"])
+
+    def test_false_or_absent_option_preserves_default_paused_rejection(self):
+        for value in (False, None):
+            with self.subTest(value=value):
+                self.plan["label"] += "x"
+                if value is None:
+                    self.plan.pop("resume_from_pause", None)
+                else:
+                    self.plan["resume_from_pause"] = value
+                self.aborted(pattern="unpaused")
+
+    def test_option_requires_boolean_without_sdk(self):
+        for value in (0, 1, "true", None, [], {}):
+            with self.subTest(value=value), self.assertRaises(qa.QAError):
+                plan = copy.deepcopy(self.plan)
+                plan["resume_from_pause"] = value
+                sequence.validate_plan(plan)
+        self.assertEqual(self.fake.calls, [])
+
+    def test_preexisting_valid_partial_or_foreign_claim_blocks_resume(self):
+        path = self.claim_path()
+        path.parent.mkdir(parents=True)
+        for raw in (b"", b"{", b'{"sequence":"mock-route.json","run_id":"mock-run","consumed_before_input":true}',
+                    b'{"resume_invocation":"foreign"}'):
+            with self.subTest(raw=raw):
+                self.plan["label"] += "x"
+                path.write_bytes(raw)
+                self.aborted(pattern="consumed sequence")
+                self.assertEqual(path.read_bytes(), raw)
+
+    def test_claim_fsync_failure_leaves_claim_and_no_tap(self):
+        # Receipt writes also fsync; limit failure to the first claim flush.
+        failed = [False]
+        def once(*args):
+            if self.claim_path().exists() and not failed[0]:
+                failed[0] = True
+                raise OSError("mock claim fsync failure")
+        self.sync.side_effect = once
+        self.aborted(pattern="fsync failure")
+        self.assertTrue(self.claim_path().exists())
+
+    def test_claim_replacement_before_resume_blocks_tap(self):
+        changed = [False]
+        def replace(args, fake):
+            if self.claim_path().exists() and not changed[0]:
+                changed[0] = True
+                self.claim_path().write_bytes(b'{"foreign":true}')
+        self.fake.on_call = replace
+        self.aborted(pattern="claim changed")
+
+    def test_same_bytes_replacement_after_resume_is_not_owned(self):
+        def replace(fake):
+            path = self.claim_path()
+            other = path.with_suffix(".replacement")
+            other.write_bytes(path.read_bytes())
+            other.replace(path)
+        self.fake.on_resume = replace
+        self.aborted(1, "claim changed")
+
+    def test_file_identity_survives_windows_creation_timestamp_difference(self):
+        actual = sequence.os.fstat
+        def changed_timestamp(fd):
+            stat = actual(fd)
+            return SimpleNamespace(st_dev=stat.st_dev, st_ino=stat.st_ino,
+                                   st_ctime_ns=stat.st_ctime_ns + 1000000)
+        with mock.patch.object(sequence.os, "fstat", side_effect=changed_timestamp):
+            record, _ = self.run_plan()
+        self.assertEqual(record["outcome"], "observed_terminal_win")
+        self.assertEqual(len(self.input_calls()), 3)
+
+    def test_deleted_claim_after_resume_blocks_all_swipes(self):
+        self.fake.on_resume = lambda f: self.claim_path().unlink()
+        self.aborted(1)
+
+    def test_resume_timeout_is_one_attempt_and_consumes_run(self):
+        self.fake.timeout_input = True
+        self.aborted(1, "did not complete")
+        self.assertTrue(self.claim_path().exists())
+        self.fake.timeout_input = False
+        self.plan["label"] = "new-label-after-timeout"
+        self.aborted(1, "consumed sequence")
+
+    def test_resume_buttons_must_have_safe_unique_visible_bounds(self):
+        original = copy.deepcopy(self.fake.observation)
+        changes = [lambda o: o["buttons"].append(copy.deepcopy(o["buttons"][0])),
+                   lambda o: o["buttons"][0].update(disabled=0),
+                   lambda o: o["buttons"][0].update(rect=[38, 196, 532, 39]),
+                   lambda o: o["buttons"][0].update(rect=[0, 196, 532, 58]),
+                   lambda o: o["buttons"][0].update(rect=[38, 196, 600, 58]),
+                   lambda o: o["buttons"][0].update(rect=[38, True, 532, 58]),
+                   lambda o: o["buttons"][0].update(rect=[38, 196, float("nan"), 58]),
+                   lambda o: o["buttons"].append({"rect": [200, 200, 200, 80]})]
+        for index, change in enumerate(changes):
+            with self.subTest(index=index):
+                self.plan["label"] = "bad-resume-button-" + str(index)
+                self.fake.observation = copy.deepcopy(original)
+                change(self.fake.observation)
+                self.aborted()
+
+    def test_paused_state_and_pending_requests_block_resume(self):
+        original = copy.deepcopy(self.fake.observation)
+        changes = [lambda o: o.update(held=True), lambda o: o.update(pointer_id=0),
+                   lambda o: o.update(active_run=True), lambda o: o["run"].update(grounded=False),
+                   lambda o: o["run"].update(status="failed"), lambda o: o["run"].update(delivered=1),
+                   lambda o: o["fullscreen_request"].update(pending=True),
+                   lambda o: o.update(reward_request={"state": "earned", "run_id": "mock-run"})]
+        for index, change in enumerate(changes):
+            with self.subTest(index=index):
+                self.plan["label"] = "bad-resume-state-" + str(index)
+                self.fake.observation = copy.deepcopy(original)
+                change(self.fake.observation)
+                self.aborted()
+
+    def test_resume_preflight_rechecks_identity_state_and_button(self):
+        mutations = [lambda f: setattr(f, "digest", "0" * 64),
+                     lambda f: setattr(f, "boot", "other-boot"),
+                     lambda f: f.observation["run"].update(id="other-run"),
+                     lambda f: f.observation["buttons"][0].update(rect=[40, 196, 532, 58]),
+                     lambda f: f.observation["fullscreen_request"].update(pending=True)]
+        for index, mutate in enumerate(mutations):
+            with self.subTest(index=index):
+                # Isolate each durable one-use claim in its own fake fixture.
+                case = PausedResumeTests("test_resume_once_before_existing_full_hash_guarded_gestures")
+                case.setUp()
+                self.addCleanup(case.doCleanups)
+                hashes = [0]
+                def change(args, fake, mutate=mutate):
+                    if args[:2] == ("shell", "sha256sum"):
+                        hashes[0] += 1
+                        if hashes[0] == 2:
+                            mutate(fake)
+                case.fake.on_call = change
+                case.aborted()
+
+    def test_button_drift_in_final_display_check_blocks_resume(self):
+        displays = [0]
+        def change(args, fake):
+            if args == ("shell", "wm", "density"):
+                displays[0] += 1
+                if displays[0] == 2:
+                    fake.observation["buttons"][0]["rect"][0] += 2
+        self.fake.on_call = change
+        self.aborted(pattern="geometry changed")
+
+    def test_resume_must_advance_both_frame_and_monotonic(self):
+        for field, value in (("frame", 100), ("monotonic_msec", 10000)):
+            with self.subTest(field=field):
+                case = PausedResumeTests("test_resume_once_before_existing_full_hash_guarded_gestures")
+                case.setUp()
+                self.addCleanup(case.doCleanups)
+                case.fake.on_resume = lambda f, field=field, value=value: f.observation.update({field: value})
+                case.aborted(1, "newer active")
+
+    def test_failed_resume_or_changed_checkpoint_never_sends_hold(self):
+        changes = [lambda f: f.observation.update(screen="pause", capture_view="pause", paused=True, active_run=False),
+                   lambda f: f.observation["run"].update(id="other-run"),
+                   lambda f: f.observation["run"].update(delivered=1),
+                   lambda f: f.observation.update(held=True, pointer_id=0),
+                   lambda f: f.observation["fullscreen_request"].update(pending=True)]
+        for index, change in enumerate(changes):
+            with self.subTest(index=index):
+                case = PausedResumeTests("test_resume_once_before_existing_full_hash_guarded_gestures")
+                case.setUp()
+                self.addCleanup(case.doCleanups)
+                case.fake.on_resume = change
+                case.aborted(1)
+
+    def test_budget_expiry_after_resume_prevents_hold(self):
+        self.fake.on_resume = lambda f: self.tick(121)
+        self.aborted(1, "elapsed-time")
+
+    def test_budget_expiry_in_resume_display_prevents_tap(self):
+        displays = [0]
+        def delay(args, fake):
+            if args == ("shell", "wm", "density"):
+                displays[0] += 1
+                if displays[0] == 2:
+                    self.tick(121)
+        self.fake.on_call = delay
+        self.aborted(pattern="elapsed-time")
+
+    def test_final_resume_guard_receipt_delay_prevents_tap(self):
+        actual = sequence.atomic_json
+        pending_saves = [0]
+        def delayed(path, data):
+            actual(path, data)
+            resume = data.get("resume", {})
+            if resume.get("outcome") == "pending_or_uncertain" and "dispatch_completed_at_utc" not in resume:
+                pending_saves[0] += 1
+                if pending_saves[0] == 3:
+                    self.tick(121)
+        with mock.patch.object(sequence, "atomic_json", side_effect=delayed):
+            self.aborted(pattern="elapsed-time")
+
+    def test_pending_ad_during_first_gesture_hash_stops_after_resume(self):
+        hashes = [0]
+        def change(args, fake):
+            if args[:2] == ("shell", "sha256sum"):
+                hashes[0] += 1
+                if hashes[0] == 3:
+                    fake.observation["fullscreen_request"]["pending"] = True
+        self.fake.on_call = change
+        self.aborted(1, "pending reward")
+
+
+OBS = ("exec-out", "run-as", qa.PACKAGE, "cat", qa.OBSERVATION)
+
+class PausedSequenceRetryTests(unittest.TestCase):
+    setUp = PausedResumeTests.setUp
+    tick = PausedResumeTests.tick
+    run_plan = PausedResumeTests.run_plan
+    input_calls = PausedResumeTests.input_calls
+    aborted = PausedResumeTests.aborted
+    claim_path = PausedResumeTests.claim_path
+
+    def blank_once_after_resume(self, second=None, during_verify=None):
+        fake = self.fake
+        reads = []
+        claim_bytes = []
+        def runner(command, **kwargs):
+            args = tuple(command[3:])
+            if len(reads) == 1 and args[:2] == ("shell", "sha256sum") and during_verify:
+                during_verify()
+            result = fake(command, **kwargs)
+            if args == OBS and fake.resume_inputs and len(reads) < 2:
+                reads.append(kwargs["timeout"])
+                self.assertEqual(fake.resume_inputs, 1)
+                self.assertTrue(self.claim_path().is_file())
+                claim_bytes.append(self.claim_path().read_bytes())
+                if len(reads) == 1:
+                    return subprocess.CompletedProcess(command, 0, b"", b"")
+                self.assertEqual(claim_bytes[0], claim_bytes[1])
+                receipts = list((self.root / "build/native/observation-read-diagnostics").rglob("receipt.private.json"))
+                self.assertEqual(len(receipts), 1)
+                evidence = json.loads(receipts[0].read_text())
+                self.assertEqual((self.root / evidence["stdout"]["raw_path"]).read_bytes(), b"")
+                self.assertGreater(self.sync.call_count, 0)
+                if second:
+                    return second(command, result)
+            return result
+        self.target.runner = runner
+        return reads
+
+    def test_blank_after_dispatched_resume_does_not_repeat_resume(self):
+        reads = self.blank_once_after_resume()
+        record, _ = self.run_plan()
+        self.assertEqual(record["outcome"], "observed_terminal_win")
+        self.assertEqual(reads, [20, 2])
+        self.assertEqual(self.fake.resume_inputs, 1)
+        self.assertEqual(self.fake.inputs, 2)
+        hashes = [a for a in self.fake.calls if a[:2] == ("shell", "sha256sum")]
+        self.assertEqual(len(hashes), 6, "all five original checks plus the retry identity check")
+
+    def test_second_malformed_after_resume_preserves_claim_and_sends_no_hold(self):
+        reads = self.blank_once_after_resume(lambda c, r: subprocess.CompletedProcess(c, 0, b"{", b""))
+        self.aborted(1, "not valid JSON")
+        self.assertEqual(reads, [20, 2])
+        self.assertTrue(self.claim_path().is_file())
+        self.assertEqual(self.fake.resume_inputs, 1)
+        self.assertEqual(self.fake.inputs, 0)
+
+    def test_wrong_run_after_resume_preserves_claim_and_sends_no_hold(self):
+        def wrong_run(command, result):
+            value = json.loads(result.stdout)
+            value["run"]["id"] = "other-run"
+            return subprocess.CompletedProcess(command, 0, json.dumps(value).encode(), b"")
+        reads = self.blank_once_after_resume(wrong_run)
+        self.aborted(1)
+        self.assertEqual(reads, [20, 2])
+        self.assertTrue(self.claim_path().is_file())
+        self.assertEqual(self.fake.inputs, 0)
+
+    def test_budget_expiring_in_retry_verification_blocks_all_holds(self):
+        reads = self.blank_once_after_resume(during_verify=lambda: self.tick(121))
+        self.aborted(1, "elapsed-time")
+        self.assertEqual(reads, [20, 2])
+        self.assertTrue(self.claim_path().is_file())
+        self.assertEqual(self.fake.resume_inputs, 1)
+        self.assertEqual(self.fake.inputs, 0)
 
 if __name__ == "__main__":
     unittest.main()

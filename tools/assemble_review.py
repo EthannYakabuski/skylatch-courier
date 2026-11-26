@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from build_achievement_import import require
-from validate_store import REQUIRED_VIEWS, read_json, validate_captures
+from validate_store import REQUIRED_VIEWS, is_store_eligible, read_json, validate_captures
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,13 +24,15 @@ def prepare_context(staging: bool = False, play_exists: bool = False) -> dict:
     listing = read_json(ROOT / "marketing/store/listing-en-US.json")
     cards = read_json(ROOT / "marketing/store/selling-cards.json").get("cards", [])
     require(len(cards) == 3 and all(isinstance(c, dict) and c.get("title") and c.get("body") for c in cards), "Three described selling cards required")
-    integrity = validate_captures(staging=staging)
+    integrity = validate_captures(staging=staging, root=ROOT)
     manifest_path = ROOT / "marketing/screenshots/provenance.json"
     manifest = read_json(manifest_path) if manifest_path.is_file() else {}
     final_source = manifest.get("final_source_id")
     captures = [item for item in manifest.get("captures", [])
-                if item.get("source_id") == final_source and item.get("view") in REQUIRED_VIEWS]
-    # Show one original capture per required profile/view; all remain in manifest.
+                if item.get("source_id") == final_source and item.get("view") in REQUIRED_VIEWS
+                and is_store_eligible(item)]
+    # Filter before deduplication so retained QA evidence cannot hide a clean view.
+    # All original captures remain in the provenance manifest and are validated.
     unique = {}
     for item in captures:
         unique.setdefault((item["profile"], item["view"]), item)
@@ -53,7 +55,7 @@ TEMPLATE = '''<!doctype html>
 <section aria-label="Three reasons to play"><div class="cards">__CARDS__</div></section>
 <section class="loop"><figure class="splash"><img src="__ROOT__marketing/splash-1080x1920.png" width="1080" height="1920" alt="Skylatch Courier portrait splash illustration" loading="lazy"><figcaption>Generated portrait splash artwork.</figcaption></figure><div><span class="eyebrow">The whole loop fits in your hand</span><h2>Latch. Arc. Deliver.</h2><ol class="steps"><li><strong>Hold to swing.</strong>Grip the highlighted forward anchor. Read the rooftop ahead as the rope pulls taut.</li><li><strong>Lift to fly.</strong>Release into an arc, catch optional Stamps, and aim for a soft landing.</li><li><strong>Land to deliver.</strong>Stamp the parcel, light up the neighborhood and bring your earnings home.</li></ol><p class="quiet">From Sunporch Row to Cloudpost Summit, the city's sky posts keep neighbors connected. A good courier learns every little shortcut.</p></div></section>
 <section id="runtime"><span class="eyebrow">Actual build evidence</span><h2>A view from the rooftops.</h2><p class="lede">Unmodified Android framebuffer images, tied to the final tested APK. Emulator layouts are identified explicitly and do not establish physical-device performance.</p>__STATUS__<div class="filters" role="group" aria-label="Screenshot display profile"><button data-profile="phone" aria-pressed="true">Phone</button><button data-profile="tablet7" aria-pressed="false">7-inch layout</button><button data-profile="tablet10" aria-pressed="false">10-inch layout</button></div><div class="gallery">__GALLERY__</div><p class="quiet" style="margin-top:24px">Select any image to inspect its original pixels. Screenshot integrity and gameplay acceptance are separate checks.</p></section>
-<section><div class="split"><article><span class="eyebrow">A city worth learning</span><h3>Grow your courier craft.</h3><p>Campaign routes, a seeded Daily dispatch and Endless Post offer different ways to travel. Earn Stamps and courier XP, improve five bounded equipment branches and collect twenty illustrated achievements.</p><div class="badges"><img src="__ROOT__marketing/achievements/first_post.png" alt="First Post achievement"><img src="__ROOT__marketing/achievements/first_constellation.png" alt="First Constellation achievement"><img src="__ROOT__marketing/achievements/senior_courier.png" alt="Senior Courier achievement"></div></article><article><span class="eyebrow">Monetization</span><h3>A pause between deliveries.</h3><ul><li>Banner space on Home and results.</li><li>Interstitial opportunity on Next/Retry after every third durably settled round.</li><li>One explicitly chosen rewarded second chance after failure. An earned SDK callback is required; the player resumes afterward.</li><li>Ordinary retries stay available when ads are unavailable.</li></ul><p>Google test ad IDs only. Production Play Games IDs are blank and disabled. Web play keeps local progress and grants no pretend ad rewards.</p></article></div><details><summary>Technical and release notes</summary><p>Godot 4.5.1 Compatibility; scenic 3D with deterministic movement in a 2D plane; Kenney models and UI; generated brand illustrations; original music and effects. Physical-device performance, production services, release signing, final consent/audience settings and Play Console acceptance require separate release work. This review neither imports nor publishes anything. Website assembly does not enable hosting.</p><p><a href="__ROOT__docs/ACHIEVEMENT_IMPORT.md">Achievement import instructions</a> · <a href="__ROOT__docs/NATIVE_TEST_PLAN.md">Native acceptance plan</a> · <a href="__ROOT__marketing/store/privacy-data-draft.md">Privacy and data draft</a></p></details></section></main>
+<section><div class="split"><article><span class="eyebrow">A city worth learning</span><h3>Grow your courier craft.</h3><p>Campaign routes, a seeded Daily dispatch and Endless Post offer different ways to travel. Earn Stamps and courier XP, improve five bounded equipment branches and collect twenty illustrated achievements.</p><div class="badges"><img src="__ROOT__marketing/achievements/first_post.png" alt="First Post achievement"><img src="__ROOT__marketing/achievements/first_constellation.png" alt="First Constellation achievement"><img src="__ROOT__marketing/achievements/senior_courier.png" alt="Senior Courier achievement"></div></article><article><span class="eyebrow">Monetization</span><h3>A pause between deliveries.</h3><ul><li>Banner space on Home and results.</li><li>Interstitial opportunity after every third durably settled round, when choosing Next/Replay/Retry, leaving a failed run, or returning from a Daily/Endless result.</li><li>One explicitly chosen rewarded second chance after failure. An earned SDK callback is required; the player resumes afterward.</li><li>Ordinary retries stay available when ads are unavailable.</li></ul><p>Google test ad IDs only. Production Play Games IDs are blank and disabled. Web play keeps local progress and grants no pretend ad rewards.</p></article></div><details><summary>Technical and release notes</summary><p>Godot 4.5.1 Compatibility; scenic 3D with deterministic movement in a 2D plane; Kenney models and UI; generated brand illustrations; original music and Kenney sound effects. Physical-device performance, production services, release signing, final consent/audience settings and Play Console acceptance require separate release work. This review neither imports nor publishes anything. Website assembly does not enable hosting.</p><p><a href="__ROOT__docs/ACHIEVEMENT_IMPORT.md">Achievement import instructions</a> · <a href="__ROOT__docs/NATIVE_TEST_PLAN.md">Native acceptance plan</a> · <a href="__ROOT__marketing/store/privacy-data-draft.md">Privacy and data draft</a></p></details></section></main>
 <footer><span>Skylatch Courier · Original project Apache-2.0 · Kenney assets CC0</span><span>Prototype review · Android primary · Web secondary</span></footer></div>
 <script>const tabs=[...document.querySelectorAll('[data-profile]')],shots=[...document.querySelectorAll('.capture')];function select(p){tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.profile===p)));shots.forEach(s=>s.hidden=s.dataset.captureProfile!==p)}tabs.forEach(t=>t.addEventListener('click',()=>select(t.dataset.profile)));select('phone');if(location.protocol==='file:'){document.querySelectorAll('[data-play]').forEach(a=>{a.textContent='Web play requires HTTP';a.removeAttribute('href')})}</script></body></html>'''
 
@@ -61,9 +63,10 @@ TEMPLATE = '''<!doctype html>
 def render(context: dict, destination: str = "review") -> tuple[str, dict]:
     require(destination in ("review", "public"), "Unknown review destination")
     prefix = "../" if destination == "review" else ""
+    captures = [item for item in context["captures"] if is_store_eligible(item)]
     cards = "".join(f'<article class="card"><span class="eyebrow">0{i + 1}</span><h3>{esc(card["title"])}</h3><p>{esc(card["body"])}</p></article>' for i, card in enumerate(context["cards"]))
     gallery = []
-    for item in context["captures"]:
+    for item in captures:
         origin = "Physical Android device" if item["physical_device"] else "Android emulator; logical display profile"
         gallery.append(f'<figure class="capture" data-capture-profile="{esc(item["profile"])}"><a href="__ROOT__{esc(item["path"])}" target="_blank" rel="noopener"><img src="__ROOT__{esc(item["path"])}" alt="{esc(item["description"])}" width="{item["width"]}" height="{item["height"]}" loading="lazy"></a><figcaption><strong>{esc(item["description"])}</strong><span>{esc(origin)} · {item["width"]} × {item["height"]}</span></figcaption></figure>')
     gallery_html = "".join(gallery) or '<p class="pending">Native screenshot evidence is pending. No static mockup or generated image is presented as gameplay.</p>'
@@ -71,12 +74,12 @@ def render(context: dict, destination: str = "review") -> tuple[str, dict]:
     native = context["native"]
     native_status = esc(native.get("status", "RECORDED")) if native else "NOT RECORDED"
     receipt_link = '<p><a href="__ROOT__docs/native-acceptance.json">Read the artifact-specific acceptance receipt and limitations</a></p>' if native else ""
-    status = f'<div class="status"><strong>Capture integrity: {esc(integrity["status"])} · Native acceptance receipt: {native_status}</strong><p>{len(context["captures"])} final-APK images selected. Required coverage: six different views on each of phone, logical 7-inch and logical 10-inch profiles.</p>{receipt_link}</div>'
+    status = f'<div class="status"><strong>Capture integrity: {esc(integrity["status"])} · Native acceptance receipt: {native_status}</strong><p>{len(captures)} store-eligible final-APK images selected. Required coverage: six different views on each of phone, logical 7-inch and logical 10-inch profiles.</p>{receipt_link}</div>'
     play = '<a class="button" data-play href="__ROOT__play/index.html">Play the Web prototype →</a>' if context["play_exists"] else '<span class="button">Local Android prototype</span>'
     output = TEMPLATE.replace("__CARDS__", cards).replace("__GALLERY__", gallery_html).replace("__STATUS__", status).replace("__PLAY__", play).replace("__ROOT__", prefix)
     require(not any(marker in output for marker in ("__CARDS__", "__GALLERY__", "__STATUS__", "__PLAY__", "__ROOT__")), "Unresolved review template")
     manifest = {"game": "Skylatch Courier", "staging": context["staging"], "capture_integrity": integrity,
-                "gallery_paths": [item["path"] for item in context["captures"]],
+                "gallery_paths": [item["path"] for item in captures],
                 "screenshots_modified": False, "native_acceptance_receipt": "docs/native-acceptance.json" if native else None,
                 "native_acceptance_status": native.get("status") if native else "NOT_RECORDED",
                 "generated_art_is_gameplay_evidence": False, "web_link_present": context["play_exists"],

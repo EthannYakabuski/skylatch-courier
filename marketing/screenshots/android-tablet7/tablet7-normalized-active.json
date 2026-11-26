@@ -1,0 +1,38 @@
+{
+  "path": "marketing/screenshots/android-tablet7/tablet7-normalized-active.png",
+  "sha256": "1f38a778b169497601b465c113c0166a149a1e1ee6860741c2eff4f7db68576a",
+  "raw_sha256": "1f38a778b169497601b465c113c0166a149a1e1ee6860741c2eff4f7db68576a",
+  "width": 800,
+  "height": 1280,
+  "profile": "tablet7",
+  "view": "active_gameplay",
+  "description": "A genuinely active Endless Post shift on the logical 7-inch Android emulator after ordinary hold-and-release play; the courier, next anchor, rooftop delivery pad and explicit Bank control are visible.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-bc7e740523ca1a63",
+  "capture_started_at_utc": "2026-11-26T06:49:15.765Z",
+  "captured_at_utc": "2026-11-26T06:49:16.391Z",
+  "installed_apk_sha256": "bc7e740523ca1a635a81286e6251c11b1d664a67b18278a1d678e9085b7eeb96",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 800,
+    "height": 1280,
+    "density_dpi": 213,
+    "logical_diagonal_inches": 7.087,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "play",
+    "active_run": true,
+    "capture_view": "active_gameplay",
+    "run_id": "endless-1795675715-1795675715-10",
+    "run_status": "playing",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": false
+  },
+  "diagnostic_only": false
+}

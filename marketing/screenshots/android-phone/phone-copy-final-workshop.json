@@ -1,0 +1,40 @@
+{
+  "path": "marketing/screenshots/android-phone/phone-copy-final-workshop.png",
+  "sha256": "a086d242de30fa348eb83e0f26b63a30b8525b465aaa6a7cd691a3b3e9f3d820",
+  "raw_sha256": "a086d242de30fa348eb83e0f26b63a30b8525b465aaa6a7cd691a3b3e9f3d820",
+  "width": 720,
+  "height": 1280,
+  "profile": "phone",
+  "view": "workshop",
+  "description": "Actual final phone Workshop with retained Cloudsoles level 1, earned currency and visible upgrade prices.",
+  "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
+  "device_class": "Android emulator; logical display profile, not physical hardware",
+  "physical_device": false,
+  "capture_kind": "android_emulator",
+  "source_id": "android-c363b66861a2b9be",
+  "capture_started_at_utc": "2026-11-26T14:28:00.600Z",
+  "captured_at_utc": "2026-11-26T14:28:01.380Z",
+  "installed_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
+  "foreground_package": "com.piledrivegames.skylatchcourier",
+  "pixels_modified": false,
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density_dpi": 320,
+    "logical_diagonal_inches": 4.589,
+    "measurement": "Android logical display; not a physical device measurement"
+  },
+  "state_evidence": {
+    "screen": "workshop",
+    "active_run": false,
+    "capture_view": "workshop",
+    "run_id": "route-01-1795703135-74",
+    "run_status": "won",
+    "focused": true,
+    "fullscreen_ad": false,
+    "paused": true
+  },
+  "diagnostic_only": false,
+  "store_eligible": true,
+  "store_selection_note": "Reviewed genuine runtime view."
+}
