@@ -142,9 +142,40 @@ class NativeAdTests(unittest.TestCase):
 
     def test_other_package_ad_activity_rejected(self):
         self.frame()
-        self.target.component = "com.example.other/com.google.android.gms.ads.AdActivity"
+        self.target.component = "com.example.other/com.google.android.libraries.ads.mobile.sdk.common.AdActivity"
         with self.assertRaisesRegex(QAError, "AdActivity"):
             self.close()
+        self.assertEqual(self.target.inputs, [])
+
+    def test_legacy_manifest_component_rejected_before_arm(self):
+        self.target.session["ad_activity_component"] = PACKAGE + "/com.google.android.gms.ads.AdActivity"
+        with self.assertRaisesRegex(QAError, "manifest"):
+            ad.arm(self.target, "rewarded")
+        self.assertEqual(self.target.inputs, [])
+
+    def test_legacy_runtime_component_rejected_before_inspect_and_close(self):
+        self.prepare()
+        self.target.component = PACKAGE + "/com.google.android.gms.ads.AdActivity"
+        with self.assertRaisesRegex(QAError, "AdActivity"):
+            ad.inspect_ad(self.target, self.arm_path)
+        self.target.component = ad.AD_ACTIVITY
+        frame = ad.inspect_ad(self.target, self.arm_path)
+        self.assertEqual(frame["foreground_component"],
+                         PACKAGE + "/com.google.android.libraries.ads.mobile.sdk.common.AdActivity")
+        self.frame_path = self.root / frame["frame_path"]
+        self.target.component = PACKAGE + "/com.google.android.gms.ads.AdActivity"
+        with self.assertRaisesRegex(QAError, "AdActivity"):
+            self.close()
+        self.assertEqual(self.target.inputs, [])
+
+    def test_same_package_lookalike_activity_names_rejected(self):
+        self.frame()
+        for component in (ad.AD_ACTIVITY + "Alias", ad.AD_ACTIVITY + "$Nested",
+                          PACKAGE + "/com.example.AdActivity",
+                          PACKAGE + "/com.godot.game.GodotApp"):
+            self.target.component = component
+            with self.subTest(component=component), self.assertRaisesRegex(QAError, "AdActivity"):
+                self.close()
         self.assertEqual(self.target.inputs, [])
 
     def test_unverified_manifest_component_rejected(self):

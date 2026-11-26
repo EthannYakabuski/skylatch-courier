@@ -133,7 +133,11 @@ func _run() -> void:
 	await _test_settlement_and_transitions()
 	await _test_button_drag()
 	await _test_cold_restore()
-	print("UI ACCEPTANCE: %d checks, %d failures (isolated entry-point/model fixtures; not native SDK evidence)." % [checks, failures.size()])
+	await _test_daily_claim_state()
+	await _test_responsive_layout()
+	print("UI PROVENANCE: isolated entry-point/model/layout fixtures; not native SDK or browser gameplay evidence.")
+	if failures.is_empty(): print("UI PASS checks=", checks)
+	else: print("UI FAIL checks=", checks, " failures=", failures.size())
 	for failure in failures: push_error(failure)
 	watchdog.stop()
 	watchdog.queue_free()
@@ -320,6 +324,115 @@ func _test_cold_restore() -> void:
 	_check(app.screen == "pause" and app.run.run_id == begun.run_id, "Cold interruption between begin and first snapshot reconstructs a paused real route")
 	_check(app.profile.restore_active().has("position"), "Minimal metadata is upgraded to a complete durable snapshot before Resume")
 	app.profile.abandon_active()
+
+func _test_daily_claim_state() -> void:
+	app.show_daily()
+	var balance_before = int(app.profile.state.stamps)
+	var gift = _button("Open daily gift")
+	_check(gift != null and not gift.disabled, "Unclaimed daily gift has an available action")
+	if gift: gift.pressed.emit()
+	var balance_after = int(app.profile.state.stamps)
+	_check(balance_after > balance_before, "Daily gift entry point saves the earned payout")
+	var claimed = _button("Gift opened today")
+	_check(claimed != null and claimed.disabled, "Claimed daily gift is visibly complete and disabled")
+	_check(_button("Open daily gift") == null, "Claimed screen no longer offers an available daily gift")
+	app.home()
+	app.show_daily()
+	claimed = _button("Gift opened today")
+	_check(claimed != null and claimed.disabled, "Reopening Daily preserves its claimed button state")
+	app.queue_free()
+	await process_frame
+	app = Main.new()
+	app.qa_profile_path = test_path
+	app.qa_disable_services = true
+	root.add_child(app)
+	app.set_process(false)
+	await process_frame
+	app.show_daily()
+	claimed = _button("Gift opened today")
+	_check(claimed != null and claimed.disabled, "Cold reload derives gift availability from the durable claim")
+	_check(int(app.profile.state.stamps) == balance_after, "Cold reload does not duplicate the daily gift payout")
+
+func _test_responsive_layout() -> void:
+	# These are real Container allocations in isolated viewports, not guessed
+	# rectangles or assertions of implementation flags. Native/browser visuals
+	# still require separate inspection of the exported game.
+	for dimensions: Vector2i in [Vector2i(432, 900), Vector2i(540, 1125), Vector2i(600, 960), Vector2i(800, 1280), Vector2i(1707, 960)]:
+		var viewport = SubViewport.new()
+		viewport.name = "IsolatedLayoutFixture"
+		viewport.own_world_3d = true
+		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		viewport.size = dimensions
+		root.add_child(viewport)
+		var layout_app = Main.new()
+		layout_app.qa_profile_path = test_path.get_base_dir().path_join("layout-%dx%d.json" % [dimensions.x, dimensions.y])
+		layout_app.qa_disable_services = true
+		viewport.add_child(layout_app)
+		layout_app.set_process(false)
+		await _settle_layout()
+		var prefix = "%dx%d " % [dimensions.x, dimensions.y]
+		_check_home_layout(layout_app, dimensions, "0 Stamps", prefix + "fresh ", 48)
+		# Largest valid persisted balance/XP, retaining their exact numeric text.
+		layout_app.profile.state.stamps = 2000000000
+		layout_app.profile.state.xp = 2000000000
+		layout_app.profile.state.rank = 50
+		layout_app.home()
+		await _settle_layout()
+		_check_home_layout(layout_app, dimensions, "2000000000 Stamps", prefix + "high balance ", 96)
+		layout_app._begin_route(Routes.get_route(0))
+		await _settle_layout()
+		_check_hud_layout(layout_app, dimensions, prefix + "fresh ")
+		# A long-shift display stress fixture; no gameplay/progression is claimed.
+		layout_app.run.stamps = 9999999
+		layout_app.run.clean = 99999
+		layout_app._update_hud()
+		await _settle_layout()
+		_check_hud_layout(layout_app, dimensions, prefix + "high counters ")
+		print("UI_LAYOUT viewport=", dimensions, " hud=", layout_app.ui.get_node("HudSafeMargin").get_global_rect(), " stamps=", layout_app.hud_stamps.get_global_rect(), " provenance=container-layout-fixture")
+		viewport.queue_free()
+		await process_frame
+
+func _settle_layout() -> void:
+	for frame in range(8): await process_frame
+
+func _check_home_layout(layout_app: Node3D, dimensions: Vector2i, balance_text: String, prefix: String, max_height: float) -> void:
+	var balance: Label
+	var map_button: Button
+	for node in _all(layout_app.ui):
+		if node is Label and node.text == balance_text and node.is_visible_in_tree(): balance = node
+		if node is Button and node.text == "Route map" and node.is_visible_in_tree(): map_button = node
+	_check(balance != null, prefix + "Home shows the exact Stamp balance")
+	_check(map_button != null, prefix + "Home retains direct route-map navigation")
+	if not balance or not map_button: return
+	_check_label_fits(balance, dimensions, prefix + "Home balance", 1)
+	var stats: Rect2 = balance.get_parent().get_global_rect()
+	_check(stats.size.y <= max_height, prefix + "Home stats do not create a tall empty menu gap")
+	var gap = map_button.get_global_rect().position.y - stats.end.y
+	_check(gap >= 8 and gap <= 24, prefix + "Navigation follows the balance row with normal spacing")
+	print("UI_LAYOUT_HOME viewport=", dimensions, " balance=", balance.get_global_rect(), " stats=", stats, " navigation_gap=", gap, " provenance=container-layout-fixture")
+	for sibling in balance.get_parent().get_children():
+		if sibling is Label: _check_label_fits(sibling, dimensions, prefix + "Home stat " + sibling.text, 3)
+
+func _check_hud_layout(layout_app: Node3D, dimensions: Vector2i, prefix: String) -> void:
+	for metric in [layout_app.hud_delivery, layout_app.hud_time, layout_app.hud_stamps]:
+		_check_label_fits(metric, dimensions, prefix + "HUD " + metric.text, 1)
+	var panel: Rect2 = layout_app.ui.get_node("HudSafeMargin").get_global_rect()
+	var field: Rect2 = layout_app.world.debug_metrics().playfield
+	_check(panel.size.y <= 145, prefix + "HUD stays compact enough for the promised playfield")
+	_check(panel.end.y <= field.position.y, prefix + "HUD does not cover the camera's playable field")
+	_check(panel.position.x >= 0 and panel.end.x <= dimensions.x, prefix + "HUD remains inside the visible viewport")
+	_check(field.size.y >= dimensions.y * 0.60, prefix + "Most portrait height remains available for gameplay")
+
+func _check_label_fits(label: Label, dimensions: Vector2i, description: String, max_lines: int) -> void:
+	var rect = label.get_global_rect()
+	_check(label.get_line_count() <= max_lines, description + " keeps readable text lines")
+	_check(rect.size.x > 0 and rect.position.x >= 0 and rect.end.x <= dimensions.x, description + " allocation stays inside the viewport")
+	var glyphs_fit = true
+	for index in range(label.text.length()):
+		var bounds = label.get_character_bounds(index)
+		if bounds.has_area() and (bounds.position.x < -1 or bounds.end.x > rect.size.x + 1 or bounds.position.y < -1 or bounds.end.y > rect.size.y + 1):
+			glyphs_fit = false
+	_check(glyphs_fit, description + " visible glyphs fit their actual allocation")
 
 func _all(node: Node) -> Array:
 	var result: Array = []

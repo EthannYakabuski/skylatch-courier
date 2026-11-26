@@ -92,8 +92,9 @@ class NativeHelperTests(unittest.TestCase):
     def test_wrong_session_blocks_even_read_commands(self):
         self.session["task_owned"] = 1
         qa.atomic_json(self.session_path, self.session)
-        with self.assertRaises(qa.QAError):
-            self.target.action("tap", self.args)
+        for action in ("tap", "background"):
+            with self.subTest(action=action), self.assertRaises(qa.QAError):
+                self.target.action(action, self.args)
         self.assertEqual(self.fake.calls, [])
 
     def test_real_device_serial_is_rejected(self):
@@ -104,20 +105,23 @@ class NativeHelperTests(unittest.TestCase):
 
     def test_new_boot_cannot_receive_input(self):
         self.fake.boot = "different-boot"
-        with self.assertRaisesRegex(qa.QAError, "boot ID"):
-            self.target.action("tap", self.args)
+        for action in ("tap", "background"):
+            with self.subTest(action=action), self.assertRaisesRegex(qa.QAError, "boot ID"):
+                self.target.action(action, self.args)
         self.assertEqual(self.mutations(), [])
 
     def test_mismatched_installed_apk_cannot_receive_input(self):
         self.fake.digest = "0" * 64
-        with self.assertRaisesRegex(qa.QAError, "Installed APK"):
-            self.target.action("tap", self.args)
+        for action in ("tap", "background"):
+            with self.subTest(action=action), self.assertRaisesRegex(qa.QAError, "Installed APK"):
+                self.target.action(action, self.args)
         self.assertEqual(self.mutations(), [])
 
     def test_other_foreground_app_cannot_receive_input(self):
         self.fake.foreground = "com.example.unrelated"
-        with self.assertRaisesRegex(qa.QAError, "foreground"):
-            self.target.action("tap", self.args)
+        for action in ("tap", "background"):
+            with self.subTest(action=action), self.assertRaisesRegex(qa.QAError, "foreground"):
+                self.target.action(action, self.args)
         self.assertEqual(self.mutations(), [])
 
     def test_historical_resumed_activity_is_not_current(self):
@@ -151,7 +155,7 @@ class NativeHelperTests(unittest.TestCase):
 
     def test_ordinary_controls_reject_stale_ui_without_expected_view(self):
         self.fake.observation["utc_unix"] = 980
-        for action in ("tap", "swipe", "back", "stop"):
+        for action in ("tap", "swipe", "back", "background", "stop"):
             with self.subTest(action=action), self.assertRaisesRegex(qa.QAError, "stale"):
                 self.target.action(action, self.args)
         self.assertEqual(self.mutations(), [])
@@ -160,15 +164,17 @@ class NativeHelperTests(unittest.TestCase):
         for field, value in (("fullscreen_ad", True), ("focused", False)):
             prior = self.fake.observation[field]
             self.fake.observation[field] = value
-            with self.subTest(field=field), self.assertRaisesRegex(qa.QAError, "focused non-ad"):
-                self.target.action("tap", self.args)
+            for action in ("tap", "background"):
+                with self.subTest(field=field, action=action), self.assertRaisesRegex(qa.QAError, "focused non-ad"):
+                    self.target.action(action, self.args)
             self.fake.observation[field] = prior
         self.assertEqual(self.mutations(), [])
 
     def test_ordinary_input_rejects_same_package_ad_activity(self):
-        self.fake.activity = "com.google.android.gms.ads.AdActivity"
-        with self.assertRaisesRegex(qa.QAError, "launcher foreground"):
-            self.target.action("tap", self.args)
+        self.fake.activity = "com.google.android.libraries.ads.mobile.sdk.common.AdActivity"
+        for action in ("tap", "background"):
+            with self.subTest(action=action), self.assertRaisesRegex(qa.QAError, "launcher foreground"):
+                self.target.action(action, self.args)
         self.assertEqual(self.mutations(), [])
 
     def test_out_of_bounds_input_is_never_dispatched(self):
@@ -204,6 +210,27 @@ class NativeHelperTests(unittest.TestCase):
         record = json.loads(self.target.journal_path.read_text())["commands"][-1]
         self.assertEqual(record["outcome"], "failed")
         self.assertEqual(record["returncode"], 1)
+
+    def test_background_sends_one_home_event_without_stopping_game(self):
+        result = self.target.action("background", self.args)
+        self.assertEqual(self.mutations(), [("shell", "input", "keyevent", "KEYCODE_HOME")])
+        self.assertTrue(result["dispatched"])
+        self.assertIn("Command completion only", result["acceptance"])
+
+    def test_launch_returns_from_background_without_force_stop_or_resume_input(self):
+        self.fake.foreground = "com.android.launcher3"
+        self.target.action("launch", self.args)
+        self.assertEqual(self.mutations(), [("shell", "am", "start", "-W", "-n",
+                                            qa.PACKAGE + "/" + qa.PACKAGE + ".Main")])
+
+    def test_background_timeout_is_uncertain_without_automatic_retry(self):
+        self.fake.timeout_input = True
+        with self.assertRaisesRegex(qa.QAError, "do not automatically retry"):
+            self.target.action("background", self.args)
+        self.assertEqual(self.mutations(), [("shell", "input", "keyevent", "KEYCODE_HOME")])
+        record = json.loads(self.target.journal_path.read_text())["commands"][-1]
+        self.assertEqual(record["outcome"], "uncertain")
+        self.assertFalse(record["completed"])
 
     def test_restart_only_resolves_and_launches_verified_game(self):
         self.target.action("restart", self.args)

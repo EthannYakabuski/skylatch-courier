@@ -45,6 +45,10 @@ func _initialize() -> void:
 			prior = cost
 		check(Upgrades.cost(Upgrades.MAX_LEVEL) == -1, "max-level purchase unavailable " + key)
 	print("CATALOG CHECKS ", checks, " FAILURES ", errors.size(), " PROPOSED POINTS ", total)
+	if errors.is_empty():
+		print("CATALOG PASS checks=", checks)
+	else:
+		print("CATALOG FAIL checks=", checks, " failures=", errors.size())
 	quit(0 if errors.is_empty() else 1)
 
 func check(value: bool, message: String) -> void:

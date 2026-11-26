@@ -55,6 +55,10 @@ func _run() -> void:
 		output.store_string(JSON.stringify(report, "\t"))
 		output.close()
 	print("MODEL CHECKS ", checks, " FAILURES ", failures.size(), " REPORT ", ProjectSettings.globalize_path(path))
+	if failures.is_empty():
+		print("MODEL PASS checks=", checks)
+	else:
+		print("MODEL FAIL checks=", checks, " failures=", failures.size())
 	quit(0 if failures.is_empty() else 1)
 
 ## Search only hold/release durations, then replay the selected input tape from

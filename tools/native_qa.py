@@ -215,7 +215,7 @@ class AndroidTarget:
             return {"observation": self.observation(), "display": self.display(), "apk_sha256": self.apk_sha256}
         if kind == "profile":
             return {"profile": parse_json(self.text("exec-out", "run-as", PACKAGE, "cat", PROFILE), "Profile")}
-        if kind in {"tap", "swipe", "back", "stop"}:
+        if kind in {"tap", "swipe", "back", "background", "stop"}:
             self.game_observation(getattr(args, "expect_view", None))
         if kind in {"tap", "swipe"}:
             display = self.display()
@@ -230,6 +230,8 @@ class AndroidTarget:
                 self.call("shell", "input", "swipe", str(args.x), str(args.y), str(args.x2), str(args.y2), str(args.duration_ms))
         elif kind == "back":
             self.call("shell", "input", "keyevent", "KEYCODE_BACK")
+        elif kind == "background":
+            self.call("shell", "input", "keyevent", "KEYCODE_HOME")
         elif kind == "stop":
             self.call("shell", "am", "force-stop", PACKAGE)
         elif kind in {"launch", "restart"}:
@@ -260,7 +262,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     add_target_arguments(parser)
     sub = parser.add_subparsers(dest="action", required=True)
-    for name in ("inspect", "profile", "back", "stop", "launch", "restart"):
+    for name in ("inspect", "profile", "back", "background", "stop", "launch", "restart"):
         sub.add_parser(name)
     for name in ("tap", "swipe"):
         action = sub.add_parser(name)

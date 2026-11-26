@@ -19,7 +19,7 @@ from native_qa import (ROOT, PACKAGE, PROFILE, QAError, add_target_arguments,
                        target_from_args, atomic_json, parse_json, relative_file,
                        utc_now, write_receipt)
 
-AD_ACTIVITY = PACKAGE + "/com.google.android.gms.ads.AdActivity"
+AD_ACTIVITY = PACKAGE + "/com.google.android.libraries.ads.mobile.sdk.common.AdActivity"
 PENDING = "files/skylatch_platform_pending_v1.json"
 ARM_MAX_AGE = 900
 FRAME_MAX_AGE = 60

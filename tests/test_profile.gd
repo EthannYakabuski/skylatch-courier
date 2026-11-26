@@ -47,6 +47,10 @@ func _initialize() -> void:
 	_test_real_run_momentum_restore()
 	_check(checks >= 100, "Minimum suite coverage executed; parse/runtime aborts cannot pass as zero checks")
 	print("PROFILE ACCEPTANCE: %d checks, %d failures (isolated model/storage tests)." % [checks, failures.size()])
+	if failures.is_empty():
+		print("PROFILE PASS checks=", checks)
+	else:
+		print("PROFILE FAIL checks=", checks, " failures=", failures.size())
 	for failure in failures:
 		push_error(failure)
 	quit(0 if failures.is_empty() else 1)

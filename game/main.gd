@@ -205,6 +205,13 @@ func _label(text: String, size: int = 20, color: Color = CREAM) -> Label:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
 
+func _metric_label(text: String, size: int = 20, color: Color = CREAM) -> Label:
+	var label = _label(text, size, color)
+	# A short counter needs its intrinsic width beside an expanding sibling.
+	# Smart-wrapped labels can otherwise receive only a single glyph of width.
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	return label
+
 func _button(text: String, action: Callable, secondary: bool = false) -> Button:
 	var button = Button.new()
 	button.text = text
@@ -365,7 +372,7 @@ func home() -> void:
 		else: start_route(Routes.get_route(frontier))
 	))
 	var stats = _row(content)
-	stats.add_child(_label("%d Stamps" % int(profile.state.get("stamps", 0)), 22, GOLD))
+	stats.add_child(_metric_label("%d Stamps" % int(profile.state.get("stamps", 0)), 22, GOLD))
 	var rank = _label("Rank %d · %d XP" % [int(profile.state.get("rank", 1)), int(profile.state.get("xp", 0))], 18, MUTED)
 	rank.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rank.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -448,14 +455,18 @@ func show_daily() -> void:
 	var gift = _card(content)
 	gift.add_child(_label("Your seven-day parcel", 23, GOLD))
 	gift.add_child(_label("A small welcome gift, once each day. Your streak grows with each visit.", 18, MUTED))
-	gift.add_child(_button("Open daily gift", func():
+	var gift_claimed = profile.state.claimed_gifts.has(_today())
+	var open_gift = _button("Gift opened today" if gift_claimed else "Open daily gift", func():
 		var result: Dictionary = profile.claim_gift(_today())
 		if result.get("ok", false):
 			_sound("deliver")
 			show_daily()
 			toast("Day %d parcel · +%d Stamps" % [int(result.get("day", 1)), int(result.get("payout", 0))])
 		else: toast(_reason(result, "Today's parcel is already open. Come back tomorrow."))
-	, true))
+	, true)
+	open_gift.disabled = gift_claimed
+	gift.add_child(open_gift)
+	if gift_claimed: gift.add_child(_label("Your next parcel arrives tomorrow.", 17, MUTED))
 	for quest in profile.quest_list(_today()):
 		var card = _card(content)
 		card.add_child(_label(str(quest.get("name", quest.get("title", "Daily errand"))), 22, GOLD))
@@ -602,13 +613,17 @@ func _play() -> void:
 	hud_time = _label("", 19, GOLD)
 	hud_time.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	counters.add_child(hud_time)
-	hud_stamps = _label("", 19, MINT)
+	hud_stamps = _metric_label("", 19, MINT)
 	counters.add_child(hud_stamps)
 	hud_meter = ProgressBar.new()
 	hud_meter.custom_minimum_size.y = 7
 	hud_meter.show_percentage = false
-	hud_meter.add_theme_stylebox_override("background", _box(Color("345a60"), 4))
-	hud_meter.add_theme_stylebox_override("fill", _box(MINT, 4))
+	for style_name in ["background", "fill"]:
+		var meter_style = _box(MINT if style_name == "fill" else Color("345a60"), 4)
+		# The slim progress meter has no text needing the card's vertical padding.
+		meter_style.content_margin_top = 0
+		meter_style.content_margin_bottom = 0
+		hud_meter.add_theme_stylebox_override(style_name, meter_style)
 	body.add_child(hud_meter)
 	var bottom = MarginContainer.new()
 	bottom.name = "ControlsSafeMargin"

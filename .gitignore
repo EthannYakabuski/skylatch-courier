@@ -4,6 +4,7 @@ build/
 CHECKPOINT.private.txt
 .DS_Store
 android/build/
+android/.build_version
 *.keystore
 *.jks
 *.p12

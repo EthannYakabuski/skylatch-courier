@@ -17,6 +17,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME_SUITES = (
+    ("tests/test_catalog.gd", "CATALOG", 120),
     ("tests/test_model.gd", "MODEL", 600),
     ("tests/test_profile.gd", "PROFILE", 300),
     ("tests/test_ui.gd", "UI", 300),
