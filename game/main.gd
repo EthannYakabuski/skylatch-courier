@@ -205,6 +205,9 @@ func _label(text: String, size: int = 20, color: Color = CREAM) -> Label:
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
 
+func _stamp_text(count: int) -> String:
+	return "%d %s" % [count, "Stamp" if count == 1 else "Stamps"]
+
 func _metric_label(text: String, size: int = 20, color: Color = CREAM) -> Label:
 	var label = _label(text, size, color)
 	# A short counter needs its intrinsic width beside an expanding sibling.
@@ -374,7 +377,7 @@ func home() -> void:
 		else: start_route(Routes.get_route(frontier))
 	))
 	var stats = _row(content)
-	stats.add_child(_metric_label("%d Stamps" % int(profile.state.get("stamps", 0)), 22, GOLD))
+	stats.add_child(_metric_label(_stamp_text(int(profile.state.get("stamps", 0))), 22, GOLD))
 	var rank = _label("Rank %d · %d XP" % [int(profile.state.get("rank", 1)), int(profile.state.get("xp", 0))], 18, MUTED)
 	rank.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rank.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -430,7 +433,7 @@ func _district_name(route: Dictionary) -> String:
 
 func show_workshop() -> void:
 	_state("workshop")
-	var content = _page("The courier workshop", "%d Stamps · useful upgrades, no required grind" % int(profile.state.stamps), home)
+	var content = _page("The courier workshop", "%s · useful upgrades, no required grind" % _stamp_text(int(profile.state.stamps)), home)
 	for upgrade in Upgrades.all(profile.state.gears):
 		var card = _card(content)
 		card.add_child(_label(upgrade.name, 24, GOLD))
@@ -529,7 +532,7 @@ func show_journal() -> void:
 func show_settings() -> void:
 	_state("settings")
 	var content = _page("Make yourself at home", "Your choices are saved on this device.", home)
-	for setting in [["music", "Music", "Warm rooftop melodies."], ["sfx", "Sound effects", "Latch, lift and parcel feedback."], ["vibration", "Vibration", "A light tap for a successful delivery."], ["reduced_motion", "Reduced motion", "Gentler camera and celebrations."]]:
+	for setting in [["music", "Music", "Warm rooftop melodies."], ["sfx", "Sound effects", "Latch, lift and parcel feedback."], ["vibration", "Vibration", "A light tap for a successful delivery."], ["reduced_motion", "Reduced motion", "Calmer scenery and celebrations."]]:
 		var card = _card(content)
 		card.add_child(_label(setting[1], 24, GOLD))
 		card.add_child(_label(setting[2], 18, MUTED))
@@ -665,7 +668,7 @@ func _update_hud() -> void:
 	var endless = str(run.route.get("mode", "campaign")) == "endless"
 	hud_delivery.text = "Endless · %d delivered" % run.delivered.size() if endless else "%d / %d delivered" % [run.delivered.size(), maxi(total, run.delivered.size())]
 	hud_time.text = "%ds left" % ceili(run.remaining_time())
-	hud_stamps.text = "%d Stamps  ·  %d clean" % [int(run.stamps), int(run.clean)]
+	hud_stamps.text = "%s  ·  %d clean" % [_stamp_text(int(run.stamps)), int(run.clean)]
 	hud_meter.max_value = maxi(total, 1)
 	hud_meter.value = run.delivered.size()
 	hud_meter.visible = not endless
@@ -723,11 +726,22 @@ func _confirm_abandon(after: Callable) -> void:
 
 func _failure() -> void:
 	_state("failed")
-	var content = _page("A missed delivery", "Every courier has a tricky rooftop.")
+	var title := "A missed delivery"
+	var message := "Your next flight can be the one."
+	var tip := "Tip: adjust when you lift to land on the glowing pad."
+	if run.failure_reason == "The dispatch clock ran out.":
+		title = "Out of time"
+		message = "The dispatch clock ran out."
+		tip = "Tip: start the next swing soon after landing. Airborne Stamps are optional."
+	elif run.failure_reason == "A parcel rooftop was skipped. Follow the glowing pads in order.":
+		title = "A rooftop was skipped"
+		message = "Every parcel needs its rooftop."
+		tip = "Tip: land on each glowing pad in order before moving on."
+	var content = _page(title, "Every courier has a tricky rooftop.")
 	var card = _card(content, CORAL)
-	card.add_child(_label("Your next flight can be the one.", 26, GOLD))
+	card.add_child(_label(message, 26, GOLD))
 	card.add_child(_label("Parcels delivered: %d · Collected Stamps: %d\nNo payout has been banked yet." % [run.delivered.size(), int(run.stamps)], 20, MUTED))
-	card.add_child(_label("Tip: release before the rooftop. Lift while over the glowing pad to let your feet settle.", 19))
+	card.add_child(_label(tip, 19))
 	var used = bool(run.continuation_used)
 	if profile.has_pending_earned():
 		card.add_child(_button("Apply saved second chance", _apply_saved_recovery))
