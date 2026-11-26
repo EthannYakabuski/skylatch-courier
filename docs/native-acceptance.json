@@ -12822,7 +12822,7 @@
   "capture_integrity": {
     "status": "PASS_FOR_STRICT_CAPTURE_AND_DECLARED_VISUAL_SCOPE",
     "manifest_path": "marketing/screenshots/provenance.json",
-    "manifest_sha256": "8d6ff339317ced1ea0cf84023a4e7d36d6ddf68b8f98580e5c95563779c1f9c0",
+    "manifest_sha256": "e4e49de4c0948136c6975de553409373b6b99c236b8a458013f6bfebd12afcb6",
     "final_source_id": "android-c363b66861a2b9be",
     "final_apk_sha256": "c363b66861a2b9be7bb9d81477babc9b65c5e3c52e8c32314e062fea2753f3d9",
     "final_apk_captures": 24,
@@ -13027,7 +13027,19 @@
       "caption_curation_sha256": "8621bd3f0f1e6bc8bab556aa0507caa7fd55b5c32bccb78f34d96c1e21c9c7ab"
     },
     "caption_curation_sha256": "8621bd3f0f1e6bc8bab556aa0507caa7fd55b5c32bccb78f34d96c1e21c9c7ab",
-    "acquisition_evidence_preserved": true
+    "acquisition_evidence_preserved": true,
+    "presentation_correction": {
+      "recorded_at_utc": "2026-11-26T16:39:44.863658+00:00",
+      "description": "Corrected one garbled dash in the Foundry route-map caption to ASCII hyphen.",
+      "png_sha256": "023f972c12804c1f7dd49bac8e03c9b6047300e44793f2a6cee95a581dbbbb29",
+      "raw_pixels_unchanged": true,
+      "previous_manifest_sha256": "8d6ff339317ced1ea0cf84023a4e7d36d6ddf68b8f98580e5c95563779c1f9c0",
+      "manifest_sha256": "e4e49de4c0948136c6975de553409373b6b99c236b8a458013f6bfebd12afcb6",
+      "sidecar_sha256": "bc3edf9374463b4e5d959e2c3be413f90b17880214a79e83d65254ce47a19e29",
+      "receipt_sha256": "30b67788ce38355eb6f70f8639232ac539ac05c7789ee9d550b1eafceba9dcd6",
+      "strict_store_result": "PASS; 43 retained, 24 current APK, 18 eligible with all required views",
+      "prior_observations_preserved": true
+    }
   },
   "companion_aab_static": {
     "sha256": "3623f03ba8d7ed219759107b8220792a6b20a5f42674bc49b1ca7a4996fa3595",

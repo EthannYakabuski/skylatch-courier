@@ -1375,7 +1375,7 @@
       "height": 1920,
       "profile": "tablet10",
       "view": "route_map",
-      "description": "Actual final 10-inch Foundry Quarter route map with legitimately earned Route 31\u00e2\u20ac\u201c40 grading stars.",
+      "description": "Actual final 10-inch Foundry Quarter route map with legitimately earned Route 31-40 grading stars.",
       "method": "ADB exec-out screencap -p; unmodified full Android framebuffer; input acceptance recorded separately",
       "device_class": "Android emulator; logical display profile, not physical hardware",
       "physical_device": false,
