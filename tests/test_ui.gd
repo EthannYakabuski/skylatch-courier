@@ -134,6 +134,7 @@ func _run() -> void:
 	await _test_button_drag()
 	await _test_cold_restore()
 	await _test_daily_claim_state()
+	await _test_touch_scrolling()
 	await _test_responsive_layout()
 	print("UI PROVENANCE: isolated entry-point/model/layout fixtures; not native SDK or browser gameplay evidence.")
 	if failures.is_empty(): print("UI PASS checks=", checks)
@@ -143,6 +144,9 @@ func _run() -> void:
 	watchdog.queue_free()
 	app.queue_free()
 	await process_frame
+	# Headless frames can outrun the audio mixer; let its deferred playback
+	# release finish after the nodes are freed before strict shutdown checks.
+	await create_timer(0.15).timeout
 	quit(0 if failures.is_empty() else 1)
 
 func _timeout() -> void:
@@ -352,6 +356,159 @@ func _test_daily_claim_state() -> void:
 	claimed = _button("Gift opened today")
 	_check(claimed != null and claimed.disabled, "Cold reload derives gift availability from the durable claim")
 	_check(int(app.profile.state.stamps) == balance_after, "Cold reload does not duplicate the daily gift payout")
+
+func _test_touch_scrolling() -> void:
+	# Viewport-delivered touchscreen-emulated pointer events exercise real hit
+	# testing and ScrollContainer drag handling. No gui_input signal,
+	# scroll offset, or purchase callback is manually changed to make a pass.
+	# This fixture is separate from ordinary Android touch acceptance.
+	var saved_mouse_emulation = Input.emulate_mouse_from_touch
+	var saved_touch_emulation = Input.emulate_touch_from_mouse
+	var saved_accumulation = Input.use_accumulated_input
+	Input.emulate_mouse_from_touch = true
+	Input.emulate_touch_from_mouse = true # Headless DisplayServer touch capability.
+	Input.use_accumulated_input = false
+	_check(DisplayServer.is_touchscreen_available(), "Touch-scroll fixture enables the engine touchscreen path")
+	var saved_profile = app.profile.state.duplicate(true)
+	app.profile.state.stamps = 0
+	app.show_workshop()
+	await _settle_layout()
+	var description = _label_prefix("+1.5 m/s")
+	_check(description != null and _visible_rect(description).has_area(), "Workshop body drag begins on visible card text")
+	if description:
+		await _touch_swipe(_visible_rect(description).get_center(), Vector2(0, -180))
+	_check(app.page_scroll.scroll_vertical >= 100, "Touch drag over card text moves the actual workshop scroll offset")
+	_check(app.screen == "workshop" and int(app.profile.state.stamps) == 0, "Card-body drag does not activate another area or change currency")
+	print("UI_TOUCH card_body_offset=", app.page_scroll.scroll_vertical)
+	app.show_workshop()
+	await _settle_layout()
+	var upgrade = _first_upgrade_button()
+	_check(upgrade != null and upgrade.disabled, "Zero-Stamps fixture exposes a real disabled upgrade button")
+	if upgrade: await _touch_swipe(_visible_rect(upgrade).get_center(), Vector2(0, -140))
+	_check(app.page_scroll.scroll_vertical >= 80, "Touch drag starting on a disabled button still scrolls")
+	_check(int(app.profile.state.stamps) == 0 and int(app.profile.state.gears.reach) == 0, "Disabled-button drag cannot purchase equipment")
+	print("UI_TOUCH disabled_button_offset=", app.page_scroll.scroll_vertical)
+	app.profile.state.stamps = 1000
+	app.show_workshop()
+	await _settle_layout()
+	upgrade = _first_upgrade_button()
+	_check(upgrade != null and not upgrade.disabled, "Funded fixture exposes an enabled upgrade button")
+	if upgrade: await _touch_swipe(_visible_rect(upgrade).get_center(), Vector2(0, -140))
+	_check(app.page_scroll.scroll_vertical >= 80, "Touch drag starting on an enabled button still scrolls")
+	_check(app.screen == "workshop" and int(app.profile.state.stamps) == 1000 and int(app.profile.state.gears.reach) == 0, "Enabled-button drag cancels purchase")
+	print("UI_TOUCH enabled_button_offset=", app.page_scroll.scroll_vertical)
+	# Return by dragging the same scroll body, then tap the original button.
+	await _touch_swipe(app.page_scroll.get_global_rect().get_center(), Vector2(0, 250))
+	_check(app.page_scroll.scroll_vertical == 0, "Reverse touch drag can return to the top of the workshop")
+	if upgrade: await _touch_tap(_visible_rect(upgrade).get_center())
+	_check(int(app.profile.state.stamps) == 955 and int(app.profile.state.gears.reach) == 1, "A fresh ordinary tap after dragging buys exactly one displayed upgrade")
+	await _settle_layout()
+	var last_upgrade = _label_prefix("Parcel Watch")
+	for attempt in range(8):
+		if last_upgrade and _visible_rect(last_upgrade).size.y >= last_upgrade.size.y: break
+		var area = app.page_scroll.get_global_rect()
+		await _touch_swipe(area.position + area.size * Vector2(0.72, 0.72), Vector2(0, -240))
+	_check(last_upgrade != null and _visible_rect(last_upgrade).size.y >= last_upgrade.size.y, "Repeated touch drags reveal the final Workshop upgrade")
+	app.show_map()
+	await _settle_layout()
+	var first_route: Button
+	for node in _all(app.ui):
+		if node is Button and node.text.begins_with("01  ") and node.is_visible_in_tree(): first_route = node; break
+	_check(first_route != null, "Route-map touch fixture starts on a real route button")
+	if first_route: await _touch_swipe(_visible_rect(first_route).get_center(), Vector2(0, -100))
+	_check(app.page_scroll.scroll_vertical >= 60 and app.screen == "map", "Route button touch drag scrolls without opening its brief")
+	app.show_journal()
+	await _settle_layout()
+	var journal_icon: TextureRect
+	for node in _all(app.ui):
+		if node is TextureRect and _visible_rect(node).has_area(): journal_icon = node; break
+	_check(journal_icon != null, "Journal touch fixture starts on a visible achievement icon")
+	if journal_icon: await _touch_swipe(_visible_rect(journal_icon).get_center(), Vector2(0, -180))
+	_check(app.page_scroll.scroll_vertical >= 100, "Touch drag over a nested achievement icon reaches the journal scroll container")
+	# A scrolling fix must not make live HUD touches latch the courier below it.
+	app._begin_route(Routes.get_route(0))
+	await _settle_layout()
+	var pause_button = _button("Pause")
+	for position in [app.hud_delivery.get_global_rect().get_center(), pause_button.get_global_rect().get_center()]:
+		var down = InputEventScreenTouch.new()
+		down.index = 0
+		down.position = position
+		down.pressed = true
+		root.push_input(down, true)
+		_check(not app.held and app.pointer_id == -1, "Raw touchscreen contact on the HUD does not leak into flight controls")
+		var up = InputEventScreenTouch.new()
+		up.index = 0
+		up.position = position
+		up.pressed = false
+		root.push_input(up, true)
+	await _touch_tap(pause_button.get_global_rect().get_center())
+	_check(app.screen == "pause" and not app.held, "Pause remains usable after protecting the HUD from touch passthrough")
+	app.profile.abandon_active()
+	Input.emulate_mouse_from_touch = saved_mouse_emulation
+	Input.emulate_touch_from_mouse = saved_touch_emulation
+	Input.use_accumulated_input = saved_accumulation
+	app.profile.state = saved_profile
+	app.home()
+	await _settle_layout()
+
+func _touch_swipe(start: Vector2, displacement: Vector2) -> void:
+	# ScrollContainer consumes the emulated mouse stream produced by Android
+	# touches. Headless has no OS event dispatcher, so deliver that stream via
+	# Viewport's supported input API, never straight to a child Control.
+	_touch_mouse_motion(start, Vector2.ZERO, false)
+	_touch_mouse_button(start, true)
+	await process_frame
+	for step in range(1, 13):
+		_touch_mouse_motion(start + displacement * float(step) / 12.0, displacement / 12.0, true)
+		await process_frame
+	_touch_mouse_button(start + displacement, false)
+	await _settle_layout()
+
+func _touch_tap(position: Vector2) -> void:
+	_touch_mouse_motion(position, Vector2.ZERO, false)
+	_touch_mouse_button(position, true)
+	await process_frame
+	_touch_mouse_button(position, false)
+	await process_frame
+
+func _touch_mouse_button(position: Vector2, pressed: bool) -> void:
+	var event = InputEventMouseButton.new()
+	event.device = -1 # Godot's touchscreen-mouse emulation device.
+	event.position = position
+	event.global_position = position
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	event.pressed = pressed
+	root.push_input(event, true)
+
+func _touch_mouse_motion(position: Vector2, relative: Vector2, pressed: bool) -> void:
+	var event = InputEventMouseMotion.new()
+	event.device = -1
+	event.position = position
+	event.global_position = position
+	event.relative = relative
+	event.screen_relative = relative
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	root.push_input(event, true)
+
+func _visible_rect(control: Control) -> Rect2:
+	if not is_instance_valid(control): return Rect2()
+	var rect = control.get_global_rect().intersection(root.get_visible_rect())
+	var ancestor = control.get_parent()
+	while ancestor is Control:
+		if ancestor.clip_contents: rect = rect.intersection(ancestor.get_global_rect())
+		ancestor = ancestor.get_parent()
+	return rect
+
+func _label_prefix(prefix: String) -> Label:
+	for node in _all(app.ui):
+		if node is Label and node.text.begins_with(prefix) and node.is_visible_in_tree(): return node
+	return null
+
+func _first_upgrade_button() -> Button:
+	for node in _all(app.ui):
+		if node is Button and node.text.begins_with("Upgrade") and node.is_visible_in_tree(): return node
+	return null
 
 func _test_responsive_layout() -> void:
 	# These are real Container allocations in isolated viewports, not guessed

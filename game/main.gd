@@ -257,6 +257,8 @@ func _space(parent: Control, height: float = 10) -> void:
 
 func _card(parent: Control, accent: Color = Color("244d55")) -> VBoxContainer:
 	var panel = PanelContainer.new()
+	# Scrolling cards pass drags up; the live HUD keeps its input barrier.
+	panel.mouse_filter = Control.MOUSE_FILTER_PASS if is_instance_valid(page_scroll) and page_scroll.is_ancestor_of(parent) else Control.MOUSE_FILTER_STOP
 	panel.add_theme_stylebox_override("panel", _box(Color(0.035, 0.125, 0.15, 0.97), 20, accent))
 	parent.add_child(panel)
 	var body = VBoxContainer.new()
