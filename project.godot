@@ -20,7 +20,7 @@ run/main_scene="res://scenes/main.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.5", "GL Compatibility")
 boot_splash/bg_color=Color(0.055, 0.16, 0.18, 1)
-boot_splash/fullsize=false
+boot_splash/fullsize=true
 boot_splash/image="res://assets/brand/splash-portrait.png"
 config/icon="res://assets/brand/app-icon.png"
 
