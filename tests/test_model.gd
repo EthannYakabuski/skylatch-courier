@@ -45,6 +45,7 @@ func _run() -> void:
 	check(daily_a["pattern"] != Routes.daily("2026-11-26")["pattern"], "Distinct date changes route")
 	check(bool(solve(daily_a).get("ok", false)), "Daily dispatch playable with base gear")
 	_test_boundaries()
+	_test_json_identifier_roundtrip()
 	var report := {"schema": 1, "provenance": "Model-level Godot input witnesses only. Native Android/Web ordinary gameplay is separate acceptance.", "checks": checks, "failures": failures, "witnesses": witnesses, "endless_witness": endless_witness}
 	var path := "res://build/model-witnesses.json"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path).get_base_dir())
@@ -182,3 +183,72 @@ func _test_boundaries() -> void:
 		var terminal := endless.snapshot()
 		endless.tick(1.0 / 60.0, true)
 		check(endless.snapshot() == terminal, "Banked world does not advance")
+
+func _test_json_identifier_roundtrip() -> void:
+	# Begin with actual ordinary input. JSON is the storage boundary that changes
+	# integral numbers to floats; an in-memory Dictionary clone cannot test it.
+	var original := Run.new(Routes.get_route(0))
+	for frame in range(81):
+		original.tick(1.0 / 60.0, true)
+	for frame in range(300):
+		original.tick(1.0 / 60.0, false)
+		if original.grounded:
+			break
+	for frame in range(10):
+		original.tick(1.0 / 60.0, false)
+	check(original.delivered == [1] and original.collected == [0], "JSON fixture physically delivers and collects before save")
+	var parsed: Dictionary = JSON.parse_string(JSON.stringify(original.snapshot()))
+	check(typeof(parsed.delivered[0]) == TYPE_FLOAT and typeof(parsed.collected[0]) == TYPE_FLOAT, "JSON fixture exercises actual numeric type conversion")
+	var restored := Run.new()
+	check(restored.restore(parsed), "Populated JSON snapshot restores")
+	check(restored.delivered.has(1) and restored.collected.has(0), "Restored parcel and pickup IDs retain integer membership")
+	check(restored.current_checkpoint.delivered.has(1) and restored.current_checkpoint.collected.has(0), "Restored checkpoint IDs retain integer membership")
+	check(typeof(parsed.delivered[0]) == TYPE_FLOAT and typeof(parsed.checkpoint.delivered[0]) == TYPE_FLOAT, "Restore does not mutate the caller's parsed save")
+	# These isolated collision probes exercise a return to an already-visited
+	# location; they are not native input or evidence of a naturally flown route.
+	var duplicate_landing := Run.new()
+	duplicate_landing.restore(parsed)
+	duplicate_landing.position = Vector2(float(restored.route.roofs[1].x), 2.4)
+	duplicate_landing.velocity = Vector2(0, -1)
+	duplicate_landing._land(Vector2(duplicate_landing.position.x, 2.6))
+	check(duplicate_landing.status == "playing" and duplicate_landing.delivered.size() == 1, "Revisiting delivered roof after JSON restore does not fail or deliver twice")
+	var duplicate_pickup := Run.new()
+	duplicate_pickup.restore(parsed)
+	duplicate_pickup.position = duplicate_pickup.route.pickups[0].position
+	duplicate_pickup._collect(duplicate_pickup.position)
+	check(duplicate_pickup.stamps == 1 and duplicate_pickup.collected.size() == 1, "Revisiting collected Stamp after JSON restore cannot collect it twice")
+	for frame in range(69):
+		original.tick(1.0 / 60.0, true)
+		restored.tick(1.0 / 60.0, true)
+	for frame in range(300):
+		original.tick(1.0 / 60.0, false)
+		restored.tick(1.0 / 60.0, false)
+		if original.status != "playing" and restored.status != "playing":
+			break
+	check(original.status == "won" and restored.status == "won", "Ordinary post-reload input wins the remaining delivery")
+	check(restored.delivered == original.delivered and restored.collected == original.collected and restored.stamps == original.stamps, "Post-reload completion preserves parcel and Stamp counts")
+	var failed := Run.new()
+	failed.restore(parsed)
+	for frame in range(3600):
+		failed.tick(1.0 / 60.0, false)
+	check(failed.status == "failed", "Populated checkpoint fixture reaches ordinary clock failure")
+	var cold_failed := Run.new()
+	check(cold_failed.restore(JSON.parse_string(JSON.stringify(failed.snapshot()))), "Failed populated checkpoint survives actual JSON boundary")
+	check(cold_failed.reset_to_checkpoint(), "Populated cold checkpoint recovers once")
+	check(cold_failed.delivered.has(1) and cold_failed.collected.has(0) and cold_failed.stamps == 1, "Checkpoint recovery keeps canonical IDs and prior Stamp count")
+	check(not cold_failed.reset_to_checkpoint(), "JSON roundtrip does not duplicate continuation")
+	var recovered_again := Run.new()
+	check(recovered_again.restore(JSON.parse_string(JSON.stringify(cold_failed.snapshot()))) and recovered_again.continuation_used and recovered_again.delivered.has(1), "Consumed checkpoint keeps identity across a second restart")
+	for field in ["delivered", "collected"]:
+		var id: int = 1 if field == "delivered" else 0
+		for invalid in [float(id) + 0.25, bool(id), str(id), NAN, INF]:
+			var malformed := parsed.duplicate(true)
+			malformed[field] = [invalid]
+			check(not Run.valid_snapshot(malformed), "Reject malformed active %s ID %s" % [field, str(invalid)])
+			malformed = parsed.duplicate(true)
+			malformed.checkpoint[field] = [invalid]
+			check(not Run.valid_snapshot(malformed), "Reject malformed checkpoint %s ID %s" % [field, str(invalid)])
+	for invalid in [0.25, false, "0", NAN, INF]:
+		var malformed := parsed.duplicate(true)
+		malformed.route.pickups[0].id = invalid
+		check(not Run.valid_snapshot(malformed), "Reject malformed route pickup ID %s" % str(invalid))

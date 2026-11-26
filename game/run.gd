@@ -222,8 +222,8 @@ func reset_to_checkpoint() -> bool:
 		return false
 	position = _vector(current_checkpoint["position"])
 	velocity = Vector2.ZERO
-	delivered = current_checkpoint["delivered"].duplicate()
-	collected = current_checkpoint["collected"].duplicate()
+	delivered = _integer_ids(current_checkpoint["delivered"])
+	collected = _integer_ids(current_checkpoint["collected"])
 	stamps = int(current_checkpoint["stamps"])
 	clean = int(current_checkpoint["clean"])
 	combo = 0
@@ -276,8 +276,8 @@ func restore(saved: Dictionary) -> bool:
 	velocity = _vector(saved["velocity"])
 	current_anchor = int(saved.get("current_anchor", -1))
 	next_anchor = int(saved.get("next_anchor", 0))
-	delivered = saved["delivered"].duplicate()
-	collected = saved["collected"].duplicate()
+	delivered = _integer_ids(saved["delivered"])
+	collected = _integer_ids(saved["collected"])
 	stamps = int(saved["stamps"])
 	time = float(saved["time"])
 	clean = int(saved["clean"])
@@ -286,6 +286,8 @@ func restore(saved: Dictionary) -> bool:
 	grounded = bool(saved["grounded"])
 	roof_id = int(saved["roof_id"])
 	current_checkpoint = saved["checkpoint"].duplicate(true)
+	current_checkpoint["delivered"] = _integer_ids(current_checkpoint["delivered"])
+	current_checkpoint["collected"] = _integer_ids(current_checkpoint["collected"])
 	continuation_used = bool(saved.get("continuation_used", false))
 	failure_reason = str(saved.get("failure_reason", ""))
 	rope_length = float(saved.get("rope_length", 0.0))
@@ -338,7 +340,7 @@ static func valid_snapshot(saved: Dictionary) -> bool:
 	if saved["delivered"].size() > course["anchors"].size() or int(saved["stamps"]) != saved["collected"].size() or int(saved["clean"]) > saved["delivered"].size():
 		return false
 	for i in saved["delivered"].size():
-		if int(saved["delivered"][i]) != i + 1:
+		if not _finite_number(saved["delivered"][i], i + 1, i + 1):
 			return false
 	if int(saved.get("current_anchor", -1)) < -1 or int(saved.get("current_anchor", -1)) >= course["anchors"].size():
 		return false
@@ -358,7 +360,7 @@ static func valid_snapshot(saved: Dictionary) -> bool:
 	if int(checkpoint["roof_id"]) != checkpoint["delivered"].size() or checkpoint["delivered"].size() > saved["delivered"].size() or int(checkpoint["stamps"]) != checkpoint["collected"].size() or not _valid_collected(checkpoint["collected"], course["pickups"]):
 		return false
 	for i in checkpoint["delivered"].size():
-		if int(checkpoint["delivered"][i]) != i + 1:
+		if not _finite_number(checkpoint["delivered"][i], i + 1, i + 1):
 			return false
 	var checkpoint_roof: Dictionary = course["roofs"][int(checkpoint["roof_id"])]
 	if absf(float(checkpoint["position"][1]) - float(checkpoint_roof["height"]) - BODY_RADIUS) > 0.01 or absf(float(checkpoint["position"][0]) - float(checkpoint_roof["x"])) > float(checkpoint_roof["width"]) * .5:
@@ -371,13 +373,24 @@ static func _finite_number(value, minimum: float = -1000000.0, maximum: float = 
 static func _valid_point(value) -> bool:
 	return value is Array and value.size() == 2 and _finite_number(value[0]) and _finite_number(value[1])
 
+static func _valid_id(value) -> bool:
+	return _finite_number(value, 0.0, 100000.0) and float(value) == floorf(float(value))
+
+static func _integer_ids(values: Array) -> Array:
+	# valid_snapshot checks IDs before this boundary. Godot JSON parses numbers
+	# as floats, while Array.has distinguishes them from live integer IDs.
+	var result: Array = []
+	for value in values:
+		result.append(int(value))
+	return result
+
 static func _valid_collected(values: Array, pickups: Array) -> bool:
 	var allowed := {}
 	for pickup in pickups:
 		allowed[int(pickup["id"])] = true
 	var seen := {}
 	for value in values:
-		if not _finite_number(value, 0.0, 100000.0) or not allowed.has(int(value)) or seen.has(int(value)):
+		if not _valid_id(value) or not allowed.has(int(value)) or seen.has(int(value)):
 			return false
 		seen[int(value)] = true
 	return true
@@ -405,7 +418,7 @@ static func _valid_course(course: Dictionary) -> bool:
 			return false
 	var ids := {}
 	for pickup in course["pickups"]:
-		if not pickup is Dictionary or not _finite_number(pickup.get("id"), 0.0, 100000.0) or not _valid_point(pickup.get("position")) or ids.has(int(pickup["id"])):
+		if not pickup is Dictionary or not _valid_id(pickup.get("id")) or not _valid_point(pickup.get("position")) or ids.has(int(pickup["id"])):
 			return false
 		ids[int(pickup["id"])] = true
 	for wind in course["wind"]:

@@ -66,6 +66,7 @@ func _run() -> void:
 			await process_frame
 	await _test_frozen()
 	await _test_reduced_motion()
+	await _test_json_checkpoint_presentation()
 	await _test_endless_extension()
 	world.queue_free()
 	await process_frame
@@ -250,3 +251,35 @@ func _find_delivery_action(run) -> Dictionary:
 		if candidate.delivered.size() == stage + 1 and candidate.status == "playing" and candidate.clean >= stage + 1:
 			return {"hold": hold_frames, "release": release_frames}
 	return {}
+
+
+func _test_json_checkpoint_presentation() -> void:
+	var original = Run.new(Routes.get_route(0))
+	for frame in range(81):
+		original.tick(1.0 / 60.0, true)
+	for frame in range(300):
+		original.tick(1.0 / 60.0, false)
+		if original.grounded:
+			break
+	check(original.delivered == [1] and original.collected == [0], "Presentation roundtrip fixture reaches genuine model delivery")
+	for failed_checkpoint: bool in [false, true]:
+		if failed_checkpoint:
+			for frame in range(3600):
+				original.tick(1.0 / 60.0, false)
+		var restored = Run.new()
+		check(restored.restore(JSON.parse_string(JSON.stringify(original.snapshot()))), "Presentation fixture restores actual JSON snapshot")
+		if failed_checkpoint:
+			check(restored.reset_to_checkpoint(), "Presentation fixture consumes cold checkpoint once")
+		world.build(restored.route)
+		world.set_frozen(true)
+		world.sync(restored.view(), 0.0)
+		await process_frame
+		var completed: Dictionary = world.get("_roofs")[1]
+		var upcoming: Dictionary = world.get("_roofs")[2]
+		var pickups: Dictionary = world.get("_pickups")
+		check(completed.label.text == "DELIVERED" and completed.label.visible, "JSON-restored completed roof stays labelled DELIVERED")
+		check(not completed.beacon.visible and completed.parcel.visible, "JSON-restored completed rooftop shows parcel without delivery beacon")
+		check(upcoming.label.text == "DROP HERE" and upcoming.label.visible and upcoming.beacon.visible, "JSON-restored next rooftop remains the visible delivery target")
+		check(not pickups[0].node.visible and pickups[2].node.visible, "JSON-restored collected Stamp stays hidden and next Stamp remains visible")
+		_check_projection(restored, world.get("_playfield"), "JSON-restored completed checkpoint")
+	world.set_frozen(false)

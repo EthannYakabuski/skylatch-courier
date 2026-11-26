@@ -726,7 +726,7 @@ func _failure() -> void:
 	var content = _page("A missed delivery", "Every courier has a tricky rooftop.")
 	var card = _card(content, CORAL)
 	card.add_child(_label("Your next flight can be the one.", 26, GOLD))
-	card.add_child(_label("%d parcels delivered · %d Stamps collected\nNo payout has been banked yet." % [run.delivered.size(), int(run.stamps)], 20, MUTED))
+	card.add_child(_label("Parcels delivered: %d · Collected Stamps: %d\nNo payout has been banked yet." % [run.delivered.size(), int(run.stamps)], 20, MUTED))
 	card.add_child(_label("Tip: release before the rooftop. Lift while over the glowing pad to let your feet settle.", 19))
 	var used = bool(run.continuation_used)
 	if profile.has_pending_earned():

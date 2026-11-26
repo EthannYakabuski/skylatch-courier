@@ -10,6 +10,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import uuid
@@ -23,6 +24,9 @@ AD_ACTIVITY = PACKAGE + "/com.google.android.libraries.ads.mobile.sdk.common.AdA
 PENDING = "files/skylatch_platform_pending_v1.json"
 ARM_MAX_AGE = 900
 FRAME_MAX_AGE = 60
+MAX_PROFILE_REVISION = 2_000_000_000
+MAX_CADENCE_ROUNDS = 1_000_000_000_000
+MAX_CADENCE_IDS = 256
 
 
 def need(condition, message):
@@ -32,6 +36,15 @@ def need(condition, message):
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def json_integer(value, low: int, high: int, message: str) -> int:
+    """Match the game's bounded integral JSON numbers, without coercing strings/bools."""
+    need(type(value) in (int, float), message)
+    if type(value) is float:
+        need(math.isfinite(value) and value.is_integer(), message)
+    need(low <= value <= high, message)
+    return int(value)
 
 
 def age(timestamp: str, maximum: int, label: str) -> None:
@@ -66,7 +79,10 @@ def read_profile(target) -> tuple[dict, str]:
     payload = envelope["payload"]
     need(sha(payload.encode("utf-8")) == envelope.get("sha256"), "Profile payload SHA256 mismatch")
     data = parse_json(payload, "Profile payload")
-    need(type(data.get("schema")) is int and data["schema"] == 1 and type(data.get("revision")) is int, "Wrong profile schema/revision")
+    # Godot JSON roundtrips may serialize integral values with a decimal point.
+    # Normalize only this parsed snapshot; the exact raw envelope remains hashed.
+    data["schema"] = json_integer(data.get("schema"), 1, 1, "Wrong profile schema/revision")
+    data["revision"] = json_integer(data.get("revision"), 0, MAX_PROFILE_REVISION, "Wrong profile schema/revision")
     for field in ("active", "reward", "settled"):
         need(isinstance(data.get(field), dict), f"Profile lacks {field}")
     return data, sha(raw.encode("utf-8"))
@@ -76,10 +92,16 @@ def read_cadence(target) -> tuple[dict, str]:
     raw = target.text("exec-out", "run-as", PACKAGE, "cat", PENDING)
     data = parse_json(raw, "Platform journal")
     cadence = data.get("ad_cadence")
-    need(data.get("schema_version") == 1 and isinstance(cadence, dict), "Invalid platform cadence journal")
-    need(type(cadence.get("round_count")) is int and type(cadence.get("consumed_round")) is int
-         and 0 <= cadence["consumed_round"] <= cadence["round_count"]
-         and isinstance(cadence.get("completed_ids"), dict), "Invalid persisted cadence values")
+    json_integer(data.get("schema_version"), 1, 1, "Invalid platform cadence journal")
+    need(isinstance(cadence, dict), "Invalid platform cadence journal")
+    cadence["round_count"] = json_integer(cadence.get("round_count"), 0, MAX_CADENCE_ROUNDS, "Invalid persisted cadence values")
+    cadence["consumed_round"] = json_integer(cadence.get("consumed_round"), 0, cadence["round_count"], "Invalid persisted cadence values")
+    completed = cadence.get("completed_ids")
+    need(cadence["consumed_round"] % 3 == 0 and isinstance(completed, dict)
+         and len(completed) <= MAX_CADENCE_IDS, "Invalid persisted cadence values")
+    for run_id, ordinal in completed.items():
+        need(isinstance(run_id, str) and 0 < len(run_id) <= 128, "Invalid persisted cadence run ID")
+        completed[run_id] = json_integer(ordinal, 1, cadence["round_count"], "Invalid persisted cadence ordinal")
     return cadence, sha(raw.encode("utf-8"))
 
 

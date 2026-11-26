@@ -25,6 +25,7 @@ GAME_SUITES = (
 )
 SOURCE_CHECKS = (
     ("tests/test_native_helpers.py", ()),
+    ("tests/test_native_route_sequence.py", ()),
     ("tests/test_native_ads.py", ()),
     ("tests/test_native_capture.py", ()),
     ("tests/test_packaging.py", ()),

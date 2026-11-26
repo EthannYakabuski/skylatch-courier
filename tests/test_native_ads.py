@@ -30,6 +30,7 @@ class FakeAdTarget:
                       "checkpoint": {"x": 1}, "continuation_used": False}, "reward": {},
                       "settled": {"run-3": {"outcome": "completed"}}}
         self.cadence = {"round_count": 3, "consumed_round": 0, "completed_ids": {"run-3": 3}}
+        self.pending_schema = 1
         self.corrupt_profile = False
         self.inputs = []
         self.timeout_input = False
@@ -56,7 +57,7 @@ class FakeAdTarget:
             digest = "f" * 64 if self.corrupt_profile else hashlib.sha256(payload.encode()).hexdigest()
             return json.dumps({"format": "skylatch-profile-v1", "payload": payload, "sha256": digest})
         if args == ("exec-out", "run-as", PACKAGE, "cat", ad.PENDING):
-            return json.dumps({"schema_version": 1, "ad_cadence": self.cadence})
+            return json.dumps({"schema_version": self.pending_schema, "ad_cadence": self.cadence})
         raise AssertionError("Unexpected mocked read: " + repr(args))
 
     def call(self, *args, timeout=20):
@@ -117,6 +118,42 @@ class NativeAdTests(unittest.TestCase):
         self.assertFalse(frame["store_evidence"])
         self.assertEqual((self.root / frame["path"]).read_bytes(), fixture_png(51))
         self.assertFalse((self.root / "marketing/screenshots/provenance.json").exists())
+        self.assertEqual(self.target.inputs, [])
+
+    def test_godot_integral_number_reward_request_roundtrip(self):
+        # Synthetic JSON fixture matching Godot's numeric representation, not an
+        # engine/native acceptance claim. The checksum covers the decimal bytes.
+        self.target.state = json.loads(json.dumps(self.target.state), parse_int=float)
+        self.target.state["revision"] = 48.0
+        before = self.target.text("exec-out", "run-as", PACKAGE, "cat", PROFILE)
+        request = ad.arm(self.target, "rewarded")
+        self.assertEqual(request["profile_revision_before"], 48)
+        self.assertIs(type(request["profile_revision_before"]), int)
+        self.assertEqual(request["profile_sha256_before"], ad.sha(before.encode()))
+        self.assertEqual(self.target.text("exec-out", "run-as", PACKAGE, "cat", PROFILE), before)
+        self.target.state["revision"] = 49.0
+        self.target.state["reward"] = {"token": "route-1:reward:49", "run_id": "route-1", "state": "requested", "earned": False}
+        self.assertFalse(ad.request_binding(self.target, request)["earned"])
+        self.target.state["reward"].update(state="earned", earned=True)
+        self.assertTrue(ad.request_binding(self.target, request)["earned"])
+        self.assertEqual(self.target.inputs, [])
+
+    def test_godot_integral_number_interstitial_roundtrip(self):
+        self.target.state = json.loads(json.dumps(self.target.state), parse_int=float)
+        self.target.cadence = json.loads(json.dumps(self.target.cadence), parse_int=float)
+        self.target.pending_schema = 1.0
+        self.target.game_view = "results"
+        self.target.state["active"] = {}
+        before = self.target.text("exec-out", "run-as", PACKAGE, "cat", ad.PENDING)
+        request = ad.arm(self.target, "interstitial")
+        self.assertIs(type(request["round_count"]), int)
+        self.assertEqual(request["platform_journal_sha256_before"], ad.sha(before.encode()))
+        self.assertEqual(self.target.text("exec-out", "run-as", PACKAGE, "cat", ad.PENDING), before)
+        self.target.cadence["consumed_round"] = 3.0
+        binding = ad.request_binding(self.target, request)
+        self.assertEqual(binding["consumed_round"], 3)
+        self.assertEqual(binding["run_id"], "run-3")
+        self.assertIsNone(binding["sdk_request_token"])
         self.assertEqual(self.target.inputs, [])
 
     def test_observed_unearned_close_sends_exactly_one_tap(self):
@@ -305,6 +342,100 @@ class NativeAdTests(unittest.TestCase):
         with self.assertRaisesRegex(QAError, "already been used"):
             self.close()
         self.assertEqual(len(self.target.inputs), 1)
+
+
+class NativeAdNumberTests(unittest.TestCase):
+    """Read-only parser fixtures: no device calls, screenshots, or journal writes."""
+    INVALID_NUMBERS = (None, True, False, "1", "1.0", 0.5, float("nan"),
+                       float("inf"), float("-inf"), 2**53, float(2**53), 10**400)
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="skylatch-ad-numbers-")
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.target = FakeAdTarget(self.root)
+
+    def tearDown(self):
+        self.assertEqual(self.target.inputs, [])
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_profile_integral_bounds_and_raw_bytes_preserved(self):
+        for value in (0, 0.0, 48, 48.0, 2_000_000_000, 2_000_000_000.0):
+            with self.subTest(value=value):
+                self.target.state.update(schema=1.0, revision=value)
+                before = self.target.text("exec-out", "run-as", PACKAGE, "cat", PROFILE)
+                profile, digest = ad.read_profile(self.target)
+                self.assertIs(type(profile["schema"]), int)
+                self.assertIs(type(profile["revision"]), int)
+                self.assertEqual(profile["revision"], value)
+                self.assertEqual(digest, ad.sha(before.encode()))
+                self.assertEqual(self.target.text("exec-out", "run-as", PACKAGE, "cat", PROFILE), before)
+
+    def test_profile_schema_rejects_nonintegral_or_wrong_numbers(self):
+        for value in (*self.INVALID_NUMBERS, -1, 0, 2, 1.5):
+            with self.subTest(value=value):
+                self.target.state["schema"] = value
+                with self.assertRaisesRegex(QAError, "schema/revision"):
+                    ad.read_profile(self.target)
+
+    def test_profile_revision_rejects_nonintegral_or_out_of_range(self):
+        for value in (*self.INVALID_NUMBERS, -1, -1.0, 2_000_000_001, 2_000_000_001.0):
+            with self.subTest(value=value):
+                self.target.state["revision"] = value
+                with self.assertRaisesRegex(QAError, "schema/revision"):
+                    ad.read_profile(self.target)
+
+    def test_platform_schema_rejects_nonintegral_or_wrong_numbers(self):
+        for value in (*self.INVALID_NUMBERS, -1, 0, 2, 1.5):
+            with self.subTest(value=value):
+                self.target.pending_schema = value
+                with self.assertRaisesRegex(QAError, "cadence journal"):
+                    ad.read_cadence(self.target)
+
+    def test_cadence_integral_bounds_and_raw_bytes_preserved(self):
+        for count in (0, 0.0, 3, 3.0, 1_000_000_000_000, 1_000_000_000_000.0):
+            with self.subTest(count=count):
+                self.target.pending_schema = 1.0
+                self.target.cadence = {"round_count": count, "consumed_round": float(int(count) // 3 * 3),
+                                       "completed_ids": {"run-3": float(count)} if count else {}}
+                before = self.target.text("exec-out", "run-as", PACKAGE, "cat", ad.PENDING)
+                cadence, digest = ad.read_cadence(self.target)
+                self.assertIs(type(cadence["round_count"]), int)
+                self.assertIs(type(cadence["consumed_round"]), int)
+                for ordinal in cadence["completed_ids"].values():
+                    self.assertIs(type(ordinal), int)
+                self.assertEqual(digest, ad.sha(before.encode()))
+                self.assertEqual(self.target.text("exec-out", "run-as", PACKAGE, "cat", ad.PENDING), before)
+
+    def test_cadence_count_rejects_nonintegral_or_out_of_range(self):
+        for value in (*self.INVALID_NUMBERS, -1, -1.0, 1_000_000_000_001, 1_000_000_000_001.0):
+            with self.subTest(value=value):
+                self.target.cadence["round_count"] = value
+                with self.assertRaisesRegex(QAError, "cadence values"):
+                    ad.read_cadence(self.target)
+
+    def test_consumed_round_requires_bounded_integral_multiple_of_three(self):
+        for value in (*self.INVALID_NUMBERS, -1, -1.0, 1, 1.0, 2, 4, 6):
+            with self.subTest(value=value):
+                self.target.cadence["consumed_round"] = value
+                with self.assertRaisesRegex(QAError, "cadence values"):
+                    ad.read_cadence(self.target)
+
+    def test_every_completed_ordinal_requires_bounded_integral_number(self):
+        for value in (*self.INVALID_NUMBERS, -1, 0, 0.0, 4, 4.0):
+            with self.subTest(value=value):
+                self.target.cadence["completed_ids"] = {"run-3": 3.0, "earlier-run": value}
+                with self.assertRaisesRegex(QAError, "cadence ordinal"):
+                    ad.read_cadence(self.target)
+
+    def test_cadence_completed_id_shape_matches_runtime_contract(self):
+        for completed in (None, [], {"": 1}, {"x" * 129: 1}, {str(i): 1 for i in range(257)}):
+            with self.subTest(completed=completed):
+                self.target.cadence["completed_ids"] = completed
+                with self.assertRaisesRegex(QAError, "cadence"):
+                    ad.read_cadence(self.target)
+        self.target.cadence["completed_ids"] = {str(i): 1.0 for i in range(255)} | {"x" * 128: 3.0}
+        self.assertEqual(len(ad.read_cadence(self.target)[0]["completed_ids"]), 256)
 
 
 if __name__ == "__main__":
