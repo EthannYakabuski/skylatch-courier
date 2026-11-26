@@ -46,6 +46,7 @@ func _run() -> void:
 	check(bool(solve(daily_a).get("ok", false)), "Daily dispatch playable with base gear")
 	_test_boundaries()
 	_test_json_identifier_roundtrip()
+	_test_variable_frame_checkpoints()
 	var report := {"schema": 1, "provenance": "Model-level Godot input witnesses only. Native Android/Web ordinary gameplay is separate acceptance.", "checks": checks, "failures": failures, "witnesses": witnesses, "endless_witness": endless_witness}
 	var path := "res://build/model-witnesses.json"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path).get_base_dir())
@@ -252,3 +253,47 @@ func _test_json_identifier_roundtrip() -> void:
 		var malformed := parsed.duplicate(true)
 		malformed.route.pickups[0].id = invalid
 		check(not Run.valid_snapshot(malformed), "Reject malformed route pickup ID %s" % str(invalid))
+
+func _test_variable_frame_checkpoints() -> void:
+	# Device frames vary around fixed-step boundaries. Exact 60fps alone missed
+	# a negative remainder that made an otherwise valid autosave impossible.
+	var cases := [
+		{"name": "exact step", "deltas": [Run.STEP], "steps": 1},
+		{"name": "near step", "deltas": [Run.STEP - 0.00000005], "steps": 1},
+		{"name": "below tolerance", "deltas": [Run.STEP - 0.0000002], "steps": 0},
+		{"name": "above step", "deltas": [Run.STEP + 0.00000005], "steps": 1},
+		{"name": "rounded sixty", "deltas": [0.0166666], "steps": 2},
+		{"name": "split near step", "deltas": [Run.STEP * 0.5, Run.STEP * 0.5 - 0.00000005], "steps": 1},
+		{"name": "bounded stall", "deltas": [0.5], "steps": 12},
+	]
+	for specimen in cases:
+		var run := Run.new(Routes.get_route(10))
+		for delta in specimen.deltas:
+			run.tick(float(delta), false)
+		var snapshot := run.snapshot()
+		check(is_equal_approx(run.time, float(specimen.steps) * Run.STEP), specimen.name + ": expected bounded simulation time")
+		check(float(snapshot.accumulator) >= 0.0 and float(snapshot.accumulator) < Run.STEP, specimen.name + ": fractional frame remains representable")
+		check(Run.valid_snapshot(snapshot), specimen.name + ": actual checkpoint remains valid")
+		var cold := Run.new()
+		check(cold.restore(JSON.parse_string(JSON.stringify(snapshot, "", true, true))), specimen.name + ": actual JSON checkpoint restores")
+		check(cold.position == run.position and cold.velocity == run.velocity and is_equal_approx(cold.time, run.time), specimen.name + ": reload preserves physical state")
+	var jitter := [0.0166666, 1.0 / 144.0, 0.0111111, Run.STEP - 0.00000005, 0.0217, 0.0042]
+	# Ordinary held/released input across several timing regimes and districts;
+	# validate at every frame where an OS interruption could request a save.
+	for route_index in [0, 10, 29, 59]:
+		var run := Run.new(Routes.get_route(route_index))
+		var every_snapshot_valid := true
+		for frame in 360:
+			run.tick(float(jitter[frame % jitter.size()]), frame % 120 < 65)
+			every_snapshot_valid = every_snapshot_valid and Run.valid_snapshot(run.snapshot())
+		check(every_snapshot_valid, "Variable-frame ordinary input stays saveable on route %d" % (route_index + 1))
+		var cold := Run.new()
+		check(cold.restore(JSON.parse_string(JSON.stringify(run.snapshot(), "", true, true))), "Variable-frame route %d survives JSON boundary" % (route_index + 1))
+	var valid := Run.new(Routes.get_route(10)).snapshot()
+	var protected := Run.new(Routes.get_route(0))
+	var before := protected.snapshot()
+	for invalid in [-0.00000005, -1.0, NAN, INF, -INF, false, "0"]:
+		var malformed := valid.duplicate(true)
+		malformed.accumulator = invalid
+		check(not Run.valid_snapshot(malformed), "Malformed stored remainder stays rejected: %s" % str(invalid))
+		check(not protected.restore(malformed) and protected.snapshot() == before, "Malformed remainder cannot mutate a live run: %s" % str(invalid))

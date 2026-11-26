@@ -61,7 +61,9 @@ func tick(delta: float, held: bool) -> void:
 			current_anchor = -1
 			_release_cooldown = 0.14
 	while _accumulator + 0.0000001 >= STEP and status == "playing":
-		_accumulator -= STEP
+		# The comparison tolerates sub-step rounding; its subtraction must not
+		# turn a legitimate frame into a negative, unsaveable remainder.
+		_accumulator = maxf(0.0, _accumulator - STEP)
 		_step(STEP)
 
 func _step(delta: float) -> void:

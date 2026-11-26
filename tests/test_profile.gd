@@ -45,6 +45,7 @@ func _initialize() -> void:
 	_test_stale_writer()
 	_test_catalog_progress()
 	_test_real_run_momentum_restore()
+	_test_variable_frame_autosave()
 	_check(checks >= 100, "Minimum suite coverage executed; parse/runtime aborts cannot pass as zero checks")
 	print("PROFILE ACCEPTANCE: %d checks, %d failures (isolated model/storage tests)." % [checks, failures.size()])
 	if failures.is_empty():
@@ -404,3 +405,51 @@ func _test_real_run_momentum_restore() -> void:
 		run.tick(1.0 / 60.0, held)
 		restored.tick(1.0 / 60.0, held)
 	_check(restored.position.distance_to(run.position) < 0.00001 and restored.velocity.distance_to(run.velocity) < 0.00001 and restored.status == run.status, "restored actual Run follows identical subsequent ordinary input")
+
+func _test_variable_frame_autosave() -> void:
+	var p = _new("variable-frame-autosave")
+	var route: Dictionary = Routes.get_route(0)
+	var begun: Dictionary = p.begin_run(route)
+	_check(begun.ok, "variable-frame dispatch begins durably")
+	var run = Run.new(route, p.state.gears)
+	run.run_id = begun.get("run_id", "")
+	_check(p.save_active(run).ok, "initial full checkpoint saved before variable frames")
+	# Reproduce the actual autosave boundary without importing device progress:
+	# 50 exact frames then a slightly shorter frame must still save at 0.85s.
+	for frame in 50:
+		run.tick(1.0 / 60.0, false)
+	run.tick(1.0 / 60.0 - 0.00000005, false)
+	_check(is_equal_approx(run.time, 0.85) and run.grounded, "near-step fixture reaches idle autosave boundary")
+	_check(p.save_active(run).ok, "near-step autosave succeeds rather than leaving delivery paused")
+	var cold = Profile.new(p.path)
+	_check(cold.load_profile().ok, "near-step checkpoint reloads through real envelope/checksum path")
+	var restored = Run.new()
+	var active: Dictionary = cold.restore_active()
+	_check(active.resume_required and restored.restore(active), "near-step cold restore is valid and explicitly paused")
+	_check(is_equal_approx(restored.time, 0.85) and restored.position == run.position, "near-step cold restore preserves elapsed time and position")
+	var jitter := [0.0166666, Run.STEP - 0.00000005, 1.0 / 144.0, 0.0217]
+	for frame in 30:
+		restored.tick(float(jitter[frame % jitter.size()]), true)
+	_check(not restored.grounded and restored.velocity.length() > 0.1, "variable-frame continuation creates ordinary airborne movement")
+	_check(cold.save_active(restored).ok, "variable-frame airborne checkpoint saves")
+	var restarted = Profile.new(p.path)
+	_check(restarted.load_profile().ok, "variable-frame airborne checkpoint cold loads")
+	var resumed = Run.new()
+	_check(resumed.restore(restarted.restore_active()), "variable-frame airborne Run restores")
+	for frame in 24:
+		var delta: float = jitter[frame % jitter.size()]
+		var held: bool = frame < 8
+		restored.tick(delta, held)
+		resumed.tick(delta, held)
+	_check(resumed.position.distance_to(restored.position) < 0.00001 and resumed.velocity.distance_to(restored.velocity) < 0.00001 and is_equal_approx(resumed.time, restored.time), "cold continuation preserves trajectory under subsequent variable input")
+	_check(restarted.save_active(resumed).ok, "post-reload variable-frame progress saves again")
+	_check(restarted.state.stamps == 0 and restarted.state.xp == 0 and restarted.state.rounds_settled == 0, "checkpoint saves never create settlement rewards")
+	var prior_bytes := FileAccess.get_file_as_bytes(p.path)
+	var prior_state: Dictionary = restarted.state.duplicate(true)
+	for invalid in [-0.00000005, -1.0, NAN, INF, -INF, false, "0"]:
+		var malformed: Dictionary = resumed.snapshot()
+		malformed.accumulator = invalid
+		_check(not restarted.save_active(malformed).ok, "malformed persisted remainder refused: %s" % str(invalid))
+		_check(FileAccess.get_file_as_bytes(p.path) == prior_bytes and restarted.state == prior_state, "malformed remainder preserves durable bytes and in-memory progress: %s" % str(invalid))
+	var intact = Profile.new(p.path)
+	_check(intact.load_profile().ok and is_equal_approx(float(intact.state.active.time), resumed.time), "rejected malformed writes retain last valid checkpoint after cold reload")
