@@ -1,0 +1,16 @@
+.godot/
+build/
+*.private.*
+CHECKPOINT.private.txt
+.DS_Store
+android/build/
+*.keystore
+*.jks
+*.p12
+*.apk
+*.aab
+*.log
+__pycache__/
+*.pyc
+.env
+.env.*

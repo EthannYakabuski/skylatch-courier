@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "achievement_icons": 20,
+  "leaderboard_icons": 3,
+  "all_icons_unique_and_byte_identical_marketing_copies": true,
+  "store_assets": [
+    {
+      "path": "marketing/app-icon-512.png",
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 668874,
+      "sha256": "a06edd98aed5161a483a57895e051e8be3d71129f605b7a25c4b90a2e6a9da44"
+    },
+    {
+      "path": "marketing/splash-1080x1920.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 4837583,
+      "sha256": "e2dfa62e1fdba5a1005f6b62962332435d4e9d68e64a59ce43154f4a17c3bb19"
+    },
+    {
+      "path": "marketing/feature-graphic-1024x500.png",
+      "size": [
+        1024,
+        500
+      ],
+      "bytes": 1500557,
+      "sha256": "333970eca3837c554bddb40402a91cb6bad966ce4f33665edabd00bcdd8fd1b0"
+    }
+  ],
+  "music_tracks": 7,
+  "sfx_count": 8,
+  "decoded_audio_validated": true,
+  "native_audio_listening_claim": false,
+  "visual_review": "All three corrected generated-art exports and full23-icon contact sheet inspected; no missing-image glyphs, no header/footer collisions. These are marketing assets, not runtime captures."
+}

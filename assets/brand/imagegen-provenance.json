@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "date": "2026-11-25",
+  "tool": "image_gen.imagegen built-in",
+  "actual_image_model": "Not exposed by the tool response; no serving-model identity claim.",
+  "api_fallback_used": false,
+  "paid_runway_used": false,
+  "runtime_capture": false,
+  "records": [
+    {
+      "file": "assets/brand/splash-portrait.png",
+      "prompt_fidelity": "Summary recovered from generating coordinator; not claimed verbatim.",
+      "prompt": "Adult woman courier with short dark bob, saffron jacket, teal trousers, copper goggles, coral satchel and cream parcel; taut teal rope/brass anchor; coral/cream rooftop city, turquoise canal, clocktower and gardens; warm dawn; cream SKYLATCH COURIER title top within 8% margins, dark bottom menu area; painterly premium stylized 3D matching Kenney miniature city.",
+      "requested_dimensions": "portrait splash",
+      "returned_dimensions": [
+        941,
+        1672
+      ],
+      "sha256": "fa689c0c3591269f7edaed406fc8c697cda1ee2eeca93451b35d7745d830a050",
+      "bytes": 2142847
+    },
+    {
+      "file": "assets/brand/feature-landscape.png",
+      "prompt_fidelity": "Verbatim built-in tool prompt.",
+      "prompt": "Use case: ads-marketing. Asset type: landscape Google Play feature illustration for an original cozy mobile game, exact output 1024 by 500 pixels. Title text exactly: SKYLATCH COURIER. Create a premium polished warm stylized 3D toy-city illustration with painterly detail. Main character is a cheerful ADULT female postal courier with short dark bob hair, copper goggles atop her head, saffron yellow jacket, teal trousers, coral-red satchel and a cream parcel. She swings gracefully from a taut teal rope connected to a brass rooftop anchor, above warm coral and cream rooftops bordering a turquoise canal, small gardens and a distant friendly clocktower. She is centrally/right composed in a dynamic readable side arc, the parcel and happy determined face clearly visible. Left side has excellent clean breathing space for beautiful large readable cream/deep teal title SKYLATCH on line one, COURIER on line two, integrated as polished game lettering. Warm late-afternoon sunshine, soft peach sky, mint highlights, deep teal shadows, brass details. Adult character anatomy plausible; rope clearly attached to her gloved hand, no extra limbs. Wide 2.048:1 composition with all text and subject inside safe outer 8 percent margins. NO screenshot, NO fake gameplay UI, NO promotional rating badges, no subtitle, no watermark, no fake device. A bespoke splash/feature illustration, visually consistent with a tasteful Kenney miniature 3D city.",
+      "requested_dimensions": [
+        1024,
+        500
+      ],
+      "returned_dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "42971c10b6fc37bbac9895a1bf34fe7e8dc5f1b466232a01f0adff793144314e",
+      "bytes": 2496625
+    },
+    {
+      "file": "assets/brand/app-icon-original.png",
+      "prompt_fidelity": "Verbatim successful built-in tool prompt.",
+      "prompt": "Use case: logo-brand. Asset type: exact square 512x512 app icon for SKYLATCH COURIER. Use the most recent portrait splash only as visual/style/character reference; make a new purpose-built SQUARE icon. Hero: same cheerful ADULT female courier, short dark bob, copper goggles on her head, saffron yellow jacket, teal scarf, warm expressive smile. A cream parcel with a clear coral wax envelope seal nestled in foreground and a thick curved teal rope swooping around her shoulder. Portrait head-and-shoulders and parcel fill most of frame, all critical elements comfortably within central 75 percent safe area. Background rich deep teal with a simple subtle sunlit cream/coral rooftop silhouette. Premium cozy miniature 3D painted game illustration, tactile materials, warm gold lighting, strong large-scale readable shapes. No text or letters, no title, no border, no rounded corner mask, no tiny detail clutter, no watermark. Full-bleed square opaque background. Preserve the adult character identity and appealing handcrafted quality of the reference.",
+      "requested_dimensions": [
+        512,
+        512
+      ],
+      "returned_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "assets/brand/splash-portrait.png",
+      "sha256": "8def7b968492e6ba754870089b278853f384d870b6beb167e07d94e0f447e460",
+      "bytes": 2455440
+    }
+  ],
+  "technical_export": "Original PNG bytes preserved. Windows System.Drawing high-quality bicubic resampling only creates standard store-size PNGs. No semantic retouching or reconstructed runtime evidence."
+}

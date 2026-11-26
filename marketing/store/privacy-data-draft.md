@@ -1,0 +1,12 @@
+# Privacy and Data safety working draft
+
+Status: owner-review draft for this unpublished prototype, checked against official guidance on 2026-11-25. This is not a completed Play Console declaration or legal certification. No claim that the app collects no data is made.
+
+The game stores campaign progress, local records, currency, equipment, settings and recoverable active dispatch state on the device. The single-threaded Web build uses browser-local persistence. Clearing app/browser storage removes that local progress; the prototype does not promise cloud recovery. Production Google Play Games sign-in, achievement and leaderboard IDs are disabled/blank. A later configured Play Games build would require a fresh account/service-data review.
+
+The Android build includes Google Mobile Ads integration using Google's sample test identifiers. Test ads still communicate with SDK services; test identifiers do not establish that no data leaves the device. Google's current Mobile Ads disclosure describes SDK handling of IP-derived location, product interactions, diagnostics, and device/account identifiers for advertising, analytics and fraud prevention. Actual declarations depend on the shipped SDK version, optional features, manifest permissions, production configuration and consent settings. Review the exact resolved dependency versions rather than assuming a current web page describes an older embedded SDK. [Google Mobile Ads disclosure](https://developers.google.com/admob/android/privacy/play-data-disclosure).
+
+Consent and privacy choices must be handled by the SDK integration where required and verified for the intended regions and audience before release. A local signal test or one emulator cannot certify all consent variants. No production ad account, mediation configuration, additional analytics or live Play backend is claimed here. Ad entitlement state records only the game outcome necessary to apply one earned continuation safely; a dismiss callback alone is not an earned reward.
+
+The owner must supply an accurate public operator identity/contact and hosted privacy policy before a production listing. Review all included SDKs, permissions, advertising-ID settings and any future telemetry or account features, then answer collection/sharing/purpose/retention/deletion questions for the actual released configuration. Google requires app declarations to account for third-party SDK behavior; this draft does not submit those answers. [Play Data safety guidance](https://support.google.com/googleplay/android-developer/answer/10787469).
+

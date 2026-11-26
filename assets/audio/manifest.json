@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "music": {
+    "menu": "res://assets/audio/music/menu.ogg",
+    "district_01": "res://assets/audio/music/district_01.ogg",
+    "district_02": "res://assets/audio/music/district_02.ogg",
+    "district_03": "res://assets/audio/music/district_03.ogg",
+    "district_04": "res://assets/audio/music/district_04.ogg",
+    "district_05": "res://assets/audio/music/district_05.ogg",
+    "district_06": "res://assets/audio/music/district_06.ogg"
+  },
+  "sfx": {
+    "tap": "res://assets/audio/sfx/tap.ogg",
+    "latch": "res://assets/audio/sfx/latch.ogg",
+    "release": "res://assets/audio/sfx/release.ogg",
+    "deliver": "res://assets/audio/sfx/deliver.ogg",
+    "stamp": "res://assets/audio/sfx/stamp.ogg",
+    "win": "res://assets/audio/sfx/win.ogg",
+    "fail": "res://assets/audio/sfx/fail.ogg",
+    "purchase": "res://assets/audio/sfx/purchase.ogg"
+  },
+  "defaults": {
+    "music_db": -10,
+    "sfx_db": -7
+  },
+  "tracks": [
+    {
+      "id": "menu",
+      "title": "Letters on the Windowsill",
+      "path": "res://assets/audio/music/menu.ogg",
+      "bpm": 88,
+      "bars": 16,
+      "loop": true,
+      "license": "Apache-2.0; original Skylatch Courier composition",
+      "sha256": "27417cb307d9ed23ce9af00ef76f668ddea9aaf1d1a61f585593fa9ca75162fb"
+    },
+    {
+      "id": "district_01",
+      "title": "Sunporch Paper Planes",
+      "path": "res://assets/audio/music/district_01.ogg",
+      "bpm": 112,
+      "bars": 16,
+      "loop": true,
+      "license": "Apache-2.0; original Skylatch Courier composition",
+      "sha256": "4f26d65a0e2eb184c770a16e54981b9a8c373aeff61394bf8fe12b6319ccd87e"
+    },
+    {
+      "id": "district_02",
+      "title": "Canal Postcards",
+      "path": "res://assets/audio/music/district_02.ogg",
+      "bpm": 96,
+      "bars": 16,
+      "loop": true,
+      "license": "Apache-2.0; original Skylatch Courier composition",
+      "sha256": "82aa524a071793182d7ec31bf906333d080ddff1826e0f0a70dc980670229de7"
+    },
+    {
+      "id": "district_03",
+      "title": "An Envelope in the Garden",
+      "path": "res://assets/audio/music/district_03.ogg",
+      "bpm": 104,
+      "bars": 16,
+      "loop": true,
+      "license": "Apache-2.0; original Skylatch Courier composition",
+      "sha256": "4384c7a6b6c74791acaf46275273ce2eed319f3f58d6c145e14bdbd431107f2f"
+    },
+    {
+      "id": "district_04",
+      "title": "Brass and Brown Paper",
+      "path": "res://assets/audio/music/district_04.ogg",
+      "bpm": 118,
+      "bars": 16,
+      "loop": true,
+      "license": "Apache-2.0; original Skylatch Courier composition",
+      "sha256": "190f1a3e1e232ea434f26a875b171bdcad184e38e720cb88bb019e8b5a87f5ef"
+    },
+    {
+      "id": "district_05",
+      "title": "A Thousand Lantern Letters",
+      "path": "res://assets/audio/music/district_05.ogg",
+      "bpm": 108,
+      "bars": 16,
+      "loop": true,
+      "license": "Apache-2.0; original Skylatch Courier composition",
+      "sha256": "3f70693973f04c57b61f1c93b8d580105eb325da5f5278a550a02be5d1d0ce3d"
+    },
+    {
+      "id": "district_06",
+      "title": "Above the Cloudpost",
+      "path": "res://assets/audio/music/district_06.ogg",
+      "bpm": 100,
+      "bars": 16,
+      "loop": true,
+      "license": "Apache-2.0; original Skylatch Courier composition",
+      "sha256": "c63674556694fbf0cc264671b5658882f74fc70cc6c3bd74593fdfd9f53f2107"
+    },
+    {
+      "id": "tap",
+      "path": "res://assets/audio/sfx/tap.ogg",
+      "loop": false,
+      "license": "Kenney CC0",
+      "source": "kenney_interface-sounds/Audio/click_002.ogg",
+      "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+    },
+    {
+      "id": "latch",
+      "path": "res://assets/audio/sfx/latch.ogg",
+      "loop": false,
+      "license": "Kenney CC0",
+      "source": "kenney_rpg-audio/Audio/metalLatch.ogg",
+      "sha256": "ba9ba60b172b3ebc131a940f25793cd2e207aca7af73dc80d637277f060f1708"
+    },
+    {
+      "id": "release",
+      "path": "res://assets/audio/sfx/release.ogg",
+      "loop": false,
+      "license": "Kenney CC0",
+      "source": "kenney_rpg-audio/Audio/cloth1.ogg",
+      "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d"
+    },
+    {
+      "id": "deliver",
+      "path": "res://assets/audio/sfx/deliver.ogg",
+      "loop": false,
+      "license": "Kenney CC0",
+      "source": "kenney_impact-sounds/Audio/impactWood_light_001.ogg",
+      "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f"
+    },
+    {
+      "id": "stamp",
+      "path": "res://assets/audio/sfx/stamp.ogg",
+      "loop": false,
+      "license": "Kenney CC0",
+      "source": "kenney_interface-sounds/Audio/pluck_001.ogg",
+      "sha256": "be97ec4893a02d6eccfb678daa76c83e34cb2583b834ec2593d2641def739fa4"
+    },
+    {
+      "id": "win",
+      "path": "res://assets/audio/sfx/win.ogg",
+      "loop": false,
+      "license": "Kenney CC0",
+      "source": "kenney_interface-sounds/Audio/confirmation_002.ogg",
+      "sha256": "33b17a9a9a2397c62b285c52c33a907fdffb476909c99e42dde603f6a7a8b12c"
+    },
+    {
+      "id": "fail",
+      "path": "res://assets/audio/sfx/fail.ogg",
+      "loop": false,
+      "license": "Kenney CC0",
+      "source": "kenney_interface-sounds/Audio/error_002.ogg",
+      "sha256": "76810ec365f41078fd0507101da5bb7b8730fe011dde43908329fdabd8575e79"
+    },
+    {
+      "id": "purchase",
+      "path": "res://assets/audio/sfx/purchase.ogg",
+      "loop": false,
+      "license": "Kenney CC0",
+      "source": "kenney_rpg-audio/Audio/handleCoins2.ogg",
+      "sha256": "4b857968d64f9ac9336a10ffac6694d7547e1f01566ad6857b30bc8db3ee6c32"
+    }
+  ]
+}

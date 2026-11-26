@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "locale": "en-US",
+  "title": "Skylatch Courier",
+  "package_name": "com.piledrivegames.skylatchcourier",
+  "release_ready": false,
+  "no_data_collected_claim": false,
+  "publication_status": "Unpublished prototype; English store draft for owner review.",
+  "short_description": "Hold to swing, lift to fly, and deliver joy across 60 rooftop routes.",
+  "long_description": "A little parcel. A big leap. A city waiting for you.\n\nSkylatch Courier turns a fingertip into a graceful rooftop delivery run. Hold anywhere in the playfield to latch onto the highlighted anchor. Lift to fly. Land on a glowing delivery pad, stamp the parcel, and carry a little joy to the next rooftop.\n\nSIX NEIGHBORHOODS, ONE SKYLINE\nTravel from the sun-warmed roofs of Sunporch Row through Canal Terraces, Garden Heights, Foundry Quarter and Lantern Market to Cloudpost Summit. Sixty authored routes introduce wider gaps, changing heights, moving anchors and optional airborne Stamp paths. Learn each route at your own pace; completing it unlocks the next, without demanding a perfect grade.\n\nMAKE EVERY LANDING YOUR OWN\nFind the satisfying release, catch a recovery anchor, and build a string of clean rooftop deliveries. Chase up to three stars per campaign route using the clearly shown goals. Spend earned Stamps on five bounded equipment upgrades, develop your courier rank, and fill a journal of 20 achievements. All campaign routes are designed for base equipment.\n\nA FRESH REASON TO TAKE FLIGHT\nTry the day's seeded Daily dispatch, work toward three daily quests, or see how far you can carry an Endless Post run before safely banking it. Your campaign, equipment, settings and active dispatch are saved locally.\n\nA CITY WITH CHARACTER\nA warm miniature skyline, gardens, canals and luminous delivery pads make every route feel like a place. Seven original musical themes and tactile parcel, rope and stamp sounds accompany the journey. Music, sound effects and reduced motion have separate settings.\n\nA SECOND CHANCE, BY CHOICE\nThe Android prototype uses Google test ads: banners on suitable menus, occasional interstitial opportunities between rounds, and an optional rewarded second chance after a failed run. A reward is granted only after the ad provider reports it earned. Web play uses a graceful service fallback. No purchases or paid currency are included.\n\nThis is an unpublished development prototype. Local achievements and records are playable; production Google Play Games sign-in, online scores and cloud services are not configured. Artwork illustrates the game's setting; the screenshot set is captured from actual builds.",
+  "category": "GAME_ARCADE",
+  "secondary_category_hint": "Action",
+  "tags": [
+    "Arcade",
+    "Action",
+    "Casual",
+    "Single player",
+    "Stylized"
+  ],
+  "tag_status": "Suggested discovery tags; select only tags available and accurate in the actual Play Console.",
+  "offline_note": "Core play and local progression work without Play Games sign-in. Ads require an available native service and network.",
+  "monetization": {
+    "banner": "Home and results, outside gameplay and touch-critical controls.",
+    "interstitial": "Opportunity on explicit Next/Retry after each third durably completed round.",
+    "rewarded": "Explicit opt-in second chance after failure; earned callback only, durably settled once.",
+    "purchases": "None.",
+    "production_status": "Google sample test IDs only; production Play Games IDs blank/disabled."
+  },
+  "artwork": {
+    "app_icon": "marketing/app-icon-512.png",
+    "feature_graphic": "marketing/feature-graphic-1024x500.png",
+    "splash": "marketing/splash-1080x1920.png"
+  },
+  "references": [
+    "https://developers.google.com/admob/android/privacy/play-data-disclosure",
+    "https://support.google.com/googleplay/android-developer/answer/10787469"
+  ],
+  "acceptance_note": "Descriptions track the intended implemented feature set. Runtime coverage and remaining limits must be read with the final verification report; this listing draft is not a release certification."
+}
+

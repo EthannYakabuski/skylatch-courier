@@ -1,0 +1,18 @@
+Skylatch Courier
+Original project code, tools, level design, UI composition, written materials,
+and original authored media are provided under the Apache License, Version 2.0.
+See LICENSE for the complete terms.
+
+Third-party content retains its original terms. Kenney asset packs are CC0;
+their original notices are preserved in LICENSES and the source asset inventory
+is described in docs/ASSET_AUDIT.md. Third-party Godot plugin notices remain
+alongside their plugin sources and/or in LICENSES. The Godot engine and Android
+SDK libraries are distributed under their respective upstream licenses.
+
+Brand illustrations are original generated artwork for Skylatch Courier.
+Generated marketing artwork is not a runtime screenshot. Runtime screenshots,
+when present, are captured unmodified from the Android application and are
+labelled with their actual emulator/device provenance.
+
+No third-party author or platform endorsement is implied. Production service
+credentials, user saves and private test logs are excluded from this project.

@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "icons": [
+    {
+      "kind": "achievements",
+      "id": "first_post",
+      "name": "First Post",
+      "description": "Complete your first courier route.",
+      "path": "assets/achievements/first_post.png",
+      "marketing_path": "marketing/achievements/first_post.png",
+      "source_svg": "marketing/achievements/svg/first_post.svg",
+      "sha256": "5acf7afc046f1269db3d41f4206583a92e9f4a03e452cf03dce2c72dd26415ee",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "neighborhood_regular",
+      "name": "Neighborhood Regular",
+      "description": "Complete 10 courier routes.",
+      "path": "assets/achievements/neighborhood_regular.png",
+      "marketing_path": "marketing/achievements/neighborhood_regular.png",
+      "source_svg": "marketing/achievements/svg/neighborhood_regular.svg",
+      "sha256": "8bcfbab270a51b64b061be42fd99d52d094212f888898dab2b3b1be106d3d5c5",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "citywide_service",
+      "name": "Citywide Service",
+      "description": "Complete 30 courier routes.",
+      "path": "assets/achievements/citywide_service.png",
+      "marketing_path": "marketing/achievements/citywide_service.png",
+      "source_svg": "marketing/achievements/svg/citywide_service.svg",
+      "sha256": "c6743670e5af7d1210ac5998b41f8db3b923abf2e576da172bc7f45e27c3de6b",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "always_delivers",
+      "name": "Always Delivers",
+      "description": "Complete 100 courier routes across all modes.",
+      "path": "assets/achievements/always_delivers.png",
+      "marketing_path": "marketing/achievements/always_delivers.png",
+      "source_svg": "marketing/achievements/svg/always_delivers.svg",
+      "sha256": "e5d4d29b604675a1df46089903e0d4180214966df30a0a7a1e6d277e241efaf0",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "parcel_party",
+      "name": "Parcel Party",
+      "description": "Deliver 25 rooftop parcels in completed routes.",
+      "path": "assets/achievements/parcel_party.png",
+      "marketing_path": "marketing/achievements/parcel_party.png",
+      "source_svg": "marketing/achievements/svg/parcel_party.svg",
+      "sha256": "8d1890aa5685dca4c9fabc8a5cc00fccb242b68931a7d49ccfb7478b1b74312d",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "express_network",
+      "name": "Express Network",
+      "description": "Deliver 250 rooftop parcels in completed routes.",
+      "path": "assets/achievements/express_network.png",
+      "marketing_path": "marketing/achievements/express_network.png",
+      "source_svg": "marketing/achievements/svg/express_network.svg",
+      "sha256": "93eebad24cd2523846abc02c83b020c8971a12c8a18b6e0971827ef39d51751c",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "stamp_finder",
+      "name": "Stamp Finder",
+      "description": "Collect 25 airborne Stamps in completed routes.",
+      "path": "assets/achievements/stamp_finder.png",
+      "marketing_path": "marketing/achievements/stamp_finder.png",
+      "source_svg": "marketing/achievements/svg/stamp_finder.svg",
+      "sha256": "ae5c6be33268633ddfb90c171165f24537aaacf9a77408a7688577b0e7febfc2",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "stamp_album",
+      "name": "Stamp Album",
+      "description": "Collect 250 airborne Stamps in completed routes.",
+      "path": "assets/achievements/stamp_album.png",
+      "marketing_path": "marketing/achievements/stamp_album.png",
+      "source_svg": "marketing/achievements/svg/stamp_album.svg",
+      "sha256": "21ea46d84ae3deb3107c6aaf7725c4471076ea8b18d1fda98c4cd831f1920411",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "soft_landing",
+      "name": "Soft Landing",
+      "description": "Make 10 clean rooftop deliveries in completed routes.",
+      "path": "assets/achievements/soft_landing.png",
+      "marketing_path": "marketing/achievements/soft_landing.png",
+      "source_svg": "marketing/achievements/svg/soft_landing.svg",
+      "sha256": "04c87590d688e89012f226cc268ea61002d72928889849bf3ab1bf3807d135c1",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "cloudstepper",
+      "name": "Cloudstepper",
+      "description": "Make 100 clean rooftop deliveries in completed routes.",
+      "path": "assets/achievements/cloudstepper.png",
+      "marketing_path": "marketing/achievements/cloudstepper.png",
+      "source_svg": "marketing/achievements/svg/cloudstepper.svg",
+      "sha256": "5a85f461271a5db19476b6d21f9fe26bed4f201045fbc552823dbe10452cf2ef",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "unbroken_route",
+      "name": "Unbroken Route",
+      "description": "Chain four clean rooftop deliveries in one completed route.",
+      "path": "assets/achievements/unbroken_route.png",
+      "marketing_path": "marketing/achievements/unbroken_route.png",
+      "source_svg": "marketing/achievements/svg/unbroken_route.svg",
+      "sha256": "d84d451deac89331424990f36387f32d7d0185915a4161ac4645997d3821ec54",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "first_constellation",
+      "name": "First Constellation",
+      "description": "Earn three stars on a campaign route.",
+      "path": "assets/achievements/first_constellation.png",
+      "marketing_path": "marketing/achievements/first_constellation.png",
+      "source_svg": "marketing/achievements/svg/first_constellation.svg",
+      "sha256": "32f0e437c9c533fede645b1c7a7543a6f909869db32781734ad90606a3e1e02d",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "sky_full_of_stars",
+      "name": "Sky Full of Stars",
+      "description": "Earn at least 120 campaign stars.",
+      "path": "assets/achievements/sky_full_of_stars.png",
+      "marketing_path": "marketing/achievements/sky_full_of_stars.png",
+      "source_svg": "marketing/achievements/svg/sky_full_of_stars.svg",
+      "sha256": "292e744151a1d726e33211ad7161f773763fedd36a6878e8bd6de4f3e84b3c42",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "six_district_post",
+      "name": "Six-District Post",
+      "description": "Complete the final campaign route in each of the six districts.",
+      "path": "assets/achievements/six_district_post.png",
+      "marketing_path": "marketing/achievements/six_district_post.png",
+      "source_svg": "marketing/achievements/svg/six_district_post.svg",
+      "sha256": "87410f54b1c2a89a722b81ba85deba0ff9d98d81730878ab69aab1c3a326024d",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "kit_and_caboodle",
+      "name": "Kit and Caboodle",
+      "description": "Buy five equipment upgrade levels.",
+      "path": "assets/achievements/kit_and_caboodle.png",
+      "marketing_path": "marketing/achievements/kit_and_caboodle.png",
+      "source_svg": "marketing/achievements/svg/kit_and_caboodle.svg",
+      "sha256": "668892bba898f68f6a2cf2d7fb6a69f6824b3fa352753f582acd3707df642061",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "senior_courier",
+      "name": "Senior Courier",
+      "description": "Earn 2000 courier experience points.",
+      "path": "assets/achievements/senior_courier.png",
+      "marketing_path": "marketing/achievements/senior_courier.png",
+      "source_svg": "marketing/achievements/svg/senior_courier.svg",
+      "sha256": "321052a7a5f74c7ed609980fdb38b6add2e9e8327c550d61632ba4e6b754e2e8",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "daily_dispatch",
+      "name": "Daily Dispatch",
+      "description": "Complete a Daily dispatch.",
+      "path": "assets/achievements/daily_dispatch.png",
+      "marketing_path": "marketing/achievements/daily_dispatch.png",
+      "source_svg": "marketing/achievements/svg/daily_dispatch.svg",
+      "sha256": "526bcaadb4c3e6a3b583fc36dc7ea48a4d46d6d4323f70979fbb7d2faef00eaf",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "daily_devotion",
+      "name": "Daily Devotion",
+      "description": "Complete Daily dispatches on seven distinct dates.",
+      "path": "assets/achievements/daily_devotion.png",
+      "marketing_path": "marketing/achievements/daily_devotion.png",
+      "source_svg": "marketing/achievements/svg/daily_devotion.svg",
+      "sha256": "cf7b5f6ab3a3022f1f7836c4fb8acb8f70b2b11b600160baaf57657b4f462def",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "bank_on_it",
+      "name": "Bank On It",
+      "description": "Safely bank an Endless Post dispatch.",
+      "path": "assets/achievements/bank_on_it.png",
+      "marketing_path": "marketing/achievements/bank_on_it.png",
+      "source_svg": "marketing/achievements/svg/bank_on_it.svg",
+      "sha256": "3ceaa1d87c298c130207c90a5d946dd714619efd06f04d6006412e1ce1a65fa1",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "achievements",
+      "id": "ten_safe_returns",
+      "name": "Ten Safe Returns",
+      "description": "Safely bank ten Endless Post dispatches.",
+      "path": "assets/achievements/ten_safe_returns.png",
+      "marketing_path": "marketing/achievements/ten_safe_returns.png",
+      "source_svg": "marketing/achievements/svg/ten_safe_returns.svg",
+      "sha256": "0755e819ab6d5c9038ec2f709d19d572828f38f3890c7b373ef8635e3a72c69c",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "leaderboards",
+      "id": "campaign_mastery",
+      "name": "City Constellations",
+      "description": "Your total best campaign stars across all 60 routes (maximum 180).",
+      "path": "assets/leaderboards/campaign_mastery.png",
+      "marketing_path": "marketing/leaderboards/campaign_mastery.png",
+      "source_svg": "marketing/leaderboards/svg/campaign_mastery.svg",
+      "sha256": "0a4e4bb931f33d25f3005d4f0528a7d8f8685e7a213b0236cda7b36c7864afe2",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "leaderboards",
+      "id": "endless_post",
+      "name": "Endless Post",
+      "description": "Most rooftop deliveries safely banked in one Endless Post run.",
+      "path": "assets/leaderboards/endless_post.png",
+      "marketing_path": "marketing/leaderboards/endless_post.png",
+      "source_svg": "marketing/leaderboards/svg/endless_post.svg",
+      "sha256": "84eaee9d2391dbfa2571a510adf5055a43dc4508b71c30b9de9f1fa211854629",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "kind": "leaderboards",
+      "id": "daily_dispatch",
+      "name": "Daily Express",
+      "description": "Best Daily dispatch score: 100 per delivery, 20 per Stamp, plus whole seconds remaining.",
+      "path": "assets/leaderboards/daily_dispatch.png",
+      "marketing_path": "marketing/leaderboards/daily_dispatch.png",
+      "source_svg": "marketing/leaderboards/svg/daily_dispatch.svg",
+      "sha256": "b51e10f81f0022d50774421465102af06a5ed510f0f11ace66b4a0ba512b44f3",
+      "dimensions": [
+        512,
+        512
+      ]
+    }
+  ],
+  "third_party_sources": [
+    {
+      "source": "kenney_ui-pack/Vector/Yellow/star.svg",
+      "path": "assets/brand/icon-sources/kenney-star.svg",
+      "sha256": "41ea9884be256264c4aa0871f6ce7fd94c4b3cdd7782298ccce04da1d49cebac"
+    },
+    {
+      "source": "kenney_game-icons/PNG/Black/2x/checkmark.png",
+      "path": "assets/brand/icon-sources/checkmark.png",
+      "sha256": "9824aef4f02ea7ddf861352ebff39284d54d4d9be95878a31cbda261fb7d1fec"
+    },
+    {
+      "source": "kenney_game-icons/PNG/Black/2x/gear.png",
+      "path": "assets/brand/icon-sources/gear.png",
+      "sha256": "ae83157810135fd91a5f7f66ac0517b1bde81ae6789fae7efb03bde509644664"
+    },
+    {
+      "source": "kenney_game-icons/PNG/Black/2x/wrench.png",
+      "path": "assets/brand/icon-sources/wrench.png",
+      "sha256": "fa5df977bf4c98d1a19919604a4190e59073ec6b5798cb71a458d6676e46d40c"
+    }
+  ],
+  "store_exports": [
+    {
+      "path": "marketing/app-icon-512.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "sha256": "a06edd98aed5161a483a57895e051e8be3d71129f605b7a25c4b90a2e6a9da44",
+      "original": "assets/brand/app-icon-original.png",
+      "original_sha256": "8def7b968492e6ba754870089b278853f384d870b6beb167e07d94e0f447e460",
+      "operation": "Windows System.Drawing high-quality bicubic size export; no semantic pixel edit"
+    },
+    {
+      "path": "marketing/splash-1080x1920.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "e2dfa62e1fdba5a1005f6b62962332435d4e9d68e64a59ce43154f4a17c3bb19",
+      "original": "assets/brand/splash-portrait.png",
+      "original_sha256": "fa689c0c3591269f7edaed406fc8c697cda1ee2eeca93451b35d7745d830a050",
+      "operation": "Windows System.Drawing high-quality bicubic size export; no semantic pixel edit"
+    },
+    {
+      "path": "marketing/feature-graphic-1024x500.png",
+      "dimensions": [
+        1024,
+        500
+      ],
+      "sha256": "333970eca3837c554bddb40402a91cb6bad966ce4f33665edabd00bcdd8fd1b0",
+      "original": "assets/brand/feature-landscape.png",
+      "original_sha256": "42971c10b6fc37bbac9895a1bf34fe7e8dc5f1b466232a01f0adff793144314e",
+      "operation": "Windows System.Drawing high-quality bicubic size export; no semantic pixel edit"
+    }
+  ],
+  "runtime_screenshot_claim": false
+}

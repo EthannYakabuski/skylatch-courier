@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "locale": "en-US",
+  "cards": [
+    {
+      "title": "Your fingertip. The whole skyline.",
+      "body": "Hold to catch a rooftop anchor. Lift into a graceful arc. Land, stamp the parcel, and go again.",
+      "visual": "Use a genuine active gameplay capture with rope, courier and next delivery visible."
+    },
+    {
+      "title": "Sixty routes. Six little worlds.",
+      "body": "Follow canals, garden terraces and lantern-lit rooftops as new anchors and optional Stamp paths turn familiar movement into mastery.",
+      "visual": "Use genuine late-district or map captures; do not generate gameplay evidence."
+    },
+    {
+      "title": "Deliver your way.",
+      "body": "Chase three-star landings, upgrade your kit with earned Stamps, or bank one more Endless Post stop.",
+      "visual": "Use genuine results and workshop captures with actual earned progression."
+    }
+  ]
+}
+

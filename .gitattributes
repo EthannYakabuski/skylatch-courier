@@ -1,0 +1,31 @@
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.glb -text
+*.ogg -text
+*.wav -text
+*.aar -text
+*.zip -text
+*.svg -text whitespace=cr-at-eol
+*.md -text whitespace=cr-at-eol
+*.csv -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
+*.py -text whitespace=cr-at-eol
+*.ps1 -text whitespace=cr-at-eol
+*.cfg -text whitespace=cr-at-eol
+*.gd -text whitespace=cr-at-eol
+*.tscn -text whitespace=cr-at-eol
+*.tres -text whitespace=cr-at-eol
+*.gdshader -text whitespace=cr-at-eol
+*.uid -text whitespace=cr-at-eol
+*.import -text whitespace=cr-at-eol
+project.godot -text whitespace=cr-at-eol
+export_presets.cfg -text whitespace=cr-at-eol
+game/catalog.json -text whitespace=cr-at-eol
+platform/config.json -text whitespace=cr-at-eol
+assets/** -text whitespace=cr-at-eol
+LICENSE -text whitespace=cr-at-eol
+NOTICE -text whitespace=cr-at-eol
+LICENSES/** -text whitespace=cr-at-eol
+addons/** -text whitespace=cr-at-eol
+addons/**/LICENSE -text whitespace=cr-at-eol

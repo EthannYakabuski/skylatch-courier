@@ -1,0 +1,185 @@
+{
+  "result": "PASS - local static validation only",
+  "achievement_count": 20,
+  "entry_count": 22,
+  "total_points": 855,
+  "points_reserved": 1145,
+  "default_locale": "en-US",
+  "localization_rows": 0,
+  "zip_bytes": 615679,
+  "zip_sha256": "28699beefcc5c274882def9ee0f97846119ee89c4c27ee4930e3a66d7b4bca81",
+  "console_upload_performed": false,
+  "console_acceptance_verified": false,
+  "files": [
+    {
+      "name": "AchievementsIconsMappings.csv",
+      "bytes": 712,
+      "sha256": "cedc137a656eb6cca6fc90881df886402da50de387e4945522f29affbf1fe433"
+    },
+    {
+      "name": "AchievementsMetadata.csv",
+      "bytes": 1638,
+      "sha256": "765fdff702d1ee3a37a873f66fd682b446688970847a177fc3b8d544205a277b"
+    },
+    {
+      "name": "always_delivers.png",
+      "bytes": 30122,
+      "sha256": "e5d4d29b604675a1df46089903e0d4180214966df30a0a7a1e6d277e241efaf0",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "bank_on_it.png",
+      "bytes": 28096,
+      "sha256": "3ceaa1d87c298c130207c90a5d946dd714619efd06f04d6006412e1ce1a65fa1",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "citywide_service.png",
+      "bytes": 28827,
+      "sha256": "c6743670e5af7d1210ac5998b41f8db3b923abf2e576da172bc7f45e27c3de6b",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "cloudstepper.png",
+      "bytes": 32770,
+      "sha256": "5a85f461271a5db19476b6d21f9fe26bed4f201045fbc552823dbe10452cf2ef",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "daily_devotion.png",
+      "bytes": 28886,
+      "sha256": "cf7b5f6ab3a3022f1f7836c4fb8acb8f70b2b11b600160baaf57657b4f462def",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "daily_dispatch.png",
+      "bytes": 25218,
+      "sha256": "526bcaadb4c3e6a3b583fc36dc7ea48a4d46d6d4323f70979fbb7d2faef00eaf",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "express_network.png",
+      "bytes": 30961,
+      "sha256": "93eebad24cd2523846abc02c83b020c8971a12c8a18b6e0971827ef39d51751c",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "first_constellation.png",
+      "bytes": 38406,
+      "sha256": "32f0e437c9c533fede645b1c7a7543a6f909869db32781734ad90606a3e1e02d",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "first_post.png",
+      "bytes": 25511,
+      "sha256": "5acf7afc046f1269db3d41f4206583a92e9f4a03e452cf03dce2c72dd26415ee",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "kit_and_caboodle.png",
+      "bytes": 31627,
+      "sha256": "668892bba898f68f6a2cf2d7fb6a69f6824b3fa352753f582acd3707df642061",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "neighborhood_regular.png",
+      "bytes": 27402,
+      "sha256": "8bcfbab270a51b64b061be42fd99d52d094212f888898dab2b3b1be106d3d5c5",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "parcel_party.png",
+      "bytes": 31678,
+      "sha256": "8d1890aa5685dca4c9fabc8a5cc00fccb242b68931a7d49ccfb7478b1b74312d",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "senior_courier.png",
+      "bytes": 37682,
+      "sha256": "321052a7a5f74c7ed609980fdb38b6add2e9e8327c550d61632ba4e6b754e2e8",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "six_district_post.png",
+      "bytes": 25672,
+      "sha256": "87410f54b1c2a89a722b81ba85deba0ff9d98d81730878ab69aab1c3a326024d",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "sky_full_of_stars.png",
+      "bytes": 42747,
+      "sha256": "292e744151a1d726e33211ad7161f773763fedd36a6878e8bd6de4f3e84b3c42",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "soft_landing.png",
+      "bytes": 27264,
+      "sha256": "04c87590d688e89012f226cc268ea61002d72928889849bf3ab1bf3807d135c1",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "stamp_album.png",
+      "bytes": 30167,
+      "sha256": "21ea46d84ae3deb3107c6aaf7725c4471076ea8b18d1fda98c4cd831f1920411",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "stamp_finder.png",
+      "bytes": 28240,
+      "sha256": "ae5c6be33268633ddfb90c171165f24537aaacf9a77408a7688577b0e7febfc2",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "ten_safe_returns.png",
+      "bytes": 29020,
+      "sha256": "0755e819ab6d5c9038ec2f709d19d572828f38f3890c7b373ef8635e3a72c69c",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "unbroken_route.png",
+      "bytes": 30501,
+      "sha256": "d84d451deac89331424990f36387f32d7d0185915a4161ac4645997d3821ec54",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "deterministic_rebuild_verified": true,
+  "standard_achievements": 8,
+  "incremental_achievements": 12,
+  "checked_at_utc": "2026-11-25T17:51:00.884403+00:00",
+  "catalog_sha256": "41eba566eb080a031d95391040959b3aef9bb8ae6aaf1fb6a84ee484a91ba025",
+  "sources_checked_date": "2026-11-25",
+  "official_sources": [
+    "https://developer.android.com/games/pgs/integrate-achievements#zip-file-guidelines",
+    "https://developer.android.com/games/pgs/achievements#points_and_experience_points",
+    "https://support.google.com/googleplay/android-developer/answer/2990418?hl=en"
+  ],
+  "schema_convention": "Owner-confirmed Beacon plural IconsMappings",
+  "reference_archive_sha256": "856729c69788cb15340513ee3e911697d1485b66681646e4e5ce860ad3a9db5f",
+  "points_and_states_status": "Proposed catalog values preserved; owner review before Console import",
+  "archive_compression": "Stored entries; original PNG compression retained; zlib-version-independent ZIP generation",
+  "conservative_limits": {
+    "each_file_bytes_exclusive": 1000000,
+    "zip_bytes_exclusive": 200000000,
+    "max_files": 202
+  }
+}

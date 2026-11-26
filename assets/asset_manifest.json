@@ -1,0 +1,824 @@
+{
+  "schema": 1,
+  "library": "AllOfKennysAssets",
+  "license": "CC0-1.0",
+  "notes": [
+    "Source paths are relative to the supplied asset library. No private absolute paths.",
+    "Original bytes copied without modification. Model palette directories retain their GLB-relative locations.",
+    "Generated Godot import files are not part of this source manifest."
+  ],
+  "files": [
+    {
+      "source": "kenney_mini-characters/Models/GLB format/character-female-a.glb",
+      "path": "assets/models/characters/character-female-a.glb",
+      "sha256": "8cfcff43460da8b421f2a7fdfb43ec177321cad2746db9497cbf128d5806e2a8",
+      "bytes": 273448,
+      "role": "Kenney characters model"
+    },
+    {
+      "source": "kenney_mini-characters/Models/GLB format/character-male-b.glb",
+      "path": "assets/models/characters/character-male-b.glb",
+      "sha256": "791fc0c203924c175c0a3d5b60d030daf36797b039506689cf7cd01ef5253b3c",
+      "bytes": 247332,
+      "role": "Kenney characters model"
+    },
+    {
+      "source": "kenney_mini-characters/Models/GLB format/character-female-d.glb",
+      "path": "assets/models/characters/character-female-d.glb",
+      "sha256": "67f61708743bd34f91a4c2ba8160b61bf2e7d4ec2ca6647dfe99873422561410",
+      "bytes": 258760,
+      "role": "Kenney characters model"
+    },
+    {
+      "source": "kenney_mini-characters/Models/GLB format/character-male-f.glb",
+      "path": "assets/models/characters/character-male-f.glb",
+      "sha256": "ed151fc47c5cd6be9693c524e92f045170c965819f4f81b28ed66dcc3c1085bf",
+      "bytes": 249388,
+      "role": "Kenney characters model"
+    },
+    {
+      "source": "kenney_mini-characters/Models/GLB format/Textures/colormap.png",
+      "path": "assets/models/characters/Textures/colormap.png",
+      "sha256": "0d4947d34ff32acf4a359c7f22ca784e057e7e72f622170a9a77b6fc88fdb70e",
+      "bytes": 8706,
+      "role": "Original pack-specific model palette"
+    },
+    {
+      "source": "kenney_mini-characters/License.txt",
+      "path": "LICENSES/Kenney-characters.txt",
+      "sha256": "28358ae5accc85b572eb42507956afc8beae05acb4648bb9026a5714d421b785",
+      "bytes": 718,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-sample-house-a.glb",
+      "path": "assets/models/modular/building-sample-house-a.glb",
+      "sha256": "28fae63b748ee8610174092c1d648a2b913a0c5f1ba07426656571766c69b415",
+      "bytes": 28336,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-sample-house-b.glb",
+      "path": "assets/models/modular/building-sample-house-b.glb",
+      "sha256": "6c00dc5fcd4552dbad0ef5850265a7741ed20b943929df0a9cd2bdef92e34228",
+      "bytes": 33788,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-sample-house-c.glb",
+      "path": "assets/models/modular/building-sample-house-c.glb",
+      "sha256": "66e3c287792b84559af4c1de4cd42ca7ca3230c0a4f0bade5a92c42a3ef31f95",
+      "bytes": 31552,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-sample-tower-a.glb",
+      "path": "assets/models/modular/building-sample-tower-a.glb",
+      "sha256": "e44adf48cbde19f84d579fbd492664e4b39e39f96cad234bbd6d5758f83f89a6",
+      "bytes": 35256,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-sample-tower-b.glb",
+      "path": "assets/models/modular/building-sample-tower-b.glb",
+      "sha256": "b7360904ab4a6e26098b4ae6f761a6a98022c851faf04ea7760a0ef11328c704",
+      "bytes": 28904,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-sample-tower-c.glb",
+      "path": "assets/models/modular/building-sample-tower-c.glb",
+      "sha256": "46c3f2133649fb92b5fb70768f8e409fb560797375be9453de8154d69e63b8f8",
+      "bytes": 33964,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-block.glb",
+      "path": "assets/models/modular/building-block.glb",
+      "sha256": "c289bc818d2b32fa0cce6cb4d75e162f759c2571b686206293fdc5a63571f65f",
+      "bytes": 2848,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-window-balcony.glb",
+      "path": "assets/models/modular/building-window-balcony.glb",
+      "sha256": "35287369925027795dabbe83600342518b708daedcf53f92a57bed1f863d3c19",
+      "bytes": 7512,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/building-window-awnings.glb",
+      "path": "assets/models/modular/building-window-awnings.glb",
+      "sha256": "04e5e97a6382342a0a7a534dd3ead72cc5794c77fd6565f5e28de3311630d22e",
+      "bytes": 10912,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/roof-flat-center.glb",
+      "path": "assets/models/modular/roof-flat-center.glb",
+      "sha256": "e785aa9eec03c3720e97dd9046b2c567600dca1ab588c118e4f5ef138dc2d889",
+      "bytes": 2868,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/roof-flat-border-side.glb",
+      "path": "assets/models/modular/roof-flat-border-side.glb",
+      "sha256": "de11c932dce59ad7ba9f4df205216b40a65a13b6350cfb61e4a907447e359e7e",
+      "bytes": 3484,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/roof-flat-border-corner.glb",
+      "path": "assets/models/modular/roof-flat-border-corner.glb",
+      "sha256": "da32f11eab7e5b3d996888402486e82f19b8c928a75f3bfb975a72c3078ccaa7",
+      "bytes": 3792,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/roof-flat-awning-a.glb",
+      "path": "assets/models/modular/roof-flat-awning-a.glb",
+      "sha256": "9fd940215f252ea982ad3df9301b46e4f1d1a8802779830df2e9780d658b9858",
+      "bytes": 4452,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/roof-flat-detail-a.glb",
+      "path": "assets/models/modular/roof-flat-detail-a.glb",
+      "sha256": "c7b91e7b2bbe6e63e03aedd15d038d78ed55cf16582d1f811366e5e4732c2fd1",
+      "bytes": 6892,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/roof-flat-detail-b.glb",
+      "path": "assets/models/modular/roof-flat-detail-b.glb",
+      "sha256": "10e3db8ad130f4d236e6d19507331f7f283d4fce82bdaa8b503fa74c2a98a963",
+      "bytes": 5676,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/roof-gable.glb",
+      "path": "assets/models/modular/roof-gable.glb",
+      "sha256": "46c82911f18f6f6c65a5f814538626477321fc97c9eaf2d4549628c890f87dde",
+      "bytes": 3624,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/detail-ac-a.glb",
+      "path": "assets/models/modular/detail-ac-a.glb",
+      "sha256": "9301b6dd4a25a49225c375964b70280398d67ae33cf6a9733d4ded2fc965770d",
+      "bytes": 6560,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/detail-ac-b.glb",
+      "path": "assets/models/modular/detail-ac-b.glb",
+      "sha256": "d18769b363be1c858aeaf0b7921788f6ff211c61162c9c7e43ed9708d13f09e4",
+      "bytes": 8956,
+      "role": "Kenney modular model"
+    },
+    {
+      "source": "kenney_modular-buildings/Models/GLB format/Textures/colormap.png",
+      "path": "assets/models/modular/Textures/colormap.png",
+      "sha256": "66fd49be148f32e88f6c8cace67120250d1943a7856601158ad0ff24651db0b0",
+      "bytes": 7529,
+      "role": "Original pack-specific model palette"
+    },
+    {
+      "source": "kenney_modular-buildings/License.txt",
+      "path": "LICENSES/Kenney-modular.txt",
+      "sha256": "84002607f647b608c2861d8413bd9136a36d4063d74bf1af79347e3a012abeb5",
+      "bytes": 720,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-a.glb",
+      "path": "assets/models/commercial/building-a.glb",
+      "sha256": "5cf220f90ee3f21e7abe38055ca409a48aa8ef1d5ffab6e2deb99e5a5e1ed5e0",
+      "bytes": 108936,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-c.glb",
+      "path": "assets/models/commercial/building-c.glb",
+      "sha256": "f6887608a95a165503561730252c30506938803731c6546efca12bd47b1666bd",
+      "bytes": 102788,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-e.glb",
+      "path": "assets/models/commercial/building-e.glb",
+      "sha256": "edbe5b49858a3c83e72d3cf496129c06082ef3a3d6005769f8883138e275b456",
+      "bytes": 128208,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-g.glb",
+      "path": "assets/models/commercial/building-g.glb",
+      "sha256": "9a28fa2fdfac07492ee95589882213cfd6eb32d6752cb3b2f5404604c676d27a",
+      "bytes": 166356,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-i.glb",
+      "path": "assets/models/commercial/building-i.glb",
+      "sha256": "3e572277d3eead30e24668a653ec6a11a488228a219d4902f08638cbca7c3dfe",
+      "bytes": 209728,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-k.glb",
+      "path": "assets/models/commercial/building-k.glb",
+      "sha256": "afd36f573b9d6a6a890675aa0fbe762b29efb6258f322990752d79d9f0da42c6",
+      "bytes": 246976,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-m.glb",
+      "path": "assets/models/commercial/building-m.glb",
+      "sha256": "1cdc717ac86a0479043ff0d0146142f5dfc2622c0e3aaac484fad5807f94d580",
+      "bytes": 301004,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-a.glb",
+      "path": "assets/models/commercial/building-skyscraper-a.glb",
+      "sha256": "d8339bbb75944ff91d1ec9a70ec6dead71bd98b94a42d3dd0fc1f3b107ddbe85",
+      "bytes": 111336,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-b.glb",
+      "path": "assets/models/commercial/building-skyscraper-b.glb",
+      "sha256": "3a383e8a0a8819023d30b2aee1c6f40fa6bc28990227a306a86e531f36c6b8d5",
+      "bytes": 138480,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-c.glb",
+      "path": "assets/models/commercial/building-skyscraper-c.glb",
+      "sha256": "e73c357554f7561fedb8c1cbecf9d7163ba09ada264d661c59a0f0a180e0185f",
+      "bytes": 149524,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-d.glb",
+      "path": "assets/models/commercial/building-skyscraper-d.glb",
+      "sha256": "5c524ec13be53fff85ace8b328bc2587cba4e93962230e4a0ba98998e53d30b5",
+      "bytes": 167148,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/building-skyscraper-e.glb",
+      "path": "assets/models/commercial/building-skyscraper-e.glb",
+      "sha256": "21b58a2f2b18d6a7cf8915e8b947bdb6a6a0706da6cffb5a01677c29f03b5935",
+      "bytes": 101880,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/detail-awning.glb",
+      "path": "assets/models/commercial/detail-awning.glb",
+      "sha256": "386978daf81dc11ac601638f19a41918a391ff882a8c518ae5a3215a1bed4d8a",
+      "bytes": 5528,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/detail-parasol-a.glb",
+      "path": "assets/models/commercial/detail-parasol-a.glb",
+      "sha256": "70e636bea8dc67c3bfd19b163333e824356118458c8c401017322ec43c10a7f7",
+      "bytes": 10320,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/low-detail-building-wide-a.glb",
+      "path": "assets/models/commercial/low-detail-building-wide-a.glb",
+      "sha256": "4687e3200e1aba16d333a169ca5f7e5489c05ffcaeb06b7159a82c77ea42b42b",
+      "bytes": 12736,
+      "role": "Kenney commercial model"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/Models/GLB format/Textures/colormap.png",
+      "path": "assets/models/commercial/Textures/colormap.png",
+      "sha256": "191bec3889aaaca5018380038fecc129ebb5c2182879a099b7b538b3fa050b5d",
+      "bytes": 11002,
+      "role": "Original pack-specific model palette"
+    },
+    {
+      "source": "kenney_city-kit-commercial_2.1/License.txt",
+      "path": "LICENSES/Kenney-commercial.txt",
+      "sha256": "c38cee408d022e57e44e49f1cd655c2fe0dc881a07b881276b795215cdc0de69",
+      "bytes": 708,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/building-a.glb",
+      "path": "assets/models/industrial/building-a.glb",
+      "sha256": "0e6ef8eb1e1bdbb9d06b5496b5daf3066e00eaf74b3fcd61b74072116a1c86cf",
+      "bytes": 177316,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/building-e.glb",
+      "path": "assets/models/industrial/building-e.glb",
+      "sha256": "d61fed5e9502af9c698367ab69d5bc50b673375929e51c22af247dfb1db6cd16",
+      "bytes": 129400,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/building-h.glb",
+      "path": "assets/models/industrial/building-h.glb",
+      "sha256": "5a6a6c6824467972ba00b5a3c3cbb19da6e96673bc4e42daf1f09cfd4d2ed0e1",
+      "bytes": 63644,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/building-n.glb",
+      "path": "assets/models/industrial/building-n.glb",
+      "sha256": "56b895860fb841ecee3e4d13d0745c6cd838da231af79cd90fb8dc0e32a97a96",
+      "bytes": 109256,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/building-r.glb",
+      "path": "assets/models/industrial/building-r.glb",
+      "sha256": "3bf50032b629c97e249a9219851fd385347608bcb896c5bed06870e3957de5fe",
+      "bytes": 173056,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/chimney-basic.glb",
+      "path": "assets/models/industrial/chimney-basic.glb",
+      "sha256": "e677e15aa89365aaeca4809ed3b48ab113a169191f6cc77fa7bb0d3195597674",
+      "bytes": 9036,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/chimney-medium.glb",
+      "path": "assets/models/industrial/chimney-medium.glb",
+      "sha256": "ef1605601d85b5fff97d6596b6552d936a1d6be06ec0609242f6bcfb640d91f6",
+      "bytes": 15020,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/water-tower.glb",
+      "path": "assets/models/industrial/water-tower.glb",
+      "sha256": "11ac7ae19f32ce889bfe7a9c8e78c8ce8c77b7a76b52fd4ffa439a022ea2ef40",
+      "bytes": 93836,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/windmill.glb",
+      "path": "assets/models/industrial/windmill.glb",
+      "sha256": "554360a370ab56e3f5affa943971d8bd845245ed97003f1fe58a49ae999f820e",
+      "bytes": 46292,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/solar-panel-landscape.glb",
+      "path": "assets/models/industrial/solar-panel-landscape.glb",
+      "sha256": "719ae34e0d312e8b2e94d813da2c4147e7b0fcbc4c4a5304fc32e88b4d97402c",
+      "bytes": 21776,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/shipping-container-a.glb",
+      "path": "assets/models/industrial/shipping-container-a.glb",
+      "sha256": "7b2d5ca874c8e659ee6cfd1614f0470b70410b2ddc7620ac83b8954dedeb861d",
+      "bytes": 36624,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/detail-tank.glb",
+      "path": "assets/models/industrial/detail-tank.glb",
+      "sha256": "9e955732e4ef9ccff4a4d6967d29d8a7d2f9ed16c903923f2568216d9f0b50d2",
+      "bytes": 31436,
+      "role": "Kenney industrial model"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/Models/GLB format/Textures/colormap.png",
+      "path": "assets/models/industrial/Textures/colormap.png",
+      "sha256": "950f4f891ebd05a2affac810e6eeb0fea1511bc39039b65a3cbf2e17d17bc6a2",
+      "bytes": 11986,
+      "role": "Original pack-specific model palette"
+    },
+    {
+      "source": "kenney_city-kit-industrial_2.0/License.txt",
+      "path": "LICENSES/Kenney-industrial.txt",
+      "sha256": "60a8c5c31191256ec9779dc18745dea6d69c46f4b29703459ce064c1765a59ea",
+      "bytes": 708,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/building-type-a.glb",
+      "path": "assets/models/suburban/building-type-a.glb",
+      "sha256": "49f32e20b9dcd24b1c8f6d6488807b8c8cb684cbb595bfb0bb36ad903e470faa",
+      "bytes": 98604,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/building-type-c.glb",
+      "path": "assets/models/suburban/building-type-c.glb",
+      "sha256": "86a69f30f1a09461283e158514945ae5cc9d56357b0ddc83a9a3f0eecd113591",
+      "bytes": 99592,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/building-type-f.glb",
+      "path": "assets/models/suburban/building-type-f.glb",
+      "sha256": "6f778f50d7f03c86f9a018e428cf8ffdd9e918df09954c0651d1c9559584a22b",
+      "bytes": 138536,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/building-type-j.glb",
+      "path": "assets/models/suburban/building-type-j.glb",
+      "sha256": "fbdce9cb6bb6cf60a861bab36a896403aff604afbf2cb2b86676ae6f49fa2de3",
+      "bytes": 99512,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/building-type-n.glb",
+      "path": "assets/models/suburban/building-type-n.glb",
+      "sha256": "f2a29ececcca4a27bbef187caba0e7bb0e35de7a0de9742a8b8440ce6874c48c",
+      "bytes": 139464,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/planter.glb",
+      "path": "assets/models/suburban/planter.glb",
+      "sha256": "a876e87d908f0397dcaf94b7705835447825c4c5b39195319535415386542c17",
+      "bytes": 20368,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/tree-small.glb",
+      "path": "assets/models/suburban/tree-small.glb",
+      "sha256": "5f63359e5f392609d7617cc98070855ca1ffd4f4b4bc3978a5ff56ece88a58d6",
+      "bytes": 5812,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/tree-large.glb",
+      "path": "assets/models/suburban/tree-large.glb",
+      "sha256": "16d1f95c149bc727a953a473cf20bf21de9bf1a88747c4f9d2eeb4ac7d43e291",
+      "bytes": 5812,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/fence-low.glb",
+      "path": "assets/models/suburban/fence-low.glb",
+      "sha256": "fe0272d73820bb4c8db3bed408a28cbd5c042da1373142bd13122a1ac9d1a168",
+      "bytes": 18552,
+      "role": "Kenney suburban model"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/Models/GLB format/Textures/colormap.png",
+      "path": "assets/models/suburban/Textures/colormap.png",
+      "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d",
+      "bytes": 11784,
+      "role": "Original pack-specific model palette"
+    },
+    {
+      "source": "kenney_city-kit-suburban_20/License.txt",
+      "path": "LICENSES/Kenney-suburban.txt",
+      "sha256": "d778fa769a89a7d9f167bc337fdf8fc2144e47d9abb0c35eb6ad897c0ee24d0a",
+      "bytes": 706,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/tree_pineTallA.glb",
+      "path": "assets/models/nature/tree_pineTallA.glb",
+      "sha256": "e0a56eb196d8a64ba86c7304d607136e17e6f9ad748dffcf86bd53b18b91b196",
+      "bytes": 7200,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/tree_default.glb",
+      "path": "assets/models/nature/tree_default.glb",
+      "sha256": "562d29638c902de3c7bee465d3a53bb77117efbc392ae04ed894faf6b5dc691d",
+      "bytes": 9428,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/tree_default_fall.glb",
+      "path": "assets/models/nature/tree_default_fall.glb",
+      "sha256": "f8e90ed7f7771644998a7c361302213af04350150b3ea0631e8384d26506efa2",
+      "bytes": 16940,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/tree_palmDetailedTall.glb",
+      "path": "assets/models/nature/tree_palmDetailedTall.glb",
+      "sha256": "2cbea0f9621cde884c63a7b4ad787bda1d051fa27ef3c66b9f2b65328dc53683",
+      "bytes": 28204,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/tree_oak.glb",
+      "path": "assets/models/nature/tree_oak.glb",
+      "sha256": "d7fd8773674928c50c11b66d12c636d49bdcc15a8b1c7fbb98e6f63a3439a3f3",
+      "bytes": 14644,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/flower_yellowA.glb",
+      "path": "assets/models/nature/flower_yellowA.glb",
+      "sha256": "8a3b08cd2ca411c21f9c581d5bda651d78b13c50cba45ad8fa0389398ead6d1d",
+      "bytes": 7120,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/flower_redA.glb",
+      "path": "assets/models/nature/flower_redA.glb",
+      "sha256": "171930b7789ddbf735af3745576b5393750beb9133b9ff4a444bb6bb2986c020",
+      "bytes": 7104,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/plant_bush.glb",
+      "path": "assets/models/nature/plant_bush.glb",
+      "sha256": "ae7b1beb39e242b13f5f29e3ec23ef21034b814f82297b8aa00a9bf4e1b09590",
+      "bytes": 4396,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/pot_small.glb",
+      "path": "assets/models/nature/pot_small.glb",
+      "sha256": "1141d9e16099c2103f1a177de0cae4ea979a3246439e33074923e4cfe3098df8",
+      "bytes": 7004,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/pot_large.glb",
+      "path": "assets/models/nature/pot_large.glb",
+      "sha256": "57e60214bc6ab1dc3764c9ffe80091ff45f2bfd49fbc313c1b68dcaab1537aef",
+      "bytes": 6168,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/bridge_wood.glb",
+      "path": "assets/models/nature/bridge_wood.glb",
+      "sha256": "3da4c208b0f72b7f2ba42db521b62ec4b0278050c75256a6982c40d21aab5701",
+      "bytes": 15692,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/rock_largeA.glb",
+      "path": "assets/models/nature/rock_largeA.glb",
+      "sha256": "6dd15390fd96501dcd1454765a17ba61dbbd8d47705dfe5149c8dd92b353ce25",
+      "bytes": 7552,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/Models/GLTF format/platform_grass.glb",
+      "path": "assets/models/nature/platform_grass.glb",
+      "sha256": "74105fc9912c97e7809264dd69621863e0ddfd6ab92136f05918eda436ee898b",
+      "bytes": 12568,
+      "role": "Kenney nature model"
+    },
+    {
+      "source": "kenney_nature-kit/License.txt",
+      "path": "LICENSES/Kenney-nature.txt",
+      "sha256": "cb96b75e3560ac78d7a53ce6f083f4cdb5c53faea6141b62d63458dcfe1e4b9d",
+      "bytes": 611,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_furniture-kit/Models/GLTF format/cardboardBoxClosed.glb",
+      "path": "assets/models/furniture/cardboardBoxClosed.glb",
+      "sha256": "4af079dca52960912764574950f0549ff2ae1224b3db1528718629473a2d5d81",
+      "bytes": 5400,
+      "role": "Kenney furniture model"
+    },
+    {
+      "source": "kenney_furniture-kit/Models/GLTF format/cardboardBoxOpen.glb",
+      "path": "assets/models/furniture/cardboardBoxOpen.glb",
+      "sha256": "960da412564774c75e7b32f9af0100895e1edb877fc1e70dd34ee2422a2196d4",
+      "bytes": 5404,
+      "role": "Kenney furniture model"
+    },
+    {
+      "source": "kenney_furniture-kit/Models/GLTF format/pottedPlant.glb",
+      "path": "assets/models/furniture/pottedPlant.glb",
+      "sha256": "5b760eda2766f75fda36b2c5df652a1662f82981ef64cd8fa7fe7bcd386b3a15",
+      "bytes": 7576,
+      "role": "Kenney furniture model"
+    },
+    {
+      "source": "kenney_furniture-kit/Models/GLTF format/plantSmall1.glb",
+      "path": "assets/models/furniture/plantSmall1.glb",
+      "sha256": "2b9c022feb47be857b2c4fdc29f36522766ba9b70c578c31d7c05d71b4377d15",
+      "bytes": 8224,
+      "role": "Kenney furniture model"
+    },
+    {
+      "source": "kenney_furniture-kit/Models/GLTF format/bench.glb",
+      "path": "assets/models/furniture/bench.glb",
+      "sha256": "ba05a6d23a5a5a44da016757632070e47ff7587ce10e2f6d6d52328b4cf5489b",
+      "bytes": 10756,
+      "role": "Kenney furniture model"
+    },
+    {
+      "source": "kenney_furniture-kit/Models/GLTF format/lampRoundFloor.glb",
+      "path": "assets/models/furniture/lampRoundFloor.glb",
+      "sha256": "50fe1b5b588edf15bfa9cc880f71a02a4fda6036350b24733d0ef4de5cc5e908",
+      "bytes": 6600,
+      "role": "Kenney furniture model"
+    },
+    {
+      "source": "kenney_furniture-kit/Models/GLTF format/chair.glb",
+      "path": "assets/models/furniture/chair.glb",
+      "sha256": "c8a11eec93e89e31250ba91afc1b8d56c3bec7ae86640fd1239f595ff4180883",
+      "bytes": 10756,
+      "role": "Kenney furniture model"
+    },
+    {
+      "source": "kenney_furniture-kit/Models/GLTF format/tableRound.glb",
+      "path": "assets/models/furniture/tableRound.glb",
+      "sha256": "f8daea9124a542a00b7bdacfddac82dc468573d43e44d7b54dd6316e9695754b",
+      "bytes": 6444,
+      "role": "Kenney furniture model"
+    },
+    {
+      "source": "kenney_furniture-kit/License.txt",
+      "path": "LICENSES/Kenney-furniture.txt",
+      "sha256": "bc0de1a0742cb490f9ed4bae0bd284286ebb27e23149b9917c7d8c0d590b8b29",
+      "bytes": 614,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Yellow/Default/star.png",
+      "path": "assets/ui/star_filled.png",
+      "sha256": "9296db5d197a842bc8b9d52dfca39c3c2881dd45d6ce3cbcd6635af5152fcec6",
+      "bytes": 1593,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Yellow/Default/star_outline.png",
+      "path": "assets/ui/star_empty.png",
+      "sha256": "9267eda99fd68a28d036beca7a606e334edb2957f74c6531da28bc79e92bc4a1",
+      "bytes": 955,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Blue/Default/button_rectangle_depth_flat.png",
+      "path": "assets/ui/button.png",
+      "sha256": "6c709a45aae0330ffff5b060d9f14cc2297839f664e0a4c9e516d90ad085ec0b",
+      "bytes": 383,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Blue/Default/button_rectangle_flat.png",
+      "path": "assets/ui/button_pressed.png",
+      "sha256": "83084c953e57d7506f90600df77f36a8c6156abea0b8ea0e4b3885a596cee2c8",
+      "bytes": 315,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Yellow/Default/button_rectangle_depth_flat.png",
+      "path": "assets/ui/button_gold.png",
+      "sha256": "477f043f3e7ccb079ed82d929f0e3d7bb091a97f4a975cdba19fca1745c4c9ee",
+      "bytes": 383,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Grey/Default/button_rectangle_flat.png",
+      "path": "assets/ui/button_muted.png",
+      "sha256": "c91ee37858be6035143a8ae26588741e9350e5f42aed548e3ee00910092239e8",
+      "bytes": 315,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Green/Default/icon_checkmark.png",
+      "path": "assets/ui/checkmark.png",
+      "sha256": "577dcc143406ab58aa9766482cc9d5e9265a519fd961f9f35fa7468ced87c5d2",
+      "bytes": 377,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Blue/Default/icon_cross.png",
+      "path": "assets/ui/close.png",
+      "sha256": "32eea5ea58f44f15c82691cad35406b32dfad7c3c1152d633dcd74a25e430d48",
+      "bytes": 350,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Blue/Default/arrow_basic_e.png",
+      "path": "assets/ui/arrow_right.png",
+      "sha256": "5517436e154ef58b64ae46ebac37ab1b8a8df8ef3e9220b4154e78acde0221da",
+      "bytes": 422,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/PNG/Blue/Default/arrow_basic_w.png",
+      "path": "assets/ui/arrow_left.png",
+      "sha256": "576db7b4e55f6937306d0fa56ea4da000aeaf4f53891fa967d2bd7dc0a83950f",
+      "bytes": 402,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/Font/Kenney Future.ttf",
+      "path": "assets/ui/Kenney-Future.ttf",
+      "sha256": "7a55b07f5968fac872648a7c5e959bd2b93e06f63153b585d56e4d5298ddff61",
+      "bytes": 34160,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_ui-pack/Font/Kenney Future Narrow.ttf",
+      "path": "assets/ui/Kenney-Future-Narrow.ttf",
+      "sha256": "17e182587a3264dcf9e5b17c055715d5597187546ce81925c64e9184c26d597f",
+      "bytes": 34180,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_input-prompts_1.5/Touch/Default/touch_tap_hold.png",
+      "path": "assets/ui/touch_hold.png",
+      "sha256": "269f7589a63c5f476c0a0c8e6f569317e5669b4831b57d38b0010de46002eb1f",
+      "bytes": 464,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_input-prompts_1.5/Touch/Default/touch_tap.png",
+      "path": "assets/ui/touch_tap.png",
+      "sha256": "0ec747c16b98595d7dd3155316b9eac1ef9f2d074e8792d66c6f84504523620d",
+      "bytes": 468,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "mobile-controls-1/Sprites/Icons/Default/icon_hand.png",
+      "path": "assets/ui/touch_hand.png",
+      "sha256": "64b338e8b2242a5770a3aff98923cbb10c8ee432358fb8818b904d31b03307a2",
+      "bytes": 427,
+      "role": "Supplied Kenney UI/touch asset"
+    },
+    {
+      "source": "kenney_particle-pack/PNG (Transparent)/circle_01.png",
+      "path": "assets/particles/circle_01.png",
+      "sha256": "4b2d03683bf0fe4a946567adc3bd86b8ba045da84cee58dc2cf8aef63bbfaa06",
+      "bytes": 69755,
+      "role": "Supplied transparent Kenney particle"
+    },
+    {
+      "source": "kenney_particle-pack/PNG (Transparent)/circle_02.png",
+      "path": "assets/particles/circle_02.png",
+      "sha256": "8a2112a6a5610c7cdcbfe8af0a5162b42dfb3431c63f494743945337b7981e51",
+      "bytes": 43380,
+      "role": "Supplied transparent Kenney particle"
+    },
+    {
+      "source": "kenney_particle-pack/PNG (Transparent)/spark_01.png",
+      "path": "assets/particles/spark_01.png",
+      "sha256": "5902da3a324cad0a4b5a88ce1e3c9cc18fee50922c358ce93d8c9f1ad7708f0a",
+      "bytes": 95070,
+      "role": "Supplied transparent Kenney particle"
+    },
+    {
+      "source": "kenney_particle-pack/PNG (Transparent)/star_01.png",
+      "path": "assets/particles/star_01.png",
+      "sha256": "3ba3999c944a0767677449412d306c1f230daa1743b31f929533cf77a22ecf5d",
+      "bytes": 42118,
+      "role": "Supplied transparent Kenney particle"
+    },
+    {
+      "source": "kenney_particle-pack/PNG (Transparent)/smoke_07.png",
+      "path": "assets/particles/smoke_07.png",
+      "sha256": "f7419fa4f11e346d0fb36a17ecbf616083c6962633c7847d92119c994ed9b4e4",
+      "bytes": 77838,
+      "role": "Supplied transparent Kenney particle"
+    },
+    {
+      "source": "kenney_particle-pack/PNG (Transparent)/light_01.png",
+      "path": "assets/particles/light_01.png",
+      "sha256": "caedcc5df5bcac4470244d2520d6a64b45b20c1ccf4d918da516c55e3fa365a6",
+      "bytes": 93470,
+      "role": "Supplied transparent Kenney particle"
+    },
+    {
+      "source": "kenney_ui-pack/License.txt",
+      "path": "LICENSES/Kenney-ui.txt",
+      "sha256": "69f7eaa5e05913b4d09cf5848f75390b5c3c9a409ef8555777803d9ca0c171fb",
+      "bytes": 565,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_input-prompts_1.5/License.txt",
+      "path": "LICENSES/Kenney-input-prompts.txt",
+      "sha256": "ca2f58f80f903512119da5828868199478119818cd7ecffb303d625cb74cbb5a",
+      "bytes": 708,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "mobile-controls-1/License.txt",
+      "path": "LICENSES/Kenney-mobile-controls.txt",
+      "sha256": "4c4c9d0d74f9b98ae42cb8413ded43a2a657b555f31ada2f6214d138b23e6c25",
+      "bytes": 699,
+      "role": "Unmodified original CC0 notice"
+    },
+    {
+      "source": "kenney_particle-pack/License.txt",
+      "path": "LICENSES/Kenney-particles.txt",
+      "sha256": "f9e70b81d8cc07c4e07c9f2eff1d94fd371a06070b18cb67c651c41158ec2975",
+      "bytes": 651,
+      "role": "Unmodified original CC0 notice"
+    }
+  ]
+}

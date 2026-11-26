@@ -1,0 +1,43 @@
+{
+  "game": "Skylatch Courier",
+  "staging": true,
+  "capture_integrity": {
+    "status": "PENDING",
+    "captures": 0,
+    "missing_final_views": {
+      "phone": [
+        "active_gameplay",
+        "home",
+        "journal",
+        "results",
+        "route_map",
+        "workshop"
+      ],
+      "tablet10": [
+        "active_gameplay",
+        "home",
+        "journal",
+        "results",
+        "route_map",
+        "workshop"
+      ],
+      "tablet7": [
+        "active_gameplay",
+        "home",
+        "journal",
+        "results",
+        "route_map",
+        "workshop"
+      ]
+    },
+    "claim": "No native capture evidence recorded."
+  },
+  "gallery_paths": [],
+  "screenshots_modified": false,
+  "native_acceptance_receipt": null,
+  "native_acceptance_status": "NOT_RECORDED",
+  "generated_art_is_gameplay_evidence": false,
+  "web_link_present": false,
+  "hosting_settings_changed": false,
+  "assembly_is_deployment": false
+}

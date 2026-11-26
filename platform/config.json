@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "admob": {
+    "test_mode": true,
+    "app_id": "ca-app-pub-3940256099942544~3347511713",
+    "banner_unit_id": "",
+    "interstitial_unit_id": "",
+    "rewarded_unit_id": "",
+    "tag_for_under_age_of_consent": false
+  },
+  "play_games": {
+    "enabled": false,
+    "game_id": "",
+    "achievements": {
+      "first_post": "",
+      "neighborhood_regular": "",
+      "citywide_service": "",
+      "always_delivers": "",
+      "parcel_party": "",
+      "express_network": "",
+      "stamp_finder": "",
+      "stamp_album": "",
+      "soft_landing": "",
+      "cloudstepper": "",
+      "unbroken_route": "",
+      "first_constellation": "",
+      "sky_full_of_stars": "",
+      "six_district_post": "",
+      "kit_and_caboodle": "",
+      "senior_courier": "",
+      "daily_dispatch": "",
+      "daily_devotion": "",
+      "bank_on_it": "",
+      "ten_safe_returns": ""
+    },
+    "leaderboards": {
+      "campaign_mastery": "",
+      "endless_post": "",
+      "daily_dispatch": ""
+    }
+  }
+}

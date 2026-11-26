@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "points_status": "Proposed prototype values; not imported or configured in Play Games.",
+  "achievements": [
+    {"id":"first_post","name":"First Post","description":"Complete your first courier route.","metric":"completed","threshold":1,"type":"STANDARD","steps":0,"revealed":true,"points":5},
+    {"id":"neighborhood_regular","name":"Neighborhood Regular","description":"Complete 10 courier routes.","metric":"completed","threshold":10,"type":"INCREMENTAL","steps":10,"revealed":true,"points":20},
+    {"id":"citywide_service","name":"Citywide Service","description":"Complete 30 courier routes.","metric":"completed","threshold":30,"type":"INCREMENTAL","steps":30,"revealed":true,"points":50},
+    {"id":"always_delivers","name":"Always Delivers","description":"Complete 100 courier routes across all modes.","metric":"completed","threshold":100,"type":"INCREMENTAL","steps":100,"revealed":true,"points":100},
+    {"id":"parcel_party","name":"Parcel Party","description":"Deliver 25 rooftop parcels in completed routes.","metric":"deliveries","threshold":25,"type":"INCREMENTAL","steps":25,"revealed":true,"points":20},
+    {"id":"express_network","name":"Express Network","description":"Deliver 250 rooftop parcels in completed routes.","metric":"deliveries","threshold":250,"type":"INCREMENTAL","steps":250,"revealed":true,"points":75},
+    {"id":"stamp_finder","name":"Stamp Finder","description":"Collect 25 airborne Stamps in completed routes.","metric":"stamps","threshold":25,"type":"INCREMENTAL","steps":25,"revealed":true,"points":20},
+    {"id":"stamp_album","name":"Stamp Album","description":"Collect 250 airborne Stamps in completed routes.","metric":"stamps","threshold":250,"type":"INCREMENTAL","steps":250,"revealed":true,"points":75},
+    {"id":"soft_landing","name":"Soft Landing","description":"Make 10 clean rooftop deliveries in completed routes.","metric":"clean_landings","threshold":10,"type":"INCREMENTAL","steps":10,"revealed":true,"points":10},
+    {"id":"cloudstepper","name":"Cloudstepper","description":"Make 100 clean rooftop deliveries in completed routes.","metric":"clean_landings","threshold":100,"type":"INCREMENTAL","steps":100,"revealed":true,"points":50},
+    {"id":"unbroken_route","name":"Unbroken Route","description":"Chain four clean rooftop deliveries in one completed route.","metric":"best_combo","threshold":4,"type":"STANDARD","steps":0,"revealed":true,"points":25},
+    {"id":"first_constellation","name":"First Constellation","description":"Earn three stars on a campaign route.","metric":"perfect_routes","threshold":1,"type":"STANDARD","steps":0,"revealed":true,"points":10},
+    {"id":"sky_full_of_stars","name":"Sky Full of Stars","description":"Earn at least 120 campaign stars.","metric":"total_stars","threshold":120,"type":"STANDARD","steps":0,"revealed":true,"points":100},
+    {"id":"six_district_post","name":"Six-District Post","description":"Complete the final campaign route in each of the six districts.","metric":"districts","threshold":6,"type":"STANDARD","steps":0,"revealed":true,"points":100},
+    {"id":"kit_and_caboodle","name":"Kit and Caboodle","description":"Buy five equipment upgrade levels.","metric":"upgrades","threshold":5,"type":"INCREMENTAL","steps":5,"revealed":true,"points":25},
+    {"id":"senior_courier","name":"Senior Courier","description":"Earn 2000 courier experience points.","metric":"xp","threshold":2000,"type":"STANDARD","steps":0,"revealed":true,"points":50},
+    {"id":"daily_dispatch","name":"Daily Dispatch","description":"Complete a Daily dispatch.","metric":"daily_completed","threshold":1,"type":"STANDARD","steps":0,"revealed":true,"points":10},
+    {"id":"daily_devotion","name":"Daily Devotion","description":"Complete Daily dispatches on seven distinct dates.","metric":"daily_completed","threshold":7,"type":"INCREMENTAL","steps":7,"revealed":true,"points":50},
+    {"id":"bank_on_it","name":"Bank On It","description":"Safely bank an Endless Post dispatch.","metric":"endless_banked","threshold":1,"type":"STANDARD","steps":0,"revealed":true,"points":10},
+    {"id":"ten_safe_returns","name":"Ten Safe Returns","description":"Safely bank ten Endless Post dispatches.","metric":"endless_banked","threshold":10,"type":"INCREMENTAL","steps":10,"revealed":true,"points":50}
+  ],
+  "leaderboards": [
+    {"id":"campaign_mastery","name":"City Constellations","description":"Your total best campaign stars across all 60 routes (maximum 180).","metric":"total_stars","order":"LARGER_IS_BETTER","format":"NUMERIC"},
+    {"id":"endless_post","name":"Endless Post","description":"Most rooftop deliveries safely banked in one Endless Post run.","metric":"endless_best","order":"LARGER_IS_BETTER","format":"NUMERIC"},
+    {"id":"daily_dispatch","name":"Daily Express","description":"Best Daily dispatch score: 100 per delivery, 20 per Stamp, plus whole seconds remaining.","metric":"daily_best","order":"LARGER_IS_BETTER","format":"NUMERIC"}
+  ]
+}

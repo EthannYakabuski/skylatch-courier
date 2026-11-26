@@ -1,0 +1,4 @@
+CatalogId,Name,Description,Metric,ScoreOrder,IconFilename,PlayGamesLeaderboardId
+campaign_mastery,City Constellations,Your total best campaign stars across all 60 routes (maximum 180).,total_stars,LARGER_IS_BETTER,campaign_mastery.png,
+endless_post,Endless Post,Most rooftop deliveries safely banked in one Endless Post run.,endless_best,LARGER_IS_BETTER,endless_post.png,
+daily_dispatch,Daily Express,"Best Daily dispatch score: 100 per delivery, 20 per Stamp, plus whole seconds remaining.",daily_best,LARGER_IS_BETTER,daily_dispatch.png,

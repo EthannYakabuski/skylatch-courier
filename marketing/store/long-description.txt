@@ -1,0 +1,21 @@
+A little parcel. A big leap. A city waiting for you.
+
+Skylatch Courier turns a fingertip into a graceful rooftop delivery run. Hold anywhere in the playfield to latch onto the highlighted anchor. Lift to fly. Land on a glowing delivery pad, stamp the parcel, and carry a little joy to the next rooftop.
+
+SIX NEIGHBORHOODS, ONE SKYLINE
+Travel from the sun-warmed roofs of Sunporch Row through Canal Terraces, Garden Heights, Foundry Quarter and Lantern Market to Cloudpost Summit. Sixty authored routes introduce wider gaps, changing heights, moving anchors and optional airborne Stamp paths. Learn each route at your own pace; completing it unlocks the next, without demanding a perfect grade.
+
+MAKE EVERY LANDING YOUR OWN
+Find the satisfying release, catch a recovery anchor, and build a string of clean rooftop deliveries. Chase up to three stars per campaign route using the clearly shown goals. Spend earned Stamps on five bounded equipment upgrades, develop your courier rank, and fill a journal of 20 achievements. All campaign routes are designed for base equipment.
+
+A FRESH REASON TO TAKE FLIGHT
+Try the day's seeded Daily dispatch, work toward three daily quests, or see how far you can carry an Endless Post run before safely banking it. Your campaign, equipment, settings and active dispatch are saved locally.
+
+A CITY WITH CHARACTER
+A warm miniature skyline, gardens, canals and luminous delivery pads make every route feel like a place. Seven original musical themes and tactile parcel, rope and stamp sounds accompany the journey. Music, sound effects and reduced motion have separate settings.
+
+A SECOND CHANCE, BY CHOICE
+The Android prototype uses Google test ads: banners on suitable menus, occasional interstitial opportunities between rounds, and an optional rewarded second chance after a failed run. A reward is granted only after the ad provider reports it earned. Web play uses a graceful service fallback. No purchases or paid currency are included.
+
+This is an unpublished development prototype. Local achievements and records are playable; production Google Play Games sign-in, online scores and cloud services are not configured. Artwork illustrates the game's setting; the screenshot set is captured from actual builds.
+

@@ -1,0 +1,20 @@
+First Post,Complete your first courier route.,False,,Revealed,5,1
+Neighborhood Regular,Complete 10 courier routes.,True,10,Revealed,20,2
+Citywide Service,Complete 30 courier routes.,True,30,Revealed,50,3
+Always Delivers,Complete 100 courier routes across all modes.,True,100,Revealed,100,4
+Parcel Party,Deliver 25 rooftop parcels in completed routes.,True,25,Revealed,20,5
+Express Network,Deliver 250 rooftop parcels in completed routes.,True,250,Revealed,75,6
+Stamp Finder,Collect 25 airborne Stamps in completed routes.,True,25,Revealed,20,7
+Stamp Album,Collect 250 airborne Stamps in completed routes.,True,250,Revealed,75,8
+Soft Landing,Make 10 clean rooftop deliveries in completed routes.,True,10,Revealed,10,9
+Cloudstepper,Make 100 clean rooftop deliveries in completed routes.,True,100,Revealed,50,10
+Unbroken Route,Chain four clean rooftop deliveries in one completed route.,False,,Revealed,25,11
+First Constellation,Earn three stars on a campaign route.,False,,Revealed,10,12
+Sky Full of Stars,Earn at least 120 campaign stars.,False,,Revealed,100,13
+Six-District Post,Complete the final campaign route in each of the six districts.,False,,Revealed,100,14
+Kit and Caboodle,Buy five equipment upgrade levels.,True,5,Revealed,25,15
+Senior Courier,Earn 2000 courier experience points.,False,,Revealed,50,16
+Daily Dispatch,Complete a Daily dispatch.,False,,Revealed,10,17
+Daily Devotion,Complete Daily dispatches on seven distinct dates.,True,7,Revealed,50,18
+Bank On It,Safely bank an Endless Post dispatch.,False,,Revealed,10,19
+Ten Safe Returns,Safely bank ten Endless Post dispatches.,True,10,Revealed,50,20

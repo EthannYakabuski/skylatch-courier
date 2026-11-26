@@ -1,0 +1,282 @@
+{
+  "music_count": 7,
+  "sfx_count": 8,
+  "all_ogg_decoded": true,
+  "music_has_no_clipping": true,
+  "music_loop_boundary_max_delta": 0.010649,
+  "checks": [
+    {
+      "id": "menu",
+      "source_pcm": {
+        "seconds": 43.6364,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.68,
+        "rms_dbfs": -19.6,
+        "clipped_samples": 0,
+        "dc_offset": 8.47e-06,
+        "boundary_delta": 0.0
+      },
+      "decoded_ogg": {
+        "seconds": 43.6364,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.62,
+        "rms_dbfs": -19.58,
+        "clipped_samples": 0,
+        "dc_offset": 2.466e-05,
+        "boundary_delta": 0.002539
+      },
+      "source_pcm_sha256": "d046504a367a82e6a63ccf7ba0a9b3ce57389bfe80cbb3735017e40b0bfa3bde"
+    },
+    {
+      "id": "district_01",
+      "source_pcm": {
+        "seconds": 34.2857,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.68,
+        "rms_dbfs": -18.69,
+        "clipped_samples": 0,
+        "dc_offset": 9.03e-06,
+        "boundary_delta": 0.0
+      },
+      "decoded_ogg": {
+        "seconds": 34.2857,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.7,
+        "rms_dbfs": -18.67,
+        "clipped_samples": 0,
+        "dc_offset": 4.416e-05,
+        "boundary_delta": 0.002524
+      },
+      "source_pcm_sha256": "a4ae80ea040973f0d540b15a3e27137d16513fe49d2423e9e3becd553b67525f"
+    },
+    {
+      "id": "district_02",
+      "source_pcm": {
+        "seconds": 40.0,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.68,
+        "rms_dbfs": -19.95,
+        "clipped_samples": 0,
+        "dc_offset": 7.46e-06,
+        "boundary_delta": 0.0
+      },
+      "decoded_ogg": {
+        "seconds": 40.0,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.6,
+        "rms_dbfs": -19.92,
+        "clipped_samples": 0,
+        "dc_offset": 2.134e-05,
+        "boundary_delta": 0.007532
+      },
+      "source_pcm_sha256": "87aab0c05be92f9a861d01f4a017343977b9fce63c237413a8b2d905d7416557"
+    },
+    {
+      "id": "district_03",
+      "source_pcm": {
+        "seconds": 36.9231,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.68,
+        "rms_dbfs": -19.23,
+        "clipped_samples": 0,
+        "dc_offset": 5.39e-06,
+        "boundary_delta": 0.0
+      },
+      "decoded_ogg": {
+        "seconds": 36.9231,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.73,
+        "rms_dbfs": -19.2,
+        "clipped_samples": 0,
+        "dc_offset": 2.579e-05,
+        "boundary_delta": 0.010649
+      },
+      "source_pcm_sha256": "dabe3d5729bd9b796627040f26c01ba247045a9f05d35bcc894164fe2b215055"
+    },
+    {
+      "id": "district_04",
+      "source_pcm": {
+        "seconds": 32.5424,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.68,
+        "rms_dbfs": -19.4,
+        "clipped_samples": 0,
+        "dc_offset": -3.52e-06,
+        "boundary_delta": 0.0
+      },
+      "decoded_ogg": {
+        "seconds": 32.5424,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.62,
+        "rms_dbfs": -19.38,
+        "clipped_samples": 0,
+        "dc_offset": 1.205e-05,
+        "boundary_delta": 0.005625
+      },
+      "source_pcm_sha256": "b64bdfa82c4dc4d2fd4e5f7c5909578ec5d69b8b38a4df48b0e205946045ff61"
+    },
+    {
+      "id": "district_05",
+      "source_pcm": {
+        "seconds": 35.5556,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.68,
+        "rms_dbfs": -20.29,
+        "clipped_samples": 0,
+        "dc_offset": 8.03e-06,
+        "boundary_delta": 0.0
+      },
+      "decoded_ogg": {
+        "seconds": 35.5556,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.51,
+        "rms_dbfs": -20.26,
+        "clipped_samples": 0,
+        "dc_offset": 2.849e-05,
+        "boundary_delta": 0.008748
+      },
+      "source_pcm_sha256": "cb8bfeabbbf8e4a475fbd9c6e8190501c20deaf38684779f9a6c72a9cd4b9393"
+    },
+    {
+      "id": "district_06",
+      "source_pcm": {
+        "seconds": 38.4,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.68,
+        "rms_dbfs": -19.53,
+        "clipped_samples": 0,
+        "dc_offset": 6.63e-06,
+        "boundary_delta": 0.0
+      },
+      "decoded_ogg": {
+        "seconds": 38.4,
+        "sample_rate": 32000,
+        "channels": 2,
+        "peak_dbfs": -5.67,
+        "rms_dbfs": -19.51,
+        "clipped_samples": 0,
+        "dc_offset": 1.962e-05,
+        "boundary_delta": 0.008995
+      },
+      "source_pcm_sha256": "df2250ba368e748793fb7f1c3fb04a45a4f7eed82694762ea04eb81ac1ca6377"
+    },
+    {
+      "id": "tap",
+      "decoded_ogg": {
+        "seconds": 0.01,
+        "sample_rate": 44100,
+        "channels": 1,
+        "peak_dbfs": -0.85,
+        "rms_dbfs": -15.52,
+        "clipped_samples": 0,
+        "dc_offset": 0.00490096,
+        "boundary_delta": 0.057193
+      }
+    },
+    {
+      "id": "latch",
+      "decoded_ogg": {
+        "seconds": 0.2613,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak_dbfs": 1.62,
+        "rms_dbfs": -20.44,
+        "clipped_samples": 15,
+        "dc_offset": -0.00025111,
+        "boundary_delta": 0.000303
+      }
+    },
+    {
+      "id": "release",
+      "decoded_ogg": {
+        "seconds": 0.661,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak_dbfs": -3.49,
+        "rms_dbfs": -24.56,
+        "clipped_samples": 0,
+        "dc_offset": 8.154e-05,
+        "boundary_delta": 0.000673
+      }
+    },
+    {
+      "id": "deliver",
+      "decoded_ogg": {
+        "seconds": 0.2656,
+        "sample_rate": 44100,
+        "channels": 2,
+        "peak_dbfs": -0.94,
+        "rms_dbfs": -24.06,
+        "clipped_samples": 0,
+        "dc_offset": 0.0001553,
+        "boundary_delta": 0.00472
+      }
+    },
+    {
+      "id": "stamp",
+      "decoded_ogg": {
+        "seconds": 0.1024,
+        "sample_rate": 44100,
+        "channels": 2,
+        "peak_dbfs": 0.43,
+        "rms_dbfs": -20.56,
+        "clipped_samples": 2,
+        "dc_offset": 2.661e-05,
+        "boundary_delta": 0.620371
+      }
+    },
+    {
+      "id": "win",
+      "decoded_ogg": {
+        "seconds": 0.539,
+        "sample_rate": 44100,
+        "channels": 1,
+        "peak_dbfs": -0.96,
+        "rms_dbfs": -14.88,
+        "clipped_samples": 0,
+        "dc_offset": 3.1e-07,
+        "boundary_delta": 0.000885
+      }
+    },
+    {
+      "id": "fail",
+      "decoded_ogg": {
+        "seconds": 0.1646,
+        "sample_rate": 44100,
+        "channels": 2,
+        "peak_dbfs": 0.58,
+        "rms_dbfs": -17.52,
+        "clipped_samples": 2,
+        "dc_offset": 3.871e-05,
+        "boundary_delta": 0.633924
+      }
+    },
+    {
+      "id": "purchase",
+      "decoded_ogg": {
+        "seconds": 0.3382,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak_dbfs": -10.7,
+        "rms_dbfs": -34.01,
+        "clipped_samples": 0,
+        "dc_offset": 7e-08,
+        "boundary_delta": 0.000533
+      }
+    }
+  ],
+  "listening_status": "Signal/codec QA only. No human listening, physical speaker, headphone or native playback review is implied."
+}
