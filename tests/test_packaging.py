@@ -344,7 +344,10 @@ class ReviewAndSiteTests(unittest.TestCase):
         self.assertIn("Native screenshot evidence is pending", html)
         self.assertNotIn("<script>unsafe</script>", html)
         self.assertIn("&lt;script&gt;unsafe&lt;/script&gt;", html)
-        self.assertIn("when choosing Next/Replay/Retry or returning from a Daily/Endless result", html)
+        self.assertIn(
+            "Interstitial opportunity after every third durably settled round, "
+            "when choosing Next/Replay/Retry, leaving a failed run, "
+            "or returning from a Daily/Endless result.", html)
         self.assertFalse(manifest["assembly_is_deployment"])
 
     def test_private_public_copy_filters(self):
